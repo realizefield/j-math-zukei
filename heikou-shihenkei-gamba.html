@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中学数学　平行四辺形 GAMBA｜江原予備校</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2933;--sub:#52606d;--line:#d9dee4;--bg:#f3f5f8;--card:#fff;
+  --pri:#0b6e7a;--pri2:#e3f4f6;--c0:#e03131;--c1:#1c7ed6;--c2:#2f9e44;--c3:#d6336c;
+  --ok:#2b8a3e;--ng:#e03131;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"BIZ UDGothic","BIZ UDPGothic","Hiragino Sans","Meiryo",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+header.top{background:linear-gradient(135deg,#0b4f6c,#0b6e7a);color:#fff;padding:14px 18px 10px}
+header.top h1{margin:0;font-size:21px;letter-spacing:.04em}
+header.top p{margin:2px 0 0;font-size:13px;opacity:.9}
+nav.chs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;padding:8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+nav.chs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  font:inherit;font-size:14px;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.chs button:hover{background:var(--pri2)}
+nav.chs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+nav.chs .cnt{font-size:11px;opacity:.85;margin-left:4px}
+main{max-width:1040px;margin:0 auto;padding:16px 12px 60px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);
+  padding:16px 18px;margin:0 0 18px}
+h2.ch{font-size:22px;margin:6px 0 10px;border-left:7px solid var(--pri);padding-left:10px}
+h3.sec{font-size:17px;margin:26px 0 10px;color:#0b4f6c;border-bottom:2px solid var(--pri2);padding-bottom:3px}
+.lead p{margin:.5em 0}
+.point{background:#fffbe6;border:1px solid #f0d98a;border-radius:10px;padding:10px 14px;margin:10px 0}
+.point b.t{display:block;color:#946200;margin-bottom:2px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:6px 8px 6px 42px;margin:4px 0;background:#f7fbfc;border-radius:8px}
+.steps li:before{content:counter(s);position:absolute;left:10px;top:6px;width:24px;height:24px;border-radius:50%;
+  background:var(--pri);color:#fff;text-align:center;line-height:24px;font-size:14px}
+table.cond{border-collapse:collapse;width:100%;margin:8px 0}
+table.cond td,table.cond th{border:1px solid var(--line);padding:6px 10px;vertical-align:middle}
+table.cond th{background:#eef6f7}
+.mini{display:flex;gap:6px;align-items:center;justify-content:center}
+.mini svg{width:200px;height:auto}
+.c0{color:var(--c0)}.c1{color:var(--c1)}.c2{color:var(--c2)}.c3{color:var(--c3)}
+b.c0,b.c1,b.c2,b.c3{font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:4px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:3px}
+
+/* problem card */
+.prob{padding:14px 16px}
+.prob>header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.tag{font-size:13px;color:#fff;padding:2px 10px;border-radius:6px}
+.tag.ex{background:#0b6e7a}.tag.pr{background:#5f3dc4}.tag.ts{background:#c92a2a}
+.prob .done{margin-left:auto;font-size:13px;color:var(--ok);font-weight:700}
+.stem{margin:2px 0 10px;font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(230px,330px) 1fr;gap:14px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.figbox{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;position:sticky;top:56px}
+@media(max-width:760px){.figbox{position:static}}
+svg.fig{width:100%;height:auto;max-height:330px;display:block;margin:auto;font-family:inherit}
+svg.fig text{font-family:"BIZ UDGothic","BIZ UDPGothic",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3.2px;stroke-linejoin:round}
+.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.hintbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.hintbar button{font:inherit;font-size:14px;border-radius:8px;border:2px solid;padding:4px 12px;cursor:pointer;background:#fff}
+.hintbar button.h0{border-color:var(--c0);color:var(--c0)}
+.hintbar button.h1{border-color:var(--c1);color:var(--c1)}
+.hintbar button.h2{border-color:var(--c2);color:var(--c2)}
+.hintbar button.h3{border-color:var(--c3);color:var(--c3)}
+.hintbar button.on{color:#fff}
+.hintbar button.h0.on{background:var(--c0)}.hintbar button.h1.on{background:var(--c1)}
+.hintbar button.h2.on{background:var(--c2)}.hintbar button.h3.on{background:var(--c3)}
+.hintbar button:disabled{opacity:.4;cursor:not-allowed}
+.hintbar button.plain{border-color:#aaa;color:#555}
+.hinttext{display:none;background:#fff9db;border:1px solid #f1dc84;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:15px}
+.hinttext.show{display:block}
+.hinttext .ht{font-weight:700;margin-bottom:2px}
+.proof{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px}
+.proof .pl{padding:1px 8px;border-radius:6px;border-left:5px solid transparent;margin:1px 0;transition:background .2s}
+.proof .pl.hl{background:#fff3bf;border-left-color:#f08c00}
+.proof .pl.hl0{background:#ffe3e3;border-left-color:var(--c0)}
+.proof .pl.hl1{background:#d0ebff;border-left-color:var(--c1)}
+.proof .pl.hl2{background:#d3f9d8;border-left-color:var(--c2)}
+.proof .pl.hl3{background:#ffdeeb;border-left-color:var(--c3)}
+.proof .ind{padding-left:1.2em}
+.proof .lab{font-weight:700;color:#0b4f6c}
+select.bl{font:inherit;font-size:15px;border:2px solid #7aa7d9;border-radius:6px;background:#fff;padding:1px 2px;margin:1px 2px;max-width:100%;color:#1f2933}
+select.bl.ok{border-color:var(--ok);background:#ebfbee}
+select.bl.ng{border-color:var(--ng);background:#fff0f0}
+select.bl.shown{border-color:#f08c00;background:#fff4e0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.acts button,.btn{font:inherit;font-size:15px;border-radius:8px;border:none;padding:6px 14px;cursor:pointer;color:#fff;background:var(--pri)}
+.acts button.sub,.btn.sub{background:#fff;color:var(--pri);border:2px solid var(--pri)}
+.acts button.gray{background:#fff;color:#555;border:1px solid #aaa}
+.result{font-weight:700;min-height:1.4em}
+.result.ok{color:var(--ok)}.result.ng{color:var(--ng)}
+.quiz{padding:14px 16px}
+.quiz .trigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.quiz .trigrid>div{border:1px solid var(--line);border-radius:8px;background:#fcfcfd;text-align:center;padding:2px}
+.quiz .trigrid svg{width:100%;height:auto;max-height:150px}
+.quiz .row{padding:4px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:560px){.quiz .trigrid{grid-template-columns:repeat(2,1fr)}}
+.testbar{position:sticky;top:50px;z-index:15;background:#fff3f3;border:2px solid #f2b8b8;border-radius:10px;padding:6px 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.testbar .tm{font-size:22px;font-weight:700;color:#c92a2a;font-variant-numeric:tabular-nums}
+.score{font-size:20px;font-weight:700;color:#0b4f6c;background:#e3f4f6;border-radius:10px;padding:10px 14px;margin:8px 0}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:20px 10px 40px}
+@media print{nav.chs,.hintbar,.acts,header.top{display:none}.card{box-shadow:none;break-inside:avoid}}
+
+
+/* ===== 平行四辺形GAMBA 追加 ===== */
+.wd{padding:14px 16px}
+.wd header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tag.wk{background:#e8590c}.tag.mm{background:#2b8a3e}.tag.ac{background:#1971c2}
+.wsvg{width:100%;height:auto;max-height:420px;display:block;margin:0 auto;touch-action:none;user-select:none;background:#fcfdfe;border:1px solid var(--line);border-radius:10px;font-family:inherit}
+.wsvg text{font-family:"BIZ UDGothic","BIZ UDPGothic",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3.2px;stroke-linejoin:round}
+.hdl{cursor:grab}.hdl:active{cursor:grabbing}
+.wgrid{display:grid;grid-template-columns:minmax(260px,1.3fr) minmax(220px,1fr);gap:14px;align-items:start}
+@media(max-width:780px){.wgrid{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tabs button{font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;border:2px solid var(--pri);background:#fff;color:var(--pri);cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff}
+.meter{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;font-size:15px;align-items:center;margin:6px 0}
+.meter .nm{color:var(--sub)}
+.meter .v{font-variant-numeric:tabular-nums;font-weight:700}
+.eqrow{display:flex;gap:8px;align-items:center;padding:3px 8px;border-radius:8px;margin:3px 0;background:#f5f7f9;font-size:15px}
+.eqrow.on{background:#d3f9d8;font-weight:700}
+.eqrow .lamp{width:14px;height:14px;border-radius:50%;background:#ced4da;flex:0 0 auto}
+.eqrow.on .lamp{background:#2f9e44;box-shadow:0 0 8px #2f9e44}
+.big{font-size:20px;font-weight:700;text-align:center;margin:6px 0;min-height:1.6em}
+.big.ok{color:var(--ok)}
+.sl{display:grid;grid-template-columns:5.5em 1fr 4.5em;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.sl input[type=range]{width:100%}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{font:inherit;font-size:14px;border:2px solid #adb5bd;background:#fff;border-radius:10px;padding:3px 10px;cursor:pointer}
+.chip.on{background:#fff3bf;border-color:#f08c00}
+.cards5{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0}
+.c5{border:2px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px;text-align:center}
+.c5 .n{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;line-height:26px;font-weight:700}
+.c5 svg{width:100%;height:auto;max-height:130px}
+.c5 .cap{font-size:14px;line-height:1.5}
+.c5.ng{border-color:#f2b8b8;background:#fff8f8}.c5.ng .n{background:#e03131}
+.hl-y{background:linear-gradient(transparent 55%,#ffe066 55%);font-weight:700}
+.mnemo{font-size:22px;text-align:center;font-weight:700;letter-spacing:.06em;color:#0b4f6c;margin:6px 0}
+.mnemo span{display:inline-block;margin:0 4px;padding:2px 8px;border-radius:8px;background:#e3f4f6}
+table.ft{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+table.ft th,table.ft td{border:1px solid var(--line);padding:5px 8px;vertical-align:middle}
+table.ft th{background:#eef6f7}
+.qbox{border:2px solid #74c0fc;border-radius:12px;padding:10px 12px;background:#f3faff}
+.qopts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.qopts button{font:inherit;font-size:15px;border-radius:10px;border:2px solid var(--pri);background:#fff;color:var(--pri);padding:6px 12px;cursor:pointer}
+.qopts button:hover{background:var(--pri2)}
+.qopts button.right{background:#2b8a3e;border-color:#2b8a3e;color:#fff}
+.qopts button.wrong{background:#fa5252;border-color:#fa5252;color:#fff}
+.qopts button:disabled{cursor:default;opacity:.85}
+.prog{height:10px;background:#e9ecef;border-radius:99px;overflow:hidden;margin:6px 0}
+.prog>i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.fb{min-height:3em;font-size:15px}
+.fb.ok{color:var(--ok)}.fb.ng{color:var(--ng)}
+.sel2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
+.stepbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.stepbar button{font:inherit;font-size:14px;border-radius:8px;border:2px solid var(--pri);background:#fff;color:var(--pri);padding:4px 10px;cursor:pointer}
+.stepbar button.on{background:var(--pri);color:#fff}
+.stepbar button:disabled{opacity:.4;cursor:not-allowed}
+.steptext{background:#fff9db;border:1px solid #f1dc84;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px;min-height:2.6em}
+.area{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.area div{flex:1 1 130px;border-radius:10px;padding:5px 8px;background:#f5f7f9;font-size:14px;border-left:6px solid #adb5bd}
+.area b{font-size:18px;font-variant-numeric:tabular-nums}
+.vn{width:100%;max-width:420px;height:auto;display:block;margin:6px auto}
+.vn text{font-family:"BIZ UDGothic","BIZ UDPGothic",sans-serif}
+.ngcap{color:#c92a2a;font-weight:700}
+.okcap{color:#2b8a3e;font-weight:700}
+
+</style>
+</head>
+<body>
+<header class="top"><h1>中学数学　平行四辺形 GAMBA</h1><p>江原予備校　図を動かして確かめ、ヒントで「目をつけるところ」を見つけ、5つの条件を自分のものにします</p></header>
+<nav class="chs" id="nav" aria-label="章"></nav>
+<main id="main"></main>
+<footer>© 江原予備校　GAMBAシステム　／　正解した問題は、この端末のブラウザに記録されます。</footer>
+<script>
+'use strict';
+/* =========================================================
+   平行四辺形 GAMBA  ―  図形・ヒント・穴埋め証明エンジン
+   ========================================================= */
+const NUM=['①','②','③','④','⑤'];
+const CN=['赤','青','緑','ピンク'];
+const CCOL=['#e03131','#1c7ed6','#2f9e44','#d6336c'];
+const R2D=180/Math.PI, D2R=Math.PI/180;
+
+/* ---------- 乱数（問題ごとに固定） ---------- */
+let _s=1;
+const rnd=()=>{_s=(Math.imul(_s,1664525)+1013904223)>>>0;return _s/4294967296;};
+const seed=str=>{let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}_s=h||1;};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+
+/* ---------- 幾何ヘルパー（y は下向き） ---------- */
+const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+const mid=(p,q)=>lerp(p,q,.5);
+const dist=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]);
+const vec=(p,q)=>[q[0]-p[0],q[1]-p[1]];
+const unit=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,v[1]/l];};
+const polar=(o,r,deg)=>[o[0]+r*Math.cos(deg*D2R),o[1]-r*Math.sin(deg*D2R)];   // 数学の向き（上が正）
+const inter=(a,b,c,d)=>{
+  const den=(a[0]-b[0])*(c[1]-d[1])-(a[1]-b[1])*(c[0]-d[0]);
+  const x1=a[0]*b[1]-a[1]*b[0], x2=c[0]*d[1]-c[1]*d[0];
+  return [(x1*(c[0]-d[0])-(a[0]-b[0])*x2)/den,(x1*(c[1]-d[1])-(a[1]-b[1])*x2)/den];
+};
+const foot=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy);return [a[0]+dx*t,a[1]+dy*t];};
+const refl=(p,a,b)=>{const f=foot(p,a,b);return [2*f[0]-p[0],2*f[1]-p[1]];};
+const eqApex=(p,q,ref,out=true)=>{
+  const m=mid(p,q),dx=q[0]-p[0],dy=q[1]-p[1],h=Math.sqrt(3)/2;
+  const c1=[m[0]-dy*h,m[1]+dx*h],c2=[m[0]+dy*h,m[1]-dx*h];
+  const far=dist(c1,ref)>dist(c2,ref)?c1:c2, near=far===c1?c2:c1;
+  return out?far:near;
+};
+const pt=(L,xy)=>{const o={};L.split('').forEach((c,i)=>{if(xy[i])o[c]=xy[i];});return o;};
+
+/* ---------- 名前の正規化 ---------- */
+const nSide=s=>s.split('').sort().join('');
+function nk(s){
+  s=String(s).trim();
+  if(s[0]==='∠'){const t=s.slice(1);if(t.length<3)return s;return '∠'+t[1]+[t[0],t[2]].sort().join('');}
+  if(/^[A-Za-z]{2}$/.test(s))return nSide(s);
+  return s;
+}
+
+/* ---------- 図の生成 ---------- */
+function mkFig(sp){
+  const names=Object.keys(sp.pts);
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  names.forEach(n=>{const [x,y]=sp.pts[n];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);});
+  const bw=Math.max(x1-x0,1),bh=Math.max(y1-y0,1);
+  const k=Math.min(236/bw,176/bh,1.7), pad=38;
+  const p={};names.forEach(n=>{p[n]=[(sp.pts[n][0]-x0)*k+pad,(sp.pts[n][1]-y0)*k+pad];});
+  const f={p,k,W:Math.round(bw*k+2*pad),H:Math.round(bh*k+2*pad),sp};
+  const pairs=s=>(s||'').split(/\s+/).filter(Boolean).map(t=>[t[0],t[1]]);
+  f.segs=pairs(sp.segs);f.dash=pairs(sp.dash);
+  f.par=sp.par||[];f.lines=sp.lines||[];f.tx=sp.tx||[];f.nolab=(sp.nolab||'').split('');f.lab=sp.lab||{};
+  f.len=n=>dist(p[n[0]],p[n[1]]);
+  f.ang=n=>{const a=vec(p[n[1]],p[n[0]]),b=vec(p[n[1]],p[n[2]]);
+    const c=(a[0]*b[0]+a[1]*b[1])/(Math.hypot(...a)*Math.hypot(...b));return Math.acos(Math.max(-1,Math.min(1,c)))*R2D;};
+  f.nb={};
+  [...f.segs,...f.dash].forEach(([a,b])=>{(f.nb[a]=f.nb[a]||new Set()).add(b);(f.nb[b]=f.nb[b]||new Set()).add(a);});
+  const cx=names.reduce((s,n)=>s+p[n][0],0)/names.length, cy=names.reduce((s,n)=>s+p[n][1],0)/names.length;
+  f.c=[cx,cy];
+  return f;
+}
+
+/* ---------- 描画部品 ---------- */
+const P2=(a)=>`${a[0].toFixed(1)},${a[1].toFixed(1)}`;
+function segLine(f,a,b,col,w,op,extra=''){
+  const A=f.p[a],B=f.p[b];
+  return `<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}" ${extra}/>`;
+}
+function ticks(f,sd,n,col){
+  const A=f.p[sd[0]],B=f.p[sd[1]],m=mid(A,B),d=unit(vec(A,B)),nx=-d[1],ny=d[0];let s='';
+  for(let i=0;i<n;i++){const o=(i-(n-1)/2)*5.5,cx=m[0]+d[0]*o,cy=m[1]+d[1]*o;
+    s+=`<line x1="${(cx-nx*6.5).toFixed(1)}" y1="${(cy-ny*6.5).toFixed(1)}" x2="${(cx+nx*6.5).toFixed(1)}" y2="${(cy+ny*6.5).toFixed(1)}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;}
+  return s;
+}
+function chevrons(f,sd,n,col){
+  const A=f.p[sd[0]],B=f.p[sd[1]],m=mid(A,B),d=unit(vec(A,B)),nx=-d[1],ny=d[0];let s='';
+  for(let i=0;i<n;i++){const o=(i-(n-1)/2)*7,cx=m[0]+d[0]*o,cy=m[1]+d[1]*o;
+    s+=`<polyline points="${P2([cx-d[0]*3+nx*5,cy-d[1]*3+ny*5])} ${P2([cx+d[0]*3,cy+d[1]*3])} ${P2([cx-d[0]*3-nx*5,cy-d[1]*3-ny*5])}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;}
+  return s;
+}
+function arcs(f,an,r,n,col,fillOp,dot){
+  const [a,v,b]=an.split('');const V=f.p[v],A=f.p[a],B=f.p[b];
+  const u1=unit(vec(V,A)),u2=unit(vec(V,B)),cr=u1[0]*u2[1]-u1[1]*u2[0],sw=cr>0?1:0;
+  const at=(u,rr)=>[V[0]+u[0]*rr,V[1]+u[1]*rr];
+  let s='';
+  if(fillOp){s+=`<path d="M${P2(V)} L${P2(at(u1,r))} A${r} ${r} 0 0 ${sw} ${P2(at(u2,r))} Z" fill="${col}" fill-opacity="${fillOp}"/>`;}
+  for(let i=0;i<n;i++){const rr=r+i*4.6;
+    s+=`<path d="M${P2(at(u1,rr))} A${rr} ${rr} 0 0 ${sw} ${P2(at(u2,rr))}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;}
+  if(dot){const bis=unit([u1[0]+u2[0],u1[1]+u2[1]]);const d=at(bis,r*.62);
+    s+=`<circle cx="${d[0].toFixed(1)}" cy="${d[1].toFixed(1)}" r="3.8" fill="${col}"/>`;}
+  return s;
+}
+function rightMark(f,an,col,fill){
+  const [a,v,b]=an.split('');const V=f.p[v],u1=unit(vec(V,f.p[a])),u2=unit(vec(V,f.p[b])),z=11;
+  const A=[V[0]+u1[0]*z,V[1]+u1[1]*z],C=[A[0]+u2[0]*z,A[1]+u2[1]*z],B=[V[0]+u2[0]*z,V[1]+u2[1]*z];
+  return `<polygon points="${P2(V)} ${P2(A)} ${P2(C)} ${P2(B)}" fill="${fill?col:'none'}" fill-opacity=".25" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+}
+
+/* ---------- 条件の描画 ---------- */
+function drawCond(f,c,i,colored){
+  const col=colored?CCOL[i]:'#555';let s='';
+  if(c.k==='P'){
+    [c.x,c.y].forEach(sd=>{if(colored)s+=segLine(f,sd[0],sd[1],col,7,.38);s+=chevrons(f,sd,c.tc,col);});
+  }else if(c.k==='S'){
+    const same=nSide(c.x)===nSide(c.y);
+    if(colored)[c.x,c.y].forEach(sd=>{s+=segLine(f,sd[0],sd[1],col,same?9:7,.38);});
+    if(!same)[c.x,c.y].forEach(sd=>{s+=ticks(f,sd,c.tc,col);});
+  }else{
+    [c.x,c.y].forEach(an=>{
+      if(c.r)s+=rightMark(f,an,col,colored);
+      else s+=arcs(f,an,19+i*5+(f.ang(an)<38?9:0),c.tc,col,colored?.3:0,colored);
+    });
+  }
+  return s;
+}
+
+/* ---------- 図全体（状態 st = {n:ヒント段階}） ---------- */
+function figSVG(P,st){
+  const f=P.f,n=st.n||0,C=P.conds;let s=`<svg viewBox="0 0 ${f.W} ${f.H}" class="fig" role="img" aria-label="問題の図">`;
+  /* 四角形などの塗り */
+  (P.shade||[]).forEach(sh=>{const pts=sh.pts.split('').map(l=>P2(f.p[l])).join(' ');
+    s+=`<polygon points="${pts}" fill="${sh.col||'#ffd8a8'}" fill-opacity="${sh.op||.35}" stroke="${sh.stroke||'#e8590c'}" stroke-width="2.2" stroke-linejoin="round" ${sh.dash?'stroke-dasharray="7 4"':''}/>`;});
+  /* 三角形の塗り */
+  if(P.tri&&n>=1){[0,1].forEach(i=>{
+    const pts=P.tri[i].split('').map(l=>P2(f.p[l])).join(' ');
+    s+=`<polygon points="${pts}" fill="${i?'#9775fa':'#ffa94d'}" fill-opacity=".24" stroke="${i?'#7048e8':'#f08c00'}" stroke-width="2.6" stroke-dasharray="${i?'8 5':'0'}" stroke-linejoin="round"/>`;});}
+  /* 平行線 ℓ m */
+  f.lines.forEach(l=>{const A=f.p[l.a],B=f.p[l.b],d=unit(vec(A,B)),e=22;
+    const a=[A[0]-d[0]*e,A[1]-d[1]*e],b=[B[0]+d[0]*e,B[1]+d[1]*e];
+    s+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#868e96" stroke-width="1.6"/>`;
+    s+=`<text x="${(b[0]-2).toFixed(1)}" y="${(b[1]-10).toFixed(1)}" font-size="17" font-style="italic" fill="#495057" text-anchor="middle">${l.t}</text>`;});
+  /* 辺 */
+  f.segs.forEach(([a,b])=>{s+=segLine(f,a,b,'#2b2f36',2.4,1);});
+  f.dash.forEach(([a,b])=>{s+=segLine(f,a,b,'#2b2f36',2,1,'stroke-dasharray="6 4"');});
+  /* 平行の印 */
+  f.par.forEach((g,j)=>{g.forEach(sd=>{s+=chevrons(f,sd,j+1,'#555');});});
+  /* 補助（たす・ひく用の薄い角） */
+  C.forEach((c,i)=>{if(c.extraA&&n>=i+1)c.extraA.forEach(an=>{s+=arcs(f,an,15,1,'#868e96',.18,false);});});
+  (P.fixed||[]).forEach(c=>{s+=drawCond(f,c,0,false);});
+  /* 仮定の印（まだ色がついていないもの） */
+  C.forEach((c,i)=>{if(c.given&&i>=n)s+=drawCond(f,c,i,false);});
+  /* 色つき */
+  C.forEach((c,i)=>{if(i<n)s+=`<g class="${i===n-1&&!st.goal?'pulse':''}">${drawCond(f,c,i,true)}</g>`;});
+  /* ゴール */
+  if(st.goal&&P.goal&&P.goal.draw){
+    const d=P.goal.draw,col=CCOL[3];
+    (d.S||[]).forEach(sd=>{s+=segLine(f,sd[0],sd[1],col,8,.4);});
+    (d.P||[]).forEach(sd=>{s+=segLine(f,sd[0],sd[1],col,6,.35);s+=chevrons(f,sd,1,col);});
+    (d.A||[]).forEach(an=>{s+=arcs(f,an,30,2,col,.28,true);});
+  }
+  /* 文字 */
+  f.tx.forEach(t=>{const q=f.p[t.at];s+=`<text x="${(q[0]+(t.dx||0)).toFixed(1)}" y="${(q[1]+(t.dy||0)).toFixed(1)}" font-size="${t.fs||17}" font-style="italic" text-anchor="middle" fill="#495057">${t.t}</text>`;});
+  Object.keys(f.p).forEach(n2=>{
+    if(f.nolab.includes(n2)||/[a-z]/.test(n2))return;
+    const q=f.p[n2];let off=f.lab[n2];
+    if(!off){const nb=[...(f.nb[n2]||[])];let cx=0,cy=0;nb.forEach(m=>{cx+=f.p[m][0];cy+=f.p[m][1];});
+      let v=nb.length?[q[0]-cx/nb.length,q[1]-cy/nb.length]:[0,0];
+      if(Math.hypot(...v)>=7){const u=unit(v);off=[u[0]*16,u[1]*16];}
+      else if(nb.length>=3)off=[0,-16];
+      else{const u=unit([q[0]-f.c[0],q[1]-f.c[1]]);off=[u[0]*16,u[1]*16];}}
+    s+=`<text x="${(q[0]+off[0]).toFixed(1)}" y="${(q[1]+off[1]+1).toFixed(1)}" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1f2933">${n2}</text>`;
+  });
+  return s+'</svg>';
+}
+
+/* ---------- 条件ヘルパ ---------- */
+const GIV=new Set(['仮定','直角','中点','二等分線','垂線','折り返し','回転','ひし形','長方形']);
+function mkCond(k,x,y,why,o){
+  const c=Object.assign({k,x,y,why:why||'仮定'},o||{});
+  c.given=(o&&o.g!==undefined)?o.g:GIV.has(c.why);
+  return c;
+}
+const S=(x,y,why,o)=>mkCond('S',x,y,why,o);
+const A=(x,y,why,o)=>mkCond('A',x,y,why,o);
+const PL=(x,y,why,o)=>mkCond('P',x,y,why,o);   // 平行の条件
+
+/* ---------- 合同条件の文 ---------- */
+const CONDTXT={
+  SSS:'3組の辺がそれぞれ等しい',
+  SAS:'2組の辺とその間の角がそれぞれ等しい',
+  ASA:'1組の辺とその両端の角がそれぞれ等しい',
+  'RHS-s':'直角三角形の斜辺と他の一辺がそれぞれ等しい',
+  'RHS-a':'直角三角形の斜辺と1つの鋭角がそれぞれ等しい'
+};
+const COND3=['SSS','SAS','ASA'], COND5=['SSS','SAS','ASA','RHS-s','RHS-a'];
+const ISO_WORDS=['二等辺三角形','正三角形','直角三角形','合同な三角形'];
+
+/* ---------- 問題の前処理 ---------- */
+function prep(P){
+  P.f=mkFig(P.fig());
+  const cnt={S:0,A:0,P:0};
+  P.conds.forEach(c=>{cnt[c.k]++;c.tc=cnt[c.k];});
+  /* 距離・角の候補名 */
+  const f=P.f,sides=new Map(),angs=new Map();
+  const addS=n=>{const k=nSide(n);if(!sides.has(k)&&f.p[n[0]]&&f.p[n[1]])sides.set(k,n);};
+  f.segs.forEach(([a,b])=>addS(a+b));
+  P.conds.forEach(c=>{if(c.k==='S'){addS(c.x);addS(c.y);}});
+  ((P.goal&&P.goal.draw&&P.goal.draw.S)||[]).forEach(addS);
+  /* 角の候補（辺でつながる点どうし） */
+  Object.keys(f.nb).forEach(v=>{const nb=[...f.nb[v]];
+    for(let i=0;i<nb.length;i++)for(let j=i+1;j<nb.length;j++){const nm=nb[i]+v+nb[j];
+      if(f.ang(nm)<176)angs.set(nk('∠'+nm),'∠'+nm);}});
+  P.conds.forEach(c=>{if(c.k==='A'){angs.set(nk('∠'+c.x),'∠'+c.x);angs.set(nk('∠'+c.y),'∠'+c.y);}});
+  ((P.goal&&P.goal.draw&&P.goal.draw.A)||[]).forEach(a=>angs.set(nk('∠'+a),'∠'+a));
+  P.sideNames=[...sides.values()];P.angNames=[...angs.values()];
+  P.nHint=P.conds.length+(P.goal?1:0);
+  return P;
+}
+
+/* ---------- 選択肢の自動生成 ---------- */
+function optsSide(P,ans){
+  const f=P.f,L=f.len(ans);let pool=P.sideNames.filter(n=>nk(n)!==nk(ans)&&Math.abs(f.len(n)-L)>L*.03);
+  if(pool.length<3){const extra=Object.keys(f.p).filter(a=>!/[a-z]/.test(a)).flatMap(a=>Object.keys(f.p).filter(b=>a<b&&!/[a-z]/.test(b)).map(b=>a+b))
+    .filter(n=>nk(n)!==nk(ans)&&Math.abs(f.len(n)-L)>L*.03&&!pool.some(q=>nk(q)===nk(n)));pool=pool.concat(shuf(extra));}
+  return shuf([ans,...shuf(pool).slice(0,3)]);
+}
+function optsAng(P,ans){
+  const f=P.f,nm=ans.slice(1),a0=f.ang(nm);
+  let pool=P.angNames.filter(n=>nk(n)!==nk(ans)&&Math.abs(f.ang(n.slice(1))-a0)>1.2);
+  return shuf([ans,...shuf(pool).slice(0,3)]);
+}
+function optsTri(ans){
+  const t=ans.slice(1),perms=[];
+  const go=(a,b)=>{if(!a.length){perms.push(b);return;}for(let i=0;i<a.length;i++)go(a.slice(0,i)+a.slice(i+1),b+a[i]);};
+  go(t,'');
+  return shuf([ans,...shuf(perms.filter(x=>x!==t)).slice(0,3).map(x=>'△'+x)]);
+}
+function parseBlank(P,spec,key){
+  const parts=spec.split('|'),ans=parts[0],m=parts[1]||'';let opts;
+  seed(P.id+':'+key);
+  if(m==='@S')opts=optsSide(P,ans);
+  else if(m==='@A')opts=optsAng(P,ans);
+  else if(m==='@T')opts=optsTri(ans);
+  else if(m==='@PC')opts=shuf(PCOND);
+  else if(m==='@C')opts=shuf(P.rhs?COND5.map(k=>CONDTXT[k]):COND3.map(k=>CONDTXT[k]));
+  else opts=shuf(parts);
+  return `<select class="bl" data-ans="${esc(ans)}" aria-label="空らん"><option value="">選ぶ</option>${opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`;
+}
+function markup(P,s,tag){
+  let idx=0,out='',last=0;const re=/\[\[(.+?)\]\]/g;let m;
+  while((m=re.exec(s))){out+=esc(s.slice(last,m.index));out+=parseBlank(P,m[1],tag+'-'+(idx++));last=m.index+m[0].length;}
+  return out+esc(s.slice(last));
+}
+
+/* ---------- 証明の文を組み立てる ---------- */
+function condLines(P,c,i){
+  const n=NUM[i];
+  if(c.lines)return (c.pre?[c.pre]:[]).concat(c.lines.map(l=>l.replace(/\{n\}/g,n)));
+  const L=[];if(c.pre)L.push(c.pre);
+  const an=s=>'∠'+s;
+  if(c.k==='S'){
+    if(nSide(c.x)===nSide(c.y))L.push(`[[${c.x}|@S]]は共通……${n}`);
+    else L.push(`${c.x}＝[[${c.y}|@S]]……${n}`);
+  }else{
+    if(c.why==='対頂角'){L.push('[[対頂角|錯角|同位角|共通角]]が等しいので，');L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]……${n}`);}
+    else if(c.why==='錯角')L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]（[[錯角|同位角|対頂角|共通角]]）……${n}`);
+    else if(c.why==='共通角')L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]（[[共通|対頂角|錯角|仮定]]）……${n}`);
+    else if(c.why==='底角')L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]……${n}`);
+    else if(c.r)L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]＝90°……${n}`);
+    else L.push(`${an(c.x)}＝[[${an(c.y)}|@A]]……${n}`);
+  }
+  return L;
+}
+function buildProof(P){
+  const G=[],T=P.tri;
+  if(P.head)G.push({g:'head',lines:P.head,ind:false});
+  else if(T)G.push({g:'head',lines:[`△${T[0]} と △${T[1]} で，`]});
+  P.conds.forEach((c,i)=>G.push({g:'c'+i,lines:condLines(P,c,i),ind:true}));
+  const nums=P.conds.map((_,i)=>NUM[i]).join('・');
+  if(T&&P.cond)G.push({g:'tail',lines:[`${nums}より，[[${CONDTXT[P.cond]}|@C]]ので，`,`△${T[0]}≡[[△${T[1]}|@T]]といえる。`]});
+  if(P.goal)G.push({g:'goal',lines:P.goal.lines});
+  return G;
+}
+function proofHTML(P){
+  const G=buildProof(P);
+  return `<div class="proof"><div class="pl"><span class="lab">【証明】</span></div>`+G.map(g=>
+    `<div class="grp" data-g="${g.g}">`+g.lines.map((l,j)=>`<div class="pl${g.ind?' ind':''}" data-g="${g.g}">${markup(P,l,g.g+j)}</div>`).join('')+'</div>').join('')+'</div>';
+}
+
+/* ---------- ヒント文 ---------- */
+const nm=(c,s)=>c.k==='A'?'∠'+s:s;
+const PCOND=['2組の向かい合う辺がそれぞれ平行','2組の向かい合う辺がそれぞれ等しい','1組の向かい合う辺が平行で等しい','2組の向かい合う角がそれぞれ等しい','対角線がそれぞれの中点で交わる'];
+function condHint(P,c,i){
+  const col=`<b class="c${i}">${CN[i]}</b>`;
+  const x=nm(c,c.x),y=nm(c,c.y);
+  const eq=`<b>${x}＝${y}</b>`;
+  const ex=c.extraA?c.extraA.map(a=>'∠'+a).join('・'):'';
+  if(c.t)return {title:c.ht||'ここに目をつけよう',html:c.t.replace(/\{c\}/g,col).replace(/\{eq\}/g,eq)};
+  if(c.k==='P')return {title:'平行に目をつけよう',html:`<b>${c.x}∥${c.y}</b>です（${col}の辺、矢じるしの印）。`};
+  if(c.k==='S'){
+    if(nSide(c.x)===nSide(c.y))return {title:'共通な辺をさがそう',html:`${col}の辺 <b>${c.x}</b> は、2つの三角形が<b>両方にふくんでいる辺</b>です。問題文には書かれていませんが、図から自分で見つけ出します。証明では「${c.x}は共通」と書きます。`};
+    if(c.why==='中点')return {title:'中点で長さが等しい',html:`中点で2つに分けた長さは等しいので、${eq}です。${col}の辺に目をつけましょう。`};
+    if(c.why==='正三角形'||c.why==='正方形')return {title:'正三角形（正方形）の辺は等しい',html:`正三角形（正方形）の辺はすべて等しいので、${eq}です。${col}の辺に目をつけます。`};
+    return {title:'等しい辺に目をつけよう',html:`問題文（仮定）より ${eq} です。図の${col}の辺（同じ数の印）に目をつけます。`};
+  }
+  if(c.r)return {title:'直角（90°）に目をつけよう',html:`垂線をおろしているので、どちらも <b>90°</b> です。${col}の直角の印（□）に目をつけましょう。${eq}（＝90°）。`};
+  switch(c.why){
+    case '対頂角':return {title:'対頂角に目をつけよう',html:`2直線が交わってできる、向かい合った角を<b>対頂角</b>といいます。対頂角は必ず等しいので、${eq}です（${col}の角）。`};
+    case '同位角':return {title:'同位角に目をつけよう',html:`${x} と ${y} は<b>同位角</b>（同じ向きの位置にある角）です。同位角が等しければ平行になります（${col}の角）。`};
+    case '錯角':return {title:'平行線の錯角に目をつけよう',html:`平行な2本の線に、1本の線が交わっています。<b>Z の形</b>の位置にある角が<b>錯角</b>で、平行なら必ず等しくなります。${eq}（${col}の角）。`};
+    case '共通角':return {title:'共通な角をさがそう',html:`${x} と ${y} は、じつは<b>同じ角</b>です（2つの三角形がどちらもふくんでいる角）。${col}の角に目をつけましょう。証明では「共通」と書きます。`};
+    case '底角':return {title:'二等辺三角形の底角に目をつけよう',html:`二等辺三角形の<b>2つの底角は等しい</b>ので、${eq}です（${col}の角）。問題文には書かれていない、自分で見つける条件です。`};
+    case '折り返し':return {title:'折り返した角は等しい',html:`折り目で折り返すと、ぴったり重なる角は等しくなります。${eq}（${col}の角）。`};
+    case '二等分線':return {title:'角の二等分線は角を半分にする',html:`角の二等分線は、角を同じ大きさの2つに分けます。${eq}（${col}の角）。`};
+    case '角をたす':return {title:'角をたして等しくする',html:`${col}の2つの角は、どちらも <b>${ex}</b>（うすい灰色の角）に <b>${c.w||'60°'}</b> をたした角です。同じ大きさに同じ大きさをたしたのだから、${eq}になります。`};
+    case '角をひく':return {title:'角をひいて等しくする',html:`${col}の2つの角は、どちらも ${c.w||'60°'} から <b>${ex}</b>（うすい灰色の角）をひいた角です。同じ大きさから同じ大きさをひいたのだから、${eq}になります。`};
+    case '回転':return {title:'回転した角',html:`${eq}です。`};
+    default:return {title:'等しい角に目をつけよう',html:`問題文（仮定）より ${eq} です。図の${col}の角に目をつけます。`};
+  }
+}
+function hintInfo(P,k){ /* k: 1始まり */
+  const nC=P.conds.length;
+  if(k<=nC){
+    const c=P.conds[k-1],h=condHint(P,c,k-1);let html=h.html;
+    if(k===1&&P.tri)html=`まず <b>△${P.tri[0]}</b>（オレンジ）と <b>△${P.tri[1]}</b>（むらさき）の2つの三角形に目をつけます。<br>`+html;
+    if(k===nC&&!P.goal&&P.cond)html+=`<br>これで ${nC} つそろいました。使える合同条件は「<b>${CONDTXT[P.cond]}</b>」です。`;
+    if(k===nC&&P.cond&&P.goal)html+=`<br>${nC} つそろいました。使える合同条件は「<b>${CONDTXT[P.cond]}</b>」です。`;
+    return {title:`ヒント${k}　${h.title}`,html,hl:['c'+(k-1)].concat(k===1?['head']:[]).concat(k===nC&&!P.goal?['tail']:[]),ci:k-1};
+  }
+  return {title:`ヒント${k}　ゴールを確認しよう`,html:P.goal.hint||'',hl:['goal'].concat(P.cond?['tail']:[]),ci:3,goal:true};
+}
+
+/* ---------- 問題カードの生成 ---------- */
+function problemCard(P,opt={}){
+  const sec=document.createElement('section');sec.className='card prob';sec.id='p-'+P.id;
+  const done=LS.get('heiko:'+P.id)==='ok';
+  const kind=P.kind||'pr';
+  const tagname={ex:'例題',pr:'練習',ts:'テスト'}[kind];
+  const hintsOn=!opt.noHint&&kind!=='ts';
+  const hb=hintsOn?`<div class="hintbar">${Array.from({length:P.nHint},(_,i)=>`<button class="h${Math.min(i,3)}" data-h="${i+1}" ${i?'disabled':''}>ヒント${i+1}</button>`).join('')}<button class="plain" data-hide>ヒントをかくす</button></div><div class="hinttext"></div>`:'';
+  sec.innerHTML=`<header><span class="tag ${kind}">${tagname}</span><b>${esc(P.lab||'')}</b><span class="done">${done?'✔ 完成ずみ':''}</span></header>
+  <div class="stem">${esc(P.stem)}</div>
+  <div class="cols"><div class="figbox"><div class="figwrap"></div></div>
+  <div class="work">${hb}${proofHTML(P)}
+  <div class="acts"><button data-check>答え合わせ</button><button class="sub" data-show ${opt.noReveal?'hidden':''}>答えを見る</button><button class="gray" data-reset>やり直し</button><span class="result" aria-live="polite"></span></div></div></div>`;
+  const st={n:0,goal:false};
+  const wrap=sec.querySelector('.figwrap');
+  const draw=()=>{wrap.innerHTML=figSVG(P,st);};draw();
+  const grp=sec.querySelectorAll('.pl[data-g]');
+  const setHL=(gs,ci)=>{grp.forEach(e=>{e.classList.remove('hl','hl0','hl1','hl2','hl3');if(gs&&gs.includes(e.dataset.g))e.classList.add('hl','hl'+ci);});};
+  const text=sec.querySelector('.hinttext');
+  sec.querySelectorAll('.hintbar button[data-h]').forEach(b=>b.addEventListener('click',()=>{
+    const k=+b.dataset.h,h=hintInfo(P,k);
+    st.n=h.goal?P.conds.length:k;st.goal=!!h.goal;draw();
+    text.classList.add('show');text.innerHTML=`<div class="ht">${esc(h.title)}</div>${h.html}`;
+    setHL(h.hl,h.ci);
+    sec.querySelectorAll('.hintbar button[data-h]').forEach(x=>{const j=+x.dataset.h;x.classList.toggle('on',j===k);if(j===k+1)x.disabled=false;});
+  }));
+  const hide=sec.querySelector('[data-hide]');
+  if(hide)hide.addEventListener('click',()=>{st.n=0;st.goal=false;draw();text.classList.remove('show');setHL(null);
+    sec.querySelectorAll('.hintbar button[data-h]').forEach(x=>x.classList.remove('on'));});
+  const res=sec.querySelector('.result');
+  const sels=()=>[...sec.querySelectorAll('select.bl')];
+  sec.querySelector('[data-check]').addEventListener('click',()=>{
+    let ng=0,empty=0;
+    sels().forEach(s=>{s.classList.remove('ok','ng','shown');
+      if(!s.value){empty++;s.classList.add('ng');return;}
+      if(nk(s.value)===nk(s.dataset.ans))s.classList.add('ok');else{ng++;s.classList.add('ng');}});
+    if(!ng&&!empty){res.className='result ok';res.textContent='🎉 全部正解！ 証明が完成しました。';LS.set('heiko:'+P.id,'ok');hanafubuki();sec.querySelector('.done').textContent='✔ 完成ずみ';
+      document.dispatchEvent(new CustomEvent('heiko-progress'));}
+    else{res.className='result ng';res.textContent=`まちがい ${ng} か所・未入力 ${empty} か所があります。`+(hintsOn?'ヒントを使ってもう一度考えてみましょう。':'');}
+  });
+  const show=sec.querySelector('[data-show]');
+  if(show)show.addEventListener('click',()=>{sels().forEach(s=>{s.value=s.dataset.ans;s.classList.remove('ok','ng');s.classList.add('shown');});
+    res.className='result';res.textContent='答えを表示しました。もう一度、自分で書いてみましょう。';});
+  sec.querySelector('[data-reset]').addEventListener('click',()=>{sels().forEach(s=>{s.value='';s.classList.remove('ok','ng','shown');});res.textContent='';});
+  sec._P=P;sec._sels=sels;
+  return sec;
+}
+
+
+/* =========================================================
+   問題データ（図は座標から計算して作るので、等しい長さ・角はぴったり等しい）
+   ========================================================= */
+const PB={};
+const mk=o=>{PB[o.id]=prep(o);return PB[o.id];};
+
+/* ---------- 共通の図の形 ---------- */
+// 平行四辺形：L の順に 左上・左下・右下・右上（AB∥DC，AD∥BC）
+const PGM=L=>pt(L,[[95,30],[35,180],[215,180],[275,30]]);
+const PGM2=L=>pt(L,[[35,30],[95,180],[275,180],[215,30]]);          // 向きを変えたもの
+const PGMO=(L,o,P2x)=>{const p=(P2x?PGM2:PGM)(L);p[o]=inter(p[L[0]],p[L[2]],p[L[1]],p[L[3]]);return p;};
+const parAll=L=>[[L[0]+L[3],L[1]+L[2]],[L[0]+L[1],L[3]+L[2]]];     // AD∥BC ，AB∥DC
+const CHECK_PAR='[[錯角|同位角|対頂角|共通角]]';
+const OPP_EQ='[[等しい|平行|垂直|2倍]]';
+const PGW='[[平行四辺形|台形|長方形|ひし形]]';
+const WHYQ=(s,o)=>Object.assign({t:s,ht:'定理から見つけよう'},o||{});
+
+/* ===================== 第0章 平行四辺形の定義と定理 ===================== */
+mk({id:'th-e1',kind:'ex',lab:'例題1',stem:'四角形ABCDが平行四辺形のとき，AB＝CD，AD＝BC，∠A＝∠C となることを証明せよ。',
+  fig:()=>({pts:PGM('ABCD'),segs:'AB BC CD DA BD',par:parAll('ABCD')}),
+  tri:['ABD','CDB'],
+  conds:[A('ABD','CDB','錯角',{pre:'四角形ABCDは平行四辺形だから，AB∥DC，AD∥BC より，'}),A('ADB','CBD','錯角'),S('BD','BD','共通')],cond:'ASA',
+  goal:{lines:['よって，AB＝[[CD|@S]]，また，AD＝[[BC|@S]]，そして，∠A＝[[∠C|∠B|∠D|∠ABD]]である。','よって，平行四辺形の向かい合う辺と角は，それぞれ'+OPP_EQ+'。'],
+    draw:{S:['AB','CD','AD','BC'],A:['DAB','BCD']},
+    hint:'△ABD≡△CDB がいえたので、<b>対応する辺と角は等しい</b>。AB と CD、AD と BC、∠A と ∠C（ピンク）が等しくなります。これが「平行四辺形の向かい合う辺と角は等しい」の証明です。'}});
+mk({id:'th-p1',kind:'pr',lab:'練習1',stem:'平行四辺形PQRSについて，2組の対辺はそれぞれ等しく，2組の対角もそれぞれ等しいことを証明せよ。',
+  fig:()=>({pts:PGM('PQRS'),segs:'PQ QR RS SP QS',par:parAll('PQRS')}),
+  tri:['PQS','RSQ'],
+  conds:[A('PSQ','RQS','錯角',{pre:'四角形PQRSは平行四辺形だから，PS∥QR，PQ∥SR より，'}),A('PQS','RSQ','錯角'),S('QS','QS','共通')],cond:'ASA',
+  goal:{lines:['よって，PQ＝[[SR|@S]]，PS＝[[QR|@S]]，∠P＝[[∠R|∠Q|∠S|∠PQS]]である。','よって，平行四辺形の2組の対辺は等しく，2組の対角も等しいといえる。'],
+    draw:{S:['PQ','SR','PS','QR'],A:['SPQ','QRS']},
+    hint:'△PQS≡△RSQ がいえたので、対応する辺 PQ と SR、PS と QR、対応する角 ∠P と ∠R（ピンク）は等しくなります。'}});
+mk({id:'th-e2',kind:'ex',lab:'例題2',stem:'四角形ABCDが平行四辺形ならば，AO＝CO，BO＝DO となる（対角線はそれぞれの中点で交わる）。このことを証明せよ。',
+  fig:()=>({pts:PGMO('ABCD','O'),segs:'AB BC CD DA AO OC BO OD',par:parAll('ABCD')}),
+  tri:['ABO','CDO'],
+  conds:[A('ABO','CDO','錯角',{pre:'四角形ABCDは平行四辺形だから，AB∥DC より，'}),A('BAO','DCO','錯角'),
+    S('AB','DC','定理',{lines:['平行四辺形の向かい合う辺は[[等しい|平行|垂直]]ので，','AB＝[[DC|@S]]……{n}'],t:'平行四辺形の<b>向かい合う辺は等しい</b>（さきほど証明した定理）ので、{eq}です（{c}の辺）。問題文には書かれていない条件を、<b>定理から自分で見つけます</b>。',ht:'定理から等しい辺を見つけよう'})],cond:'ASA',
+  goal:{lines:['よって，AO＝[[CO|@S]]，BO＝[[DO|@S]]となる。','以上より，平行四辺形の対角線はそれぞれの[[中点|頂点|垂線|二等分線]]で交わるといえる。'],
+    draw:{S:['AO','CO','BO','DO']},hint:'△ABO≡△CDO がいえたので、対応する辺 AO と CO、BO と DO は等しくなります（ピンク）。<b>2本の対角線が、それぞれの真ん中（中点）で交わる</b>ということです。'}});
+mk({id:'th-p2',kind:'pr',lab:'練習2',stem:'四角形ABCDが平行四辺形ならば，AO＝CO，BO＝DO であることを，△AOD と △COB の合同を使って証明せよ。',
+  fig:()=>({pts:PGMO('ABCD','O'),segs:'AB BC CD DA AO OC BO OD',par:parAll('ABCD')}),
+  tri:['AOD','COB'],
+  conds:[A('OAD','OCB','錯角',{pre:'四角形ABCDは平行四辺形だから，AD∥BC より，'}),A('ODA','OBC','錯角'),
+    S('AD','CB','定理',{lines:['平行四辺形の向かい合う辺は[[等しい|平行|垂直]]ので，','AD＝[[CB|@S]]……{n}'],t:'平行四辺形の<b>向かい合う辺は等しい</b>ので、{eq}です（{c}の辺）。',ht:'定理から等しい辺を見つけよう'})],cond:'ASA',
+  goal:{lines:['よって，AO＝[[CO|@S]]，BO＝[[DO|@S]]である。','したがって，平行四辺形の対角線はそれぞれの[[中点|頂点|垂線|二等分線]]で交わる。'],
+    draw:{S:['AO','CO','BO','DO']},hint:'△AOD≡△COB がいえたので、対応する辺 AO と CO、DO と BO は等しくなります（ピンク）。'}});
+const perpFig=()=>{const p=PGM('ABCD');p.P=foot(p.A,p.B,p.D);p.Q=foot(p.C,p.B,p.D);return {pts:p,segs:'AB BC CD DA BP PQ QD AP CQ',par:parAll('ABCD'),nolab:''};};
+mk({id:'th-e3',kind:'ex',lab:'例題3',stem:'平行四辺形ABCDの対角線BDに，点A，Cから垂線をおろす。その足をP，Qとするとき，AP＝CQ となることを証明しなさい。',
+  fig:perpFig,tri:['ABP','CDQ'],rhs:true,
+  conds:[S('AB','DC','定理',{lines:['平行四辺形の向かい合う辺は平行で[[等しい|平行|垂直]]から，','AB∥[[DC|@S]]であり，また，AB＝[[DC|@S]]……{n}'],t:'平行四辺形の<b>向かい合う辺は等しい</b>ので、{eq}です（{c}の辺）。<b>斜辺</b>どうしが等しいということになります。',ht:'斜辺に目をつけよう'}),
+    A('ABP','CDQ','錯角',{pre:'AB∥DC だから，'}),A('APB','CQD','直角',{r:true})],cond:'RHS-a',
+  goal:{lines:['よって，AP＝[[CQ|@S]]といえる。'],draw:{S:['AP','CQ']},hint:'△ABP≡△CDQ がいえたので、対応する辺 AP と CQ は等しくなります（ピンク）。'}});
+const perpFig2=()=>{const p=PGM('ABCD');p.M=foot(p.B,p.A,p.C);p.N=foot(p.D,p.A,p.C);return {pts:p,segs:'AB BC CD DA AM MN NC BM DN',par:parAll('ABCD')};};
+mk({id:'th-p3',kind:'pr',lab:'練習3',stem:'平行四辺形ABCDの対角線ACに，点B，Dから垂線をおろし，AC上の足をそれぞれM，Nとする。このとき BM＝DN であることを証明せよ。',
+  fig:perpFig2,tri:['ABM','CDN'],rhs:true,
+  conds:[A('BAM','DCN','錯角',{pre:'平行四辺形ABCDの向かい合う辺は平行だから，AB∥DC。'}),A('AMB','CND','直角',{r:true}),
+    S('AB','CD','定理',{lines:['平行四辺形の向かい合う辺は[[等しい|平行|垂直]]ので，','AB＝[[CD|@S]]……{n}'],t:'平行四辺形の<b>向かい合う辺は等しい</b>ので、{eq}です（{c}の辺）。',ht:'斜辺に目をつけよう'})],cond:'RHS-a',
+  goal:{lines:['よって，BM＝[[DN|@S]]といえる。'],draw:{S:['BM','DN']},hint:'△ABM≡△CDN がいえたので、対応する辺 BM と DN は等しくなります（ピンク）。'}});
+/* テスト（第0章） */
+mk({id:'th-t1',kind:'ts',lab:'テスト(1)',stem:'平行四辺形EFGHの対角線の交点をOとする。このとき EO＝GO，FO＝HO となることを証明せよ。',
+  fig:()=>({pts:PGMO('EFGH','O',true),segs:'EF FG GH HE EO OG FO OH',par:parAll('EFGH')}),
+  tri:['EFO','GHO'],
+  conds:[A('FEO','HGO','錯角',{pre:'平行四辺形EFGHの向かい合う辺は平行だから，EF∥HG より，'}),A('EFO','GHO','錯角'),
+    S('EF','HG','定理',{lines:['平行四辺形の向かい合う辺は[[等しい|平行|垂直]]ので，','EF＝[[HG|@S]]……{n}']})],cond:'ASA',
+  goal:{lines:['よって，EO＝[[GO|@S]]，FO＝[[HO|@S]]といえる。'],draw:{S:['EO','GO','FO','HO']},hint:''}});
+mk({id:'th-t2',kind:'ts',lab:'テスト(2)',stem:'平行四辺形STUVの対角線SUに，点T，Vから垂線をおろし，SU上の足をそれぞれX，Yとする。このとき TX＝VY であることを証明せよ。',
+  fig:()=>{const p=PGM2('STUV');p.X=foot(p.T,p.S,p.U);p.Y=foot(p.V,p.S,p.U);return {pts:p,segs:'ST TU UV VS SX XY YU TX VY',par:parAll('STUV')};},
+  tri:['STX','UVY'],rhs:true,
+  conds:[A('TSX','VUY','錯角',{pre:'平行四辺形STUVの向かい合う辺は平行だから，ST∥VU より，'}),A('SXT','UYV','直角',{r:true}),
+    S('ST','UV','定理',{lines:['平行四辺形の向かい合う辺は[[等しい|平行|垂直]]ので，','ST＝[[UV|@S]]……{n}']})],cond:'RHS-a',
+  goal:{lines:['よって，TX＝[[VY|@S]]といえる。'],draw:{S:['TX','VY']},hint:''}});
+mk({id:'th-t3',kind:'ts',lab:'テスト(3)',stem:'平行四辺形KLMNの対角線の交点をOとする。△KLO≡△MNO であることを証明せよ。',
+  fig:()=>({pts:PGMO('KLMN','O'),segs:'KL LM MN NK KO OM LO ON',par:parAll('KLMN')}),
+  tri:['KLO','MNO'],
+  conds:[A('LKO','NMO','錯角',{pre:'平行四辺形KLMNの向かい合う辺は平行だから，KL∥NM より，'}),A('KLO','MNO','錯角'),
+    S('KL','NM','定理',{lines:['平行四辺形の向かい合う辺は[[等しい|平行|垂直]]ので，','KL＝[[NM|@S]]……{n}']})],cond:'ASA'});
+
+/* ===================== 第1章 平行四辺形になるための条件 ===================== */
+/* 条件① 2組の対辺がそれぞれ等しい */
+const jkSides=(id,kind,lab,L,fx)=>{const [a,b,c,d]=L.split('');
+  mk({id,kind,lab,stem:`${a}${b}＝${c}${d}，${a}${d}＝${b}${c} ならば，四角形${L}は平行四辺形となることを証明しなさい。`,
+    fig:()=>({pts:(fx?PGM2:PGM)(L),segs:`${a}${b} ${b}${c} ${c}${d} ${d}${a} ${b}${d}`}),tri:[`${a}${b}${d}`,`${c}${d}${b}`],
+    conds:[S(a+b,c+d),S(a+d,c+b),S(b+d,b+d,'共通')],cond:'SSS',
+    goal:{lines:[`よって，∠${a}${b}${d}＝[[∠${c}${d}${b}|@A]]であり，${CHECK_PAR}が等しいので，${a}${b}∥${c}${d} となる。`,
+      `また，∠${a}${d}${b}＝[[∠${c}${b}${d}|@A]]であり，錯角が等しいので，${a}${d}∥${b}${c} となる。`,
+      `2組の向かい合う辺がそれぞれ[[平行|等しい|垂直|2倍]]なので，四角形${L}は平行四辺形であるといえる。`],
+      draw:{P:[a+b,c+d,a+d,b+c]},
+      hint:`△${a}${b}${d}≡△${c}${d}${b} がいえたので、<b>対応する角は等しい</b>。∠${a}${b}${d} と ∠${c}${d}${b}（ピンク）は<b>錯角</b>の位置なので、錯角が等しい → <b>平行</b>（${a}${b}∥${c}${d}）。もう1組も同じようにいえて、2組の向かい合う辺が平行になるので平行四辺形です。`}});};
+jkSides('jk-e1','ex','例題1','ABCD');
+jkSides('jk-p1a','pr','練習1(1)','PQRS');
+jkSides('jk-t1','ts','テスト(1)','WXYZ',true);
+
+/* 条件④ 2組の対角がそれぞれ等しい */
+const jkAngles=(id,kind,lab,L,E,fx)=>{const [a,b,c,d]=L.split('');
+  const ext=p=>{const A0=p[a],B0=p[b];p[E]=[B0[0]+(B0[0]-A0[0])*.55,B0[1]+(B0[1]-A0[1])*.55];return p;};
+  mk({id,kind,lab,stem:`∠${a}＝∠${c}，∠${a}${b}${c}＝∠${d} のとき，四角形${L}は平行四辺形であることを証明しなさい。`,
+    fig:()=>({pts:ext((fx?PGM2:PGM)(L)),segs:`${a}${b} ${b}${c} ${c}${d} ${d}${a}`,dash:`${b}${E}`}),
+    conds:[A(d+a+b,b+c+d,'仮定',{lines:[`${a}${b}を延長して点${E}をとる。`,`仮定より，∠${a}＝[[∠${c}|∠${b}|∠${d}|∠${E}]]……{n}`],t:'<b>2組の向かい合う角が等しい</b>という仮定です。∠'+a+'＝∠'+c+'（{c}の角）に目をつけます。',ht:'仮定：向かい合う角が等しい'}),
+      A(a+b+c,c+d+a,'仮定',{lines:[`また，∠${a}${b}${c}＝[[∠${d}|∠${a}|∠${c}|∠${E}]]……{n}`],t:`もう1組の向かい合う角 ∠${a}${b}${c}＝∠${d}（{c}の角）です。`,ht:'もう1組の向かい合う角'}),
+      A(d+a+b,E+b+c,'同位角',{lines:[`四角形の内角の和は360°だから，∠${a}＋∠${c}＋∠${a}${b}${c}＋∠${d}＝[[360|180|90|720]]°．`,
+        `①・②より，2∠${a}＋2∠${a}${b}${c}＝360° だから，∠${a}＋∠${a}${b}${c}＝[[180|90|360|60]]°．`,
+        `∠${E}${b}${c}＋∠${a}${b}${c}＝180° だから，∠${a}＝[[∠${E}${b}${c}|∠${a}${b}${c}|∠${b}${c}${d}|∠${d}]]……{n}`],
+        t:`四角形の内角の和は<b>360°</b>。①②から 2∠${a}＋2∠${a}${b}${c}＝360°、よって <b>∠${a}＋∠${a}${b}${c}＝180°</b>。一方、一直線の角で ∠${E}${b}${c}＋∠${a}${b}${c}＝180°。だから <b>∠${a}＝∠${E}${b}${c}</b>（{c}の角）になります。`,ht:'角の和を計算して、同位角をつくる'})],
+    goal:{lines:[`[[同位角|錯角|対頂角|共通角]]が等しいので，${a}${d}∥[[${b}${c}|${a}${b}|${c}${d}|${b}${d}]]．`,`同じようにして ${a}${b}∥${d}${c} もいえる。`,
+      `2組の向かい合う辺がそれぞれ[[平行|等しい|垂直|2倍]]なので，四角形${L}は平行四辺形である。`],draw:{P:[a+d,b+c,a+b,d+c]},
+      hint:`③より ∠${a}＝∠${E}${b}${c}。これは<b>同位角</b>が等しいということなので、${a}${d}∥${b}${c}。同じようにして ${a}${b}∥${d}${c} もいえます。2組の向かい合う辺が平行になるので平行四辺形です。`}});};
+jkAngles('jk-e2','ex','例題2','ABCD','E');
+jkAngles('jk-p1b','pr','練習1(2)','PQRS','T');
+
+/* 条件⑤ 対角線がそれぞれの中点で交わる */
+const jkDiag=(id,kind,lab,L,M,fx)=>{const [a,b,c,d]=L.split('');
+  mk({id,kind,lab,stem:`${a}${M}＝${c}${M}，${b}${M}＝${d}${M} ならば，四角形${L}は平行四辺形であることを証明しなさい。`,
+    fig:()=>({pts:PGMO(L,M,fx),segs:`${a}${b} ${b}${c} ${c}${d} ${d}${a} ${a}${M} ${M}${c} ${b}${M} ${M}${d}`}),tri:[`${a}${b}${M}`,`${c}${d}${M}`],
+    conds:[S(a+M,c+M),S(b+M,d+M),A(a+M+b,c+M+d,'対頂角')],cond:'SAS',
+    goal:{lines:[`よって，${a}${b}＝[[${c}${d}|@S]]……④`,`同じようにして △${a}${M}${d}≡△${c}${M}${b} だから，${a}${d}＝[[${c}${b}|@S]]……⑤`,
+      `④・⑤より，2組の向かい合う辺がそれぞれ${OPP_EQ}ので，四角形${L}は平行四辺形である。`],draw:{S:[a+b,c+d,a+d,b+c]},
+      hint:`△${a}${b}${M}≡△${c}${d}${M} がいえたので、対応する辺 ${a}${b} と ${c}${d} は等しくなります。同じように △${a}${M}${d}≡△${c}${M}${b} から ${a}${d}＝${c}${b}。<b>2組の向かい合う辺がそれぞれ等しい</b>ので、平行四辺形です（条件②を使います）。`}});};
+jkDiag('jk-e3','ex','例題3','ABCD','M');
+jkDiag('jk-p2b','pr','練習2(2)','PQRS','O');
+jkDiag('jk-t3','ts','テスト(3)','EFGH','O',true);
+
+/* 条件③ 1組の対辺が平行で等しい */
+mk({id:'jk-e4',kind:'ex',lab:'例題4',stem:'AB＝CD，AB∥CD ならば，四角形ABCDは平行四辺形であることを証明しなさい。',
+  fig:()=>({pts:PGM('ABCD'),segs:'AB BC CD DA BD',par:[['AB','DC']]}),tri:['ABD','CDB'],
+  conds:[S('AB','CD'),S('BD','BD','共通'),A('ABD','CDB','錯角',{pre:'AB∥CD より，'})],cond:'SAS',
+  goal:{lines:['よって，AD＝[[BC|@S]]……④','①・④より，2組の向かい合う辺がそれぞれ'+OPP_EQ+'ので，四角形ABCDは平行四辺形といえる。'],draw:{S:['AD','BC']},
+    hint:'△ABD≡△CDB がいえたので、対応する辺 AD と BC は等しくなります（ピンク）。①の AB＝CD とあわせて、<b>2組の向かい合う辺がそれぞれ等しい</b>ので平行四辺形です。'}});
+mk({id:'jk-p2a',kind:'pr',lab:'練習2(1)',stem:'四角形PQRSで，PS＝QR，PS∥QR ならば，四角形PQRSは平行四辺形であることを証明しなさい。',
+  fig:()=>({pts:PGM('PQRS'),segs:'PQ QR RS SP QS',par:[['PS','QR']]}),tri:['PQS','RSQ'],
+  conds:[S('PS','RQ'),A('PSQ','RQS','錯角',{pre:'PS∥QR より，'}),S('QS','QS','共通')],cond:'SAS',
+  goal:{lines:['よって，PQ＝[[SR|@S]]……④','①・④より，2組の向かい合う辺がそれぞれ'+OPP_EQ+'ので，四角形PQRSは平行四辺形といえる。'],draw:{S:['PQ','SR']},
+    hint:'△PQS≡△RSQ がいえたので、対応する辺 PQ と SR は等しくなります（ピンク）。①の PS＝QR とあわせて、2組の向かい合う辺が等しいので平行四辺形です。'}});
+
+/* 平行四辺形から別の平行四辺形をつくる */
+const diagPts=(L,fx,k1,k2)=>{const [a,b,c,d]=L.split('');const p=PGMO(L,'O',fx);return p;};
+mk({id:'jk-e5',kind:'ex',lab:'例題5',stem:'平行四辺形ABCDの対角線上に，AP＝CQ，BR＝DS となる点P，Q，R，Sをとるとき，四角形PRQSは平行四辺形となることを証明しなさい。',
+  fig:()=>{const p=PGMO('ABCD','O');p.P=lerp(p.A,p.O,.45);p.Q=lerp(p.C,p.O,.45);p.R=lerp(p.B,p.O,.4);p.S=lerp(p.D,p.O,.4);
+    return {pts:p,segs:'AB BC CD DA AP PO OQ QC BR RO OS SD PR RQ QS SP',lab:{P:[-14,-10],Q:[14,12],R:[-14,10],S:[14,-10],O:[12,-14]}};},
+  shade:[{pts:'PRQS'}],fixed:[S('AP','CQ','仮定',{tc:3}),S('BR','DS','仮定',{tc:4})],
+  conds:[S('PO','QO','定理',{lines:['平行四辺形の対角線はそれぞれの中点で交わるので，AO＝[[CO|@S]]．','ここで AP＝CQ だから，PO＝AO−AP＝CO−CQ＝[[QO|@S]]……{n}'],t:'平行四辺形の<b>対角線は中点で交わる</b>ので AO＝CO。そこから AP＝CQ をひくと <b>PO＝QO</b> になります（{c}の辺）。',ht:'PO＝QO をみつけよう'}),
+    S('RO','SO','定理',{lines:['また，BO＝[[DO|@S]]，BR＝DS だから，','RO＝BO−BR＝DO−DS＝[[SO|@S]]……{n}'],t:'同じように BO＝DO から BR＝DS をひくと <b>RO＝SO</b> になります（{c}の辺）。',ht:'RO＝SO をみつけよう'})],
+  goal:{lines:['①・②より，四角形PRQSの[[対角線|対辺|対角|高さ]]がそれぞれの[[中点|頂点|垂線|二等分線]]で交わるので，','四角形PRQSは'+PGW+'である。'],draw:{S:['PO','QO','RO','SO']},
+    hint:'①②より、PQ と RS が O でそれぞれ真ん中（中点）で交わっています。<b>対角線がそれぞれの中点で交わる</b>四角形は平行四辺形です（条件⑤）。'}});
+const jkDiagPt=(id,lab,L,names,which)=>{ // PQRS の対角線上に4点
+  const [P,Q,R,S4]=L.split(''),[a,b,c,d]=names.split('');
+  // which=1: A on PO, B on QO, C on RO, D on SO（PA＝RC，QB＝SD）／ which=2: A on QO, B on RO, C on SO, D on PO（QA＝SC，PD＝RB）
+  const dg=which===1?[{X:P,Y:R,u:a,v:c,k:.45},{X:Q,Y:S4,u:b,v:d,k:.4}]:[{X:Q,Y:S4,u:a,v:c,k:.45},{X:P,Y:R,u:d,v:b,k:.4}];
+  const ptsFn=()=>{const p=PGMO(L,'O');dg.forEach(g=>{p[g.u]=lerp(p[g.X],p.O,g.k);p[g.v]=lerp(p[g.Y],p.O,g.k);});return p;};
+  const gv=dg.map(g=>`${g.X}${g.u}＝${g.Y}${g.v}`);
+  const mkc=(g,idx)=>S(g.u+'O',g.v+'O','定理',{
+    lines:[`平行四辺形${L}の対角線はそれぞれの中点で交わるので，${g.X}O＝[[${g.Y}O|@S]]．`,`ここで ${gv[idx]} だから，O${g.u}＝${g.X}O−${g.X}${g.u}＝${g.Y}O−${g.Y}${g.v}＝[[O${g.v}|@S]]……{n}`],
+    t:`平行四辺形の<b>対角線は中点で交わる</b>ので、${g.X}O＝${g.Y}O。そこから ${gv[idx]} をひくと <b>O${g.u}＝O${g.v}</b> になります（{c}の辺）。`,ht:`O${g.u}＝O${g.v} をみつけよう`});
+  mk({id,kind:'pr',lab,stem:`平行四辺形${L}の対角線上に，${gv[0].replace('＝','＝')}，${gv[1]} となる点${a}，${b}，${c}，${d}をとると，四角形${a}${b}${c}${d}が平行四辺形となることを証明せよ。`,
+    fig:()=>({pts:ptsFn(),segs:`${P}${Q} ${Q}${R} ${R}${S4} ${S4}${P} ${a}${b} ${b}${c} ${c}${d} ${d}${a}`,dash:`${P}${R} ${Q}${S4}`,lab:{O:[12,-14]}}),
+    shade:[{pts:a+b+c+d}],fixed:dg.map((g,i)=>S(g.X+g.u,g.Y+g.v,'仮定',{tc:3+i})),
+    conds:[mkc(dg[0],0),mkc(dg[1],1)],
+    goal:{lines:[`①・②より，四角形${a}${b}${c}${d}の[[対角線|対辺|対角|高さ]]がそれぞれの[[中点|頂点|垂線|二等分線]]で交わるので，`,`四角形${a}${b}${c}${d}は`+PGW+'である。'],
+      draw:{S:[dg[0].u+'O',dg[0].v+'O',dg[1].u+'O',dg[1].v+'O']},
+      hint:`①②より、2本の対角線が O でそれぞれ中点で交わります。<b>対角線がそれぞれの中点で交わる</b>四角形は平行四辺形です（条件⑤）。`}});};
+jkDiagPt('jk-p3a','練習3(1)','PQRS','ABCD',1);
+jkDiagPt('jk-p3c','練習3(3)','PQRS','ABCD',2);
+mk({id:'jk-e6',kind:'ex',lab:'例題6',stem:'平行四辺形ABCDの辺ABの延長上に，AB＝BE となる点Eをとる。このとき，四角形BECDは平行四辺形となることを証明せよ。',
+  fig:()=>({pts:pt('ABCDE',[[90,40],[60,120],[240,120],[270,40],[30,200]]),segs:'AB BE EC CD DA BC BD'}),
+  shade:[{pts:'BECD'}],
+  conds:[S('BE','DC','定理',{lines:['四角形ABCDは平行四辺形なので，AB＝[[DC|@S]]．','仮定より，AB＝[[BE|@S]]．','よって，BE＝DC……{n}'],t:'平行四辺形の向かい合う辺で AB＝DC、仮定で AB＝BE。だから <b>BE＝DC</b>（{c}の辺）です。',ht:'BE＝DC をみつけよう'}),
+    PL('BE','DC','定理',{lines:['また，AB∥[[DC|@S]]で，BEはABの延長上にあるから，','BE∥DC……{n}'],t:'AB∥DC で、BE は AB の延長上にあるので、<b>BE∥DC</b>です（{c}の辺と矢じるし）。',ht:'BE∥DC をみつけよう'})],
+  goal:{lines:['①・②より，四角形の[[1組の向かい合う辺が平行で等しい|@PC]]ので，','四角形BECDは平行四辺形といえる。'],draw:{S:['BE','DC']},
+    hint:'①②より、BE と DC は<b>平行で、長さも等しい</b>。「1組の向かい合う辺が平行で等しい」四角形は平行四辺形です（条件③）。'}});
+mk({id:'jk-p3b',kind:'pr',lab:'練習3(2)',stem:'平行四辺形ABCDのDCの延長上に，DC＝CE となる点Eをとる。このとき，四角形ABECは平行四辺形となることを証明せよ。',
+  fig:()=>({pts:pt('ABCDE',[[90,40],[60,120],[240,120],[270,40],[210,200]]),segs:'AB BE EC CD DA BC AC'}),shade:[{pts:'ABEC'}],
+  conds:[S('AB','CE','定理',{lines:['四角形ABCDは平行四辺形なので，AB＝[[DC|@S]]，','仮定より，DC＝[[CE|@S]]．','よって，AB＝CE……{n}'],t:'平行四辺形の AB＝DC、仮定で DC＝CE。だから <b>AB＝CE</b>（{c}の辺）です。',ht:'AB＝CE をみつけよう'}),
+    PL('AB','CE','定理',{lines:['また，AB∥DC で，CEはDCの延長上にあるから，','AB∥[[CE|@S]]……{n}'],t:'AB∥DC で、CE は DC の延長上にあるので、<b>AB∥CE</b>です（{c}の辺と矢じるし）。',ht:'AB∥CE をみつけよう'})],
+  goal:{lines:['①・②より，四角形の[[1組の向かい合う辺が平行で等しい|@PC]]ので，','四角形ABECは平行四辺形といえる。'],draw:{S:['AB','CE']},hint:'①②より、AB と CE は<b>平行で、長さも等しい</b>。条件③より平行四辺形です。'}});
+mk({id:'jk-p3d',kind:'pr',lab:'練習3(4)',stem:'平行四辺形ABCDの辺CDの延長上に，CD＝DE となる点Eをとる。このとき，四角形ABDEは平行四辺形となることを証明せよ。',
+  fig:()=>({pts:pt('ABCDE',[[100,70],[70,150],[250,150],[280,70],[310,-10]]),segs:'AB BD DE EA BC CD DA'}),shade:[{pts:'ABDE'}],
+  conds:[S('AB','DE','定理',{lines:['四角形ABCDは平行四辺形なので，AB＝[[CD|@S]]，','仮定より，CD＝[[DE|@S]]．','よって，AB＝DE……{n}'],t:'平行四辺形の AB＝CD、仮定で CD＝DE。だから <b>AB＝DE</b>（{c}の辺）です。',ht:'AB＝DE をみつけよう'}),
+    PL('AB','DE','定理',{lines:['また，AB∥CD で，DEはCDの延長上にあるから，','AB∥[[DE|@S]]……{n}'],t:'AB∥CD で、DE は CD の延長上にあるので、<b>AB∥DE</b>です（{c}の辺と矢じるし）。',ht:'AB∥DE をみつけよう'})],
+  goal:{lines:['①・②より，四角形の[[1組の向かい合う辺が平行で等しい|@PC]]ので，','四角形ABDEは平行四辺形といえる。'],draw:{S:['AB','DE']},hint:'①②より、AB と DE は<b>平行で、長さも等しい</b>。条件③より平行四辺形です。'}});
+mk({id:'jk-t2',kind:'ts',lab:'テスト(2)',stem:'四角形WXYZで，WX＝ZY，WX∥ZY ならば，四角形WXYZは平行四辺形であることを証明せよ。',
+  fig:()=>({pts:PGM2('WXYZ'),segs:'WX XY YZ ZW XZ',par:[['WX','ZY']]}),tri:['WXZ','YZX'],
+  conds:[S('WX','YZ'),S('XZ','XZ','共通'),A('WXZ','YZX','錯角',{pre:'WX∥ZY より，'})],cond:'SAS',
+  goal:{lines:['よって，WZ＝[[XY|@S]]……④','①・④より，2組の向かい合う辺がそれぞれ'+OPP_EQ+'ので，四角形WXYZは平行四辺形といえる。'],draw:{S:['WZ','XY']},hint:''}});
+mk({id:'jk-t4',kind:'ts',lab:'テスト(4)',stem:'平行四辺形ABCDの辺AD，BC上に，AE＝CF となる点E，Fをとるとき，四角形EBFDは平行四辺形となることを証明せよ。',
+  fig:()=>{const p=PGM('ABCD');p.E=lerp(p.A,p.D,.35);p.F=lerp(p.C,p.B,.35);return {pts:p,segs:'AB BF FC CD DE EA EB FD'};},shade:[{pts:'EBFD'}],
+  conds:[S('DE','BF','定理',{lines:['平行四辺形の向かい合う辺は等しいので，AD＝[[BC|@S]]．','AE＝CF だから，DE＝AD−AE＝BC−CF＝[[BF|@S]]……{n}']}),
+    PL('DE','BF','定理',{lines:['AD∥BC だから，DE∥[[BF|@S]]……{n}']})],
+  goal:{lines:['①・②より，四角形の[[1組の向かい合う辺が平行で等しい|@PC]]ので，','四角形EBFDは平行四辺形といえる。'],draw:{S:['DE','BF']},hint:''}});
+
+/* ===================== 第2章 長方形・ひし形 ===================== */
+const RECT=(L)=>pt(L,[[40,40],[40,180],[250,180],[250,40]]);
+const RHOM=(L)=>pt(L,[[150,15],[50,110],[150,205],[250,110]]);   // 上・左・下・右
+mk({id:'rh-e1',kind:'ex',lab:'例題1',stem:'「長方形の対角線の長さは等しい」ことを，右の長方形ABCDを使って証明しなさい。',
+  fig:()=>({pts:RECT('ABCD'),segs:'AB BC CD DA AC BD'}),tri:['ABC','DCB'],fixed:[A('DAB','CDA','直角',{r:true})],
+  conds:[S('AB','DC','定理',{t:'長方形は平行四辺形の仲間なので、<b>向かい合う辺は等しい</b>。だから {eq} です（{c}の辺）。',ht:'向かい合う辺は等しい'}),A('ABC','DCB','直角',{r:true}),S('BC','BC','共通')],cond:'SAS',
+  goal:{lines:['よって，AC＝[[DB|@S]]といえる。','よって，「長方形の対角線の長さは'+'[[等しい|垂直になる|2倍になる]]」といえる。'],draw:{S:['AC','DB']},
+    hint:'△ABC≡△DCB がいえたので、対応する辺 AC と DB は等しくなります（ピンク）。これが「長方形の対角線の長さは等しい」の証明です。'}});
+mk({id:'rh-e2',kind:'ex',lab:'例題2',stem:'「ひし形の対角線は垂直に交わる」ことを，右のひし形ABCDを使って証明しなさい。',
+  fig:()=>{const p=RHOM('ABCD');p.O=mid(p.A,p.C);return {pts:p,segs:'AB BC CD DA AO OC BO OD'};},tri:['ABO','ADO'],fixed:[S('BC','CD','仮定',{tc:1})],
+  conds:[S('AB','AD','ひし形'),S('BO','DO','定理',{t:'ひし形は平行四辺形の仲間なので、<b>対角線は中点で交わります</b>。だから {eq} です（{c}の辺）。',ht:'対角線は中点で交わる'}),S('AO','AO','共通')],cond:'SSS',
+  goal:{lines:['よって，∠AOB＝[[∠AOD|@A]]．','∠AOB＋∠AOD＝[[180°|90°|360°]]だから，∠AOB＝[[90°|45°|180°]]．','よって，「ひし形の対角線は[[垂直|平行|同じ長さ]]に交わる」といえる。'],draw:{A:['AOB','AOD']},
+    hint:'△ABO≡△ADO がいえたので、対応する角 ∠AOB と ∠AOD は等しい（ピンク）。この2つの角をたすと一直線の180°。等しい2つの角の和が180°なので、1つは<b>90°</b>です。'}});
+mk({id:'rh-p1',kind:'pr',lab:'練習(1)',stem:'「長方形の対角線は等しい」ことを，右図の長方形PQRSを使って証明せよ。',
+  fig:()=>({pts:RECT('PQRS'),segs:'PQ QR RS SP PR SQ'}),tri:['PQR','SRQ'],fixed:[A('SPQ','RSP','直角',{r:true})],
+  conds:[S('PQ','SR','定理',{t:'長方形の<b>向かい合う辺は等しい</b>ので、{eq} です（{c}の辺）。',ht:'向かい合う辺は等しい'}),A('PQR','SRQ','直角',{r:true}),S('QR','QR','共通')],cond:'SAS',
+  goal:{lines:['よって，PR＝[[SQ|@S]]といえる。','よって，「長方形の対角線の長さは[[等しい|垂直になる|2倍になる]]」といえる。'],draw:{S:['PR','SQ']},hint:'△PQR≡△SRQ がいえたので、対応する辺 PR と SQ は等しくなります（ピンク）。'}});
+mk({id:'rh-p2',kind:'pr',lab:'練習(2)',stem:'「ひし形の対角線は垂直に交わる」ことを，右図のひし形PQRSを使って証明せよ。',
+  fig:()=>{const p=RHOM('PQRS');p.O=mid(p.P,p.R);return {pts:p,segs:'PQ QR RS SP PO OR QO OS'};},tri:['PQO','PSO'],fixed:[S('QR','RS','仮定',{tc:1})],
+  conds:[S('PQ','PS','ひし形'),S('QO','SO','定理',{t:'ひし形は平行四辺形の仲間なので、<b>対角線は中点で交わります</b>。だから {eq} です（{c}の辺）。',ht:'対角線は中点で交わる'}),S('PO','PO','共通')],cond:'SSS',
+  goal:{lines:['よって，∠POQ＝[[∠POS|@A]]．','∠POQ＋∠POS＝[[180°|90°|360°]]だから，∠POQ＝[[90°|45°|180°]]．','よって，「ひし形の対角線は[[垂直|平行|同じ長さ]]に交わる」といえる。'],draw:{A:['POQ','POS']},hint:'△PQO≡△PSO がいえたので、対応する角 ∠POQ と ∠POS は等しい（ピンク）。和が180°なので、1つは<b>90°</b>です。'}});
+mk({id:'rh-t1',kind:'ts',lab:'テスト(1)',stem:'「長方形の対角線は等しい」ことを，右図の長方形KLMNを使って証明せよ。',
+  fig:()=>({pts:pt('KLMN',[[40,40],[40,180],[250,180],[250,40]]),segs:'KL LM MN NK KM NL'}),tri:['KLM','NML'],fixed:[A('NKL','MNK','直角',{r:true})],
+  conds:[S('KL','NM','定理'),A('KLM','NML','直角',{r:true}),S('LM','LM','共通')],cond:'SAS',
+  goal:{lines:['よって，KM＝[[NL|@S]]といえる。','よって，長方形の対角線は[[等しい|垂直になる|2倍になる]]といえる。'],draw:{S:['KM','NL']},hint:''}});
+mk({id:'rh-t2',kind:'ts',lab:'テスト(2)',stem:'「ひし形の対角線は垂直に交わる」ことを，右図のひし形ABCDを使って証明せよ。',
+  fig:()=>{const p=RHOM('ABCD');p.E=mid(p.A,p.C);return {pts:p,segs:'AB BC CD DA AE EC BE ED'};},tri:['ABE','ADE'],fixed:[S('BC','CD','仮定',{tc:1})],
+  conds:[S('AB','AD','ひし形'),S('BE','DE','定理'),S('AE','AE','共通')],cond:'SSS',
+  goal:{lines:['よって，∠AEB＝[[∠AED|@A]]．','∠AEB＋∠AED＝[[180°|90°|360°]]だから，∠AEB＝[[90°|45°|180°]]．','よって，ひし形の対角線は[[垂直|平行|同じ長さ]]に交わる。'],draw:{A:['AEB','AED']},hint:''}});
+
+const TS_POOL=['th-t1','th-t2','th-t3','jk-t1','jk-t2','jk-t3','jk-t4','rh-t1','rh-t2'];
+
+/* =========================================================
+   動かせる図・暗記ドリル（平行四辺形）
+   ========================================================= */
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild;};
+const CW=['#c92a2a','#1c7ed6','#2f9e44'];             // 赤・青・緑
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+const f0=x=>String(Math.round(x));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const crossU=(a,b)=>{const u=unit(a),v=unit(b);return u[0]*v[1]-u[1]*v[0];};
+const angAt=(p,v,q)=>{const a=vec(v,p),b=vec(v,q);const c=(a[0]*b[0]+a[1]*b[1])/(Math.hypot(...a)*Math.hypot(...b));return Math.acos(clamp(c,-1,1))*R2D;};
+function svgPt(svg,e){const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(svg.getScreenCTM().inverse());return [r.x,r.y];}
+function makeDrag(svg,h,onMove,onEnd){
+  h.addEventListener('pointerdown',e=>{e.preventDefault();try{h.setPointerCapture(e.pointerId);}catch(_){}
+    const mv=ev=>onMove(svgPt(svg,ev));
+    const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);if(onEnd)onEnd();};
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);});
+}
+
+/* ---------- 正解のごほうび：花吹雪 ---------- */
+function hanafubuki(){
+  try{
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const old=document.getElementById('hana');if(old)old.remove();
+    const cv=document.createElement('canvas');cv.id='hana';cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+    const dpr=window.devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;document.body.appendChild(cv);
+    const g=cv.getContext('2d');g.scale(dpr,dpr);
+    const cols=['#ffc9d9','#ffb3c8','#ffd6e3','#ff9fba','#fff0f4','#ffe0ea'];
+    const N=Math.round(Math.min(130,W/6+40));
+    const ps=Array.from({length:N},()=>({x:Math.random()*W*1.2-W*.1,y:-20-Math.random()*H*.5,s:7+Math.random()*9,vy:1.6+Math.random()*2.4,vx:-1.2+Math.random()*2.4,r:Math.random()*6.28,vr:-.08+Math.random()*.16,ph:Math.random()*6.28,c:cols[Math.floor(Math.random()*cols.length)]}));
+    const t0=performance.now(),T=3600;
+    (function step(t){
+      const e=t-t0;g.clearRect(0,0,W,H);
+      ps.forEach(p=>{p.x+=p.vx+Math.sin(e/400+p.ph)*1.1;p.y+=p.vy;p.r+=p.vr;
+        g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(1,.55+.45*Math.abs(Math.sin(e/300+p.ph)));g.globalAlpha=Math.max(0,Math.min(1,(T-e)/900));
+        g.fillStyle=p.c;g.beginPath();g.moveTo(0,-p.s);g.bezierCurveTo(p.s*.9,-p.s*.9,p.s*.8,p.s*.6,0,p.s);g.bezierCurveTo(-p.s*.8,p.s*.6,-p.s*.9,-p.s*.9,0,-p.s);g.fill();
+        g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(0,-p.s*.15,p.s*.12,p.s*.5,0,0,6.28);g.fill();g.restore();});
+      if(e<T)requestAnimationFrame(step);else cv.remove();
+    })(t0);
+  }catch(e){}
+}
+const NSVG='http://www.w3.org/2000/svg';
+function mkHandle(svg,col,r){const c=document.createElementNS(NSVG,'circle');c.setAttribute('r',r||13);c.setAttribute('fill',col||'#fff');c.setAttribute('fill-opacity','.85');c.setAttribute('stroke','#0b6e7a');c.setAttribute('stroke-width','3');c.setAttribute('class','hdl');svg.appendChild(c);return c;}
+const setH=(h,p)=>{h.setAttribute('cx',p[0].toFixed(1));h.setAttribute('cy',p[1].toFixed(1));};
+const poly=(ps,fill,op,stroke,w,dash)=>`<polygon points="${ps.map(P2).join(' ')}" fill="${fill}" fill-opacity="${op}" stroke="${stroke||'none'}" stroke-width="${w||2}" stroke-linejoin="round" ${dash?'stroke-dasharray="7 4"':''}/>`;
+const lineS=(a,b,col,w,dash,op)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${col}" stroke-width="${w||2}" stroke-linecap="round" ${dash?'stroke-dasharray="7 5"':''} ${op!==undefined?`opacity="${op}"`:''}/>`;
+const txt=(p,t,o={})=>`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="${o.fs||17}" ${o.w?`font-weight="${o.w}"`:''} ${o.it?'font-style="italic"':''} text-anchor="${o.a||'middle'}" dominant-baseline="central" fill="${o.c||'#1f2933'}">${t}</text>`;
+const outward=(p,c,d)=>{const u=unit(vec(c,p));return [p[0]+u[0]*d,p[1]+u[1]*d];};
+const cen=ps=>[ps.reduce((s,p)=>s+p[0],0)/ps.length,ps.reduce((s,p)=>s+p[1],0)/ps.length];
+/* 図の部品を f={p} で使う */
+const FP=p=>({p});
+
+/* ---------------------------------------------------------
+   0-1 動かせる平行四辺形（定義と3つの定理を確かめる）
+   --------------------------------------------------------- */
+function explorer(){
+  const sec=el(`<section class="card wd"><header><span class="tag wk">動かす</span><b>平行四辺形を動かして、性質を確かめよう</b></header>
+  <p>図の ○ をドラッグして、形を変えてみましょう。<b>どんな形にしても</b>、下の性質が成り立つことを確かめます。</p>
+  <div class="tabs" id="exTabs"></div>
+  <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 440 300" id="exSvg"></svg>
+  <label style="font-size:14px"><input type="checkbox" id="exFree"> 点Cも自由に動かせるようにする（ふつうの四角形にもどしてみる）</label></div>
+  <div><div class="big" id="exBig"></div><div id="exMeter"></div></div></div></section>`);
+  const svg=sec.querySelector('#exSvg'),dyn=document.createElementNS(NSVG,'g');svg.appendChild(dyn);
+  let P={A:[150,60],B:[80,230],D:[340,60]};P.C=[P.B[0]+P.D[0]-P.A[0],P.B[1]+P.D[1]-P.A[1]];
+  let tab='sides',free=false;
+  const hs={};['A','B','C','D'].forEach(k=>{hs[k]=mkHandle(svg);});
+  const U=22;                                    // 1cm = 22px
+  const tabs=[['sides','対辺（向かい合う辺）'],['angs','対角（向かい合う角）'],['diag','対角線']];
+  const tb=sec.querySelector('#exTabs');
+  tabs.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{tab=k;render();};b.dataset.k=k;tb.appendChild(b);});
+  const isPar=()=>{const e=(a,b,c,d)=>Math.abs(crossU(vec(P[a],P[b]),vec(P[c],P[d])))<.02;return e('A','B','D','C')&&e('A','D','B','C');};
+  function render(){
+    tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===tab));
+    const {A,B,C,D}=P,c=cen([A,B,C,D]),f=FP(P);let s='';
+    s+=poly([A,B,C,D],'#e7f5ff',.7,'#2b2f36',2.6);
+    const par=isPar();
+    if(par){s+=`<g>${chevrons(f,'AD',1,'#868e96')}${chevrons(f,'BC',1,'#868e96')}${chevrons(f,'AB',2,'#868e96')}${chevrons(f,'DC',2,'#868e96')}</g>`;}
+    let rows='';
+    const ok=(a,b,tol)=>Math.abs(a-b)<(tol||0.06);
+    if(tab==='sides'){
+      s+=lineS(A,B,CW[0],7,false,.28)+lineS(D,C,CW[0],7,false,.28)+lineS(A,D,CW[1],7,false,.28)+lineS(B,C,CW[1],7,false,.28);
+      s+=ticks(f,'AB',1,CW[0])+ticks(f,'DC',1,CW[0])+ticks(f,'AD',2,CW[1])+ticks(f,'BC',2,CW[1]);
+      const L=[['AB','DC',0],['AD','BC',1]];
+      L.forEach(([x,y,i])=>{const a=dist(P[x[0]],P[x[1]])/U,b=dist(P[y[0]],P[y[1]])/U;
+        s+=txt(outward(mid(P[x[0]],P[x[1]]),c,24),f1(a)+'cm',{c:CW[i],fs:15,w:700})+txt(outward(mid(P[y[0]],P[y[1]]),c,24),f1(b)+'cm',{c:CW[i],fs:15,w:700});
+        rows+=`<div class="eqrow ${ok(a,b)?'on':''}"><span class="lamp"></span><b style="color:${CW[i]}">${x}＝${y}</b>　${f1(a)}cm と ${f1(b)}cm ${ok(a,b)?'→ 等しい':'→ 等しくない'}</div>`;});
+    }else if(tab==='angs'){
+      const an=[['D','A','B','B','C','D',0],['A','B','C','C','D','A',1]];
+      an.forEach(([p1,v1,q1,p2,v2,q2,i])=>{const a=angAt(P[p1],P[v1],P[q1]),b=angAt(P[p2],P[v2],P[q2]);
+        s+=arcs(f,p1+v1+q1,26,i+1,CW[i],.25,true)+arcs(f,p2+v2+q2,26,i+1,CW[i],.25,true);
+        s+=txt(outward(P[v1],c,40),f0(a)+'°',{c:CW[i],fs:15,w:700})+txt(outward(P[v2],c,40),f0(b)+'°',{c:CW[i],fs:15,w:700});
+        rows+=`<div class="eqrow ${Math.abs(a-b)<1.2?'on':''}"><span class="lamp"></span><b style="color:${CW[i]}">∠${v1}＝∠${v2}</b>　${f0(a)}° と ${f0(b)}° ${Math.abs(a-b)<1.2?'→ 等しい':'→ 等しくない'}</div>`;});
+    }else{
+      const O=inter(A,C,B,D);
+      s+=lineS(A,C,'#2b2f36',2.4)+lineS(B,D,'#2b2f36',2.4);
+      s+=lineS(A,O,CW[0],7,false,.28)+lineS(O,C,CW[0],7,false,.28)+lineS(B,O,CW[1],7,false,.28)+lineS(O,D,CW[1],7,false,.28);
+      const g=FP(Object.assign({O},P));
+      s+=ticks(g,'AO',1,CW[0])+ticks(g,'OC',1,CW[0])+ticks(g,'BO',2,CW[1])+ticks(g,'OD',2,CW[1]);
+      s+=`<circle cx="${O[0].toFixed(1)}" cy="${O[1].toFixed(1)}" r="4.5" fill="#1f2933"/>`+txt([O[0]+14,O[1]-12],'O',{w:700});
+      [['A','O','C',0],['B','O','D',1]].forEach(([x,m,y,i])=>{const a=dist(P[x],O)/U,b=dist(P[y],O)/U;
+        s+=txt(mid(P[x],O).map((v,k)=>v+(k?-14:-14)),f1(a),{c:CW[i],fs:14,w:700})+txt(mid(P[y],O).map(v=>v+14),f1(b),{c:CW[i],fs:14,w:700});
+        rows+=`<div class="eqrow ${ok(a,b)?'on':''}"><span class="lamp"></span><b style="color:${CW[i]}">${x}O＝${y}O</b>　${f1(a)}cm と ${f1(b)}cm ${ok(a,b)?'→ 等しい（O は中点）':'→ 等しくない'}</div>`;});
+    }
+    ['A','B','C','D'].forEach(k=>{s+=txt(outward(P[k],c,22),k,{w:700,fs:19});});
+    dyn.innerHTML=s;
+    ['A','B','C','D'].forEach(k=>{setH(hs[k],P[k]);hs[k].style.display=(k==='C'&&!free)?'none':'';});
+    sec.querySelector('#exMeter').innerHTML=rows;
+    const big=sec.querySelector('#exBig');
+    if(par){big.className='big ok';big.textContent={sides:'向かい合う辺は、いつも等しい！',angs:'向かい合う角は、いつも等しい！',diag:'対角線は、いつも中点で交わる！'}[tab];}
+    else{big.className='big';big.innerHTML='<span style="color:#c92a2a">平行四辺形ではなくなりました</span>';}
+  }
+  const bound=p=>[clamp(p[0],22,418),clamp(p[1],22,278)];
+  const setPt=(k,p)=>{p=bound(p);
+    if(!free){const Q=Object.assign({},P);Q[k]=p;const C=[Q.B[0]+Q.D[0]-Q.A[0],Q.B[1]+Q.D[1]-Q.A[1]];
+      if(C[0]<22||C[0]>418||C[1]<22||C[1]>278)return;Q.C=C;P=Q;}
+    else{P[k]=p;if(k==='C'){const C0=[P.B[0]+P.D[0]-P.A[0],P.B[1]+P.D[1]-P.A[1]];if(dist(P.C,C0)<9)P.C=C0;}}
+    render();};
+  ['A','B','D','C'].forEach(k=>makeDrag(svg,hs[k],p=>setPt(k,p)));
+  sec.querySelector('#exFree').addEventListener('change',e=>{free=e.target.checked;if(!free){P.C=[P.B[0]+P.D[0]-P.A[0],P.B[1]+P.D[1]-P.A[1]];}render();});
+  render();return sec;
+}
+
+/* ---------------------------------------------------------
+   図つき小カード（5つの条件・ひっかけ）
+   --------------------------------------------------------- */
+const RAND=(a,b)=>a+Math.random()*(b-a);
+const SH={                                           // 小さな図の形（200×135）
+  para(){const w=RAND(95,125),s=RAND(-45,45),h=RAND(65,85);const bx=40+Math.max(0,-s),by=112;
+    const B=[bx,by],C=[bx+w,by],A=[bx+s,by-h],D=[bx+s+w,by-h];return {A,B,C,D,O:inter(A,C,B,D)};},
+  trapIso(){const w=RAND(120,150),t=RAND(60,85),h=RAND(65,80),cx=100;return {A:[cx-t/2,112-h],D:[cx+t/2,112-h],B:[cx-w/2,112],C:[cx+w/2,112]};},
+  trap(){const A=[RAND(50,75),38],D=[RAND(115,140),38],B=[RAND(18,32),112],C=[RAND(160,182),112];return {A,B,C,D};},
+  kite(){const y=RAND(52,70),wl=RAND(42,58);const A=[100,26],C=[100,110],B=[100-wl,y],D=[100+wl,y];return {A,B,C,D,O:[100,y]};},
+  quad(){return {A:[RAND(40,70),RAND(22,36)],B:[RAND(24,44),RAND(100,118)],C:[RAND(150,178),RAND(96,118)],D:[RAND(130,165),RAND(18,34)]};}
+};
+function miniFig(p,fn,opt={}){
+  const f=FP(p),ps=[p.A,p.B,p.C,p.D],c=cen(ps);
+  let s=`<svg viewBox="0 0 200 135" role="img">`+poly(ps,'#e7f5ff',.7,'#2b2f36',2.4);
+  if(opt.diag){s+=lineS(p.A,p.C,'#2b2f36',2)+lineS(p.B,p.D,'#2b2f36',2);}
+  s+=fn(f);
+  ['A','B','C','D'].forEach(k=>{const q=outward(p[k],c,12);s+=`<text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1f2933" stroke="#fff" stroke-width="2.6" paint-order="stroke">${k}</text>`;});
+  if(opt.diag&&p.O){s+=`<circle cx="${p.O[0].toFixed(1)}" cy="${p.O[1].toFixed(1)}" r="3" fill="#1f2933"/>`;}
+  return s+'</svg>';
+}
+/* 5つの条件の印（kind: 1〜5）／ ひっかけの印 */
+const MARKS={
+  1:f=>chevrons(f,'AD',1,CW[0])+chevrons(f,'BC',1,CW[0])+chevrons(f,'AB',2,CW[1])+chevrons(f,'DC',2,CW[1]),
+  2:f=>ticks(f,'AD',1,CW[0])+ticks(f,'BC',1,CW[0])+ticks(f,'AB',2,CW[1])+ticks(f,'DC',2,CW[1]),
+  3:f=>{const sub=(a,b,t0,t1)=>FP({a:lerp(f.p[a],f.p[b],t0),b:lerp(f.p[a],f.p[b],t1)});
+    const u=sub('A','B',.05,.45),v=sub('D','C',.05,.45),x=sub('A','B',.55,.95),y=sub('D','C',.55,.95);
+    return chevrons(u,'ab',1,CW[0])+chevrons(v,'ab',1,CW[0])+ticks(x,'ab',1,CW[1])+ticks(y,'ab',1,CW[1]);},
+  4:f=>arcs(f,'DAB',17,1,CW[0],.25,false)+arcs(f,'BCD',17,1,CW[0],.25,false)+arcs(f,'ABC',17,2,CW[1],.25,false)+arcs(f,'CDA',17,2,CW[1],.25,false),
+  5:f=>ticks(f,'AO',1,CW[0])+ticks(f,'OC',1,CW[0])+ticks(f,'BO',2,CW[1])+ticks(f,'OD',2,CW[1])
+};
+const CAPS=['2組の向かい合う辺が<b>それぞれ平行</b>','2組の向かい合う辺が<b>それぞれ等しい</b>','1組の向かい合う辺が<b>平行で等しい</b>','2組の向かい合う角が<b>それぞれ等しい</b>','<b>対角線</b>がそれぞれの<b>中点</b>で交わる'];
+function condFig(k){return miniFig(SH.para(),MARKS[k],{diag:k===5});}
+/* ひっかけ（平行四辺形になるとは限らない）  ans:0 */
+const NG=[
+ {n:'1組の辺が平行で、もう1組の辺が等しい',mk:()=>miniFig(SH.trapIso(),f=>chevrons(f,'AD',1,CW[0])+chevrons(f,'BC',1,CW[0])+ticks(f,'AB',1,CW[1])+ticks(f,'DC',1,CW[1])),
+  why:'AD∥BC で AB＝DC。でも、このような<b>等脚台形</b>もあります。条件③は<b>同じ1組</b>の辺が「平行で、しかも等しい」ことが必要です。'},
+ {n:'1組の辺が平行なだけ',mk:()=>miniFig(SH.trap(),f=>chevrons(f,'AD',1,CW[0])+chevrons(f,'BC',1,CW[0])),
+  why:'1組の辺が平行なだけでは<b>台形</b>です。もう1組も平行（条件①）か、同じ組が等しい（条件③）ことが必要です。'},
+ {n:'1組の辺が等しいだけ',mk:()=>miniFig(SH.trapIso(),f=>ticks(f,'AB',1,CW[0])+ticks(f,'DC',1,CW[0])),
+  why:'1組の辺が等しいだけでは足りません。<b>平行</b>もいえる（条件③）か、もう1組も等しい（条件②）ことが必要です。'},
+ {n:'対角線の長さが等しい',mk:()=>miniFig(SH.trapIso(),f=>ticks(f,'AC',1,CW[0])+ticks(f,'BD',1,CW[0]),{diag:true}),
+  why:'対角線の長さが等しいのは、長方形などの性質です。平行四辺形になる条件ではありません。条件⑤は「<b>中点</b>で交わる」です。'},
+ {n:'となり合う辺が2組とも等しい',mk:()=>miniFig(SH.kite(),f=>ticks(f,'AB',1,CW[0])+ticks(f,'AD',1,CW[0])+ticks(f,'CB',2,CW[1])+ticks(f,'CD',2,CW[1])),
+  why:'となり合う辺が等しいのは<b>たこ形</b>です。<b>向かい合う</b>辺が等しい（条件②）わけではありません。'},
+ {n:'1組の向かい合う角だけが等しい',mk:()=>miniFig(SH.kite(),f=>arcs(f,'ABC',17,1,CW[0],.25,false)+arcs(f,'CDA',17,1,CW[0],.25,false)),
+  why:'1組の向かい合う角が等しいだけでは足りません。<b>2組とも</b>等しい（条件④）ことが必要です。'},
+ {n:'対角線が垂直に交わるだけ',mk:()=>{const p=SH.kite();return miniFig(p,f=>rightMark(f,'AOB','#c92a2a',false),{diag:true});},
+  why:'対角線が垂直に交わるだけでは、たこ形などもできます。平行四辺形になる条件ではありません。'},
+ {n:'片方の対角線だけが、もう片方の中点を通る',mk:()=>miniFig(SH.kite(),f=>ticks(f,'BO',1,CW[0])+ticks(f,'OD',1,CW[0]),{diag:true}),
+  why:'BO＝OD だけではダメです。<b>2本とも</b>それぞれの中点で交わる（条件⑤）ことが必要です。'}
+];
+/* 5つの条件の図カードと、ひっかけ集 */
+function condCards(){
+  const cards=CAPS.map((c,i)=>`<div class="c5"><span class="n">${i+1}</span>${condFig(i+1)}<div class="cap">${c}</div></div>`).join('');
+  const ngs=NG.map(g=>`<div class="c5 ng"><span class="n">×</span>${g.mk()}<div class="cap">${g.n}</div></div>`).join('');
+  return el(`<section class="card wd"><header><span class="tag mm">暗記</span><b>平行四辺形になる5つの条件</b></header>
+  <div class="cards5">${cards}</div>
+  <p class="legend"><span><i style="background:#c92a2a"></i>赤とそろいの印：1組め</span><span><i style="background:#1c7ed6"></i>青とそろいの印：2組め</span><span>矢じるし＝平行 ／ 短い線＝等しい長さ ／ 弧＝等しい角</span></p>
+  <h3 class="sec">ここに注意！　こんな条件は平行四辺形になる条件ではありません</h3>
+  <p>似ているけれど<b class="ngcap">足りない条件</b>です。テストでよく出る「ひっかけ」なので、図と一緒に覚えましょう。</p>
+  <div class="cards5">${ngs}</div></section>`);
+}
+
+/* ---------------------------------------------------------
+   5つの条件を自分で組み立てる（思い出す練習）
+   --------------------------------------------------------- */
+function condBuilder(){
+  const OBJ=['2組の向かい合う辺が','1組の向かい合う辺が','2組の向かい合う角が','1組の向かい合う角が','対角線が'];
+  const CNT=['それぞれ平行','それぞれ等しい','平行で等しい','それぞれ垂直に交わる','それぞれの中点で交わる','等しい長さで交わる'];
+  const OK=[[0,0],[0,1],[1,2],[2,1],[4,4]];
+  const sec=el(`<section class="card wd"><header><span class="tag mm">暗記</span><b>5つの条件を、自分で組み立てよう</b></header>
+  <p>5行の「 ○○が ／ ○○ 」を選んで、平行四辺形になるための<b>5つの条件</b>を作りましょう。順番はバラバラでかまいません。似たまちがいの選択肢もまぜてあります。</p>
+  <div id="bd"></div><p style="font-size:14px;color:var(--sub)">言葉はすべて「<b>四角形が</b>平行四辺形になるための条件」の文に続きます。例：「2組の向かい合う辺が／それぞれ平行」</p>
+  <div class="acts"><button data-check>答え合わせ</button><button class="sub" data-show>答えを見る</button><button class="gray" data-reset>やり直し</button><span class="result"></span></div></section>`);
+  const bd=sec.querySelector('#bd');
+  const opt=(arr)=>`<option value="">選ぶ</option>`+arr.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+  bd.innerHTML=[0,1,2,3,4].map(i=>`<div class="sel2"><b>${i+1}）</b><select class="bl" data-o>${opt(OBJ)}</select><select class="bl" data-c>${opt(CNT)}</select><span class="rowmsg"></span></div>`).join('');
+  const rows=[...bd.querySelectorAll('.sel2')],res=sec.querySelector('.result');
+  const key=(r)=>{const o=r.querySelector('[data-o]').value,c=r.querySelector('[data-c]').value;return o===''||c===''?null:`${o},${c}`;};
+  const okKeys=OK.map(x=>x.join(','));
+  sec.querySelector('[data-check]').addEventListener('click',()=>{
+    const seen=new Set();let good=0,empty=0;
+    rows.forEach(r=>{const k=key(r),m=r.querySelector('.rowmsg');r.querySelectorAll('select').forEach(s=>s.classList.remove('ok','ng','shown'));
+      if(!k){empty++;m.textContent='';r.querySelectorAll('select').forEach(s=>{if(!s.value)s.classList.add('ng');});return;}
+      if(!okKeys.includes(k)){m.innerHTML='<span class="ngcap">× これは条件になりません</span>';r.querySelectorAll('select').forEach(s=>s.classList.add('ng'));}
+      else if(seen.has(k)){m.innerHTML='<span class="ngcap">× 同じ条件が2回出ています</span>';r.querySelectorAll('select').forEach(s=>s.classList.add('ng'));}
+      else{seen.add(k);good++;m.innerHTML='<span class="okcap">○</span>';r.querySelectorAll('select').forEach(s=>s.classList.add('ok'));}});
+    if(good===5){res.className='result ok';res.textContent='🎉 5つの条件が全部そろいました！';LS.set('heiko:memo-builder','ok');hanafubuki();document.dispatchEvent(new CustomEvent('heiko-progress'));}
+    else{res.className='result ng';res.textContent=`正しい条件：${good} / 5　`+(empty?`（未入力 ${empty} 行）`:'');}
+  });
+  sec.querySelector('[data-show]').addEventListener('click',()=>{rows.forEach((r,i)=>{r.querySelector('[data-o]').value=OK[i][0];r.querySelector('[data-c]').value=OK[i][1];r.querySelector('.rowmsg').innerHTML='';r.querySelectorAll('select').forEach(s=>{s.classList.remove('ok','ng');s.classList.add('shown');});});res.className='result';res.textContent='答えを表示しました。もう一度、何も見ずに作ってみましょう。';});
+  sec.querySelector('[data-reset]').addEventListener('click',()=>{rows.forEach(r=>{r.querySelectorAll('select').forEach(s=>{s.value='';s.classList.remove('ok','ng','shown');});r.querySelector('.rowmsg').innerHTML='';});res.textContent='';});
+  return sec;
+}
+
+/* ---------------------------------------------------------
+   条件ラボ：4つの点を動かして、条件のランプを点けてみる
+   --------------------------------------------------------- */
+function condLab(){
+  const sec=el(`<section class="card wd"><header><span class="tag wk">動かす</span><b>条件ラボ：ランプを点けてみよう</b></header>
+  <p>四角形 ABCD の 4 つの点を動かして、右のランプをできるだけ点けてみましょう。<br>ポイントは、<b>1つの条件がそろうと、ほかの条件も全部いっしょに点く</b>ということです。</p>
+  <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 440 300" id="lbSvg"></svg>
+  <div class="acts"><button class="sub" id="lbGuide">ゴール位置を見る／かくす</button><button class="gray" id="lbReset">はじめにもどす</button></div></div>
+  <div><div class="big" id="lbBig"></div><div id="lbLamps"></div></div></div></section>`);
+  const svg=sec.querySelector('#lbSvg'),dyn=document.createElementNS(NSVG,'g');svg.appendChild(dyn);
+  const P0={A:[120,60],B:[60,230],C:[320,238],D:[385,92]};let P=JSON.parse(JSON.stringify(P0)),last='D',guide=false;
+  const hs={};['A','B','C','D'].forEach(k=>hs[k]=mkHandle(svg));
+  const U=22,TL=3.2;
+  const star=k=>{const o={A:['B','D','C'],B:['A','C','D'],C:['B','D','A'],D:['A','C','B']}[k];return [P[o[0]][0]+P[o[1]][0]-P[o[2]][0],P[o[0]][1]+P[o[1]][1]-P[o[2]][1]];};
+  const convex=()=>{const ps=[P.A,P.B,P.C,P.D];let sg=0;for(let i=0;i<4;i++){const a=ps[i],b=ps[(i+1)%4],c=ps[(i+2)%4];const z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(Math.abs(z)<1)return false;const s=z>0?1:-1;if(sg&&s!==sg)return false;sg=s;}return true;};
+  function render(){
+    const cv=convex(),{A,B,C,D}=P,f=FP(P);let s=poly([A,B,C,D],'#e7f5ff',.7,'#2b2f36',2.6);
+    const par=(a,b,c,d)=>cv&&Math.abs(crossU(vec(P[a],P[b]),vec(P[c],P[d])))<.025;
+    const leq=(a,b)=>cv&&Math.abs(dist(P[a[0]],P[a[1]])-dist(P[b[0]],P[b[1]]))<TL;
+    const aeq=(a,b)=>cv&&Math.abs(angAt(P[a[0]],P[a[1]],P[a[2]])-angAt(P[b[0]],P[b[1]],P[b[2]]))<1.6;
+    const O=inter(A,C,B,D);const ex={O};
+    const bis=cv?(Math.abs(dist(A,O)-dist(O,C))<TL&&Math.abs(dist(B,O)-dist(O,D))<TL):false;
+    const F=[['AB∥DC',par('A','B','D','C')],['AD∥BC',par('A','D','B','C')],['AB＝DC',leq('AB','DC')],['AD＝BC',leq('AD','BC')],['∠A＝∠C',aeq('DAB','BCD')],['∠B＝∠D',aeq('ABC','CDA')],['AO＝CO',cv&&Math.abs(dist(A,O)-dist(O,C))<TL],['BO＝DO',cv&&Math.abs(dist(B,O)-dist(O,D))<TL]];
+    const fv=Object.fromEntries(F);
+    const K=[['① 2組の向かい合う辺がそれぞれ平行',fv['AB∥DC']&&fv['AD∥BC']],['② 2組の向かい合う辺がそれぞれ等しい',fv['AB＝DC']&&fv['AD＝BC']],
+      ['③ 1組の向かい合う辺が平行で等しい',(fv['AB∥DC']&&fv['AB＝DC'])||(fv['AD∥BC']&&fv['AD＝BC'])],['④ 2組の向かい合う角がそれぞれ等しい',fv['∠A＝∠C']&&fv['∠B＝∠D']],['⑤ 対角線がそれぞれの中点で交わる',fv['AO＝CO']&&fv['BO＝DO']]];
+    if(guide){const g=star(last);s+=`<circle cx="${g[0].toFixed(1)}" cy="${g[1].toFixed(1)}" r="13" fill="none" stroke="#f08c00" stroke-width="3" stroke-dasharray="5 4"/>`+txt([g[0],g[1]-24],'ゴール',{c:'#e8590c',fs:13,w:700});}
+    const all=K.every(k=>k[1]);
+    if(all){s+=chevrons(f,'AD',1,'#868e96')+chevrons(f,'BC',1,'#868e96')+chevrons(f,'AB',2,'#868e96')+chevrons(f,'DC',2,'#868e96');}
+    const c=cen([A,B,C,D]);['A','B','C','D'].forEach(k=>{s+=txt(outward(P[k],c,24),k,{w:700,fs:19});});
+    dyn.innerHTML=s;['A','B','C','D'].forEach(k=>setH(hs[k],P[k]));
+    sec.querySelector('#lbLamps').innerHTML=
+      `<div style="font-size:13px;color:var(--sub)">見つかった等しさ・平行</div>`+F.map(([n,v])=>`<div class="eqrow ${v?'on':''}"><span class="lamp"></span>${n}</div>`).join('')+
+      `<div style="font-size:13px;color:var(--sub);margin-top:6px">平行四辺形になる条件</div>`+K.map(([n,v])=>`<div class="eqrow ${v?'on':''}"><span class="lamp"></span>${n}</div>`).join('');
+    const big=sec.querySelector('#lbBig');
+    if(!cv){big.className='big';big.innerHTML='<span style="color:#c92a2a">ふつうの四角形（へこみのない形）にしましょう</span>';}
+    else if(all){if(!sec._lit){sec._lit=true;hanafubuki();}big.className='big ok';big.textContent='🎉 平行四辺形！5つの条件が全部点きました';}
+    else{sec._lit=false;const n=K.filter(k=>k[1]).length;big.className='big';big.textContent=n?`条件が ${n} つだけ点いています…`:'まだ平行四辺形ではありません';}
+  }
+  ['A','B','C','D'].forEach(k=>makeDrag(svg,hs[k],p=>{p=[clamp(p[0],20,420),clamp(p[1],20,280)];P[k]=p;last=k;const g=star(k);if(dist(p,g)<11)P[k]=g;render();}));
+  sec.querySelector('#lbGuide').onclick=()=>{guide=!guide;render();};
+  sec.querySelector('#lbReset').onclick=()=>{P=JSON.parse(JSON.stringify(P0));render();};
+  render();return sec;
+}
+
+/* ---------------------------------------------------------
+   図と条件を結ぼう
+   --------------------------------------------------------- */
+function matchQuiz(){
+  seed('match'+Date.now());const order=shuf([1,2,3,4,5]);
+  const sec=el(`<section class="card quiz"><header><span class="tag pr">練習</span><b>図と条件を結ぼう</b></header>
+  <p>図の印（<b>矢じるし＝平行</b>、<b>短い線＝等しい長さ</b>、<b>弧＝等しい角</b>）を見て、どの条件を表しているか選びましょう。</p>
+  <div class="cards5">${order.map((k,i)=>`<div class="c5"><b>図${'アイウエオ'[i]}</b>${condFig(k)}<div>${blankIn('mq'+i,`[[${PCOND[k-1]}|@PC]]`)}</div></div>`).join('')}</div>${quizActs}</section>`);
+  wireQuiz(sec,'quiz-match');return sec;
+}
+
+/* ---------------------------------------------------------
+   条件カルタ（くり返し練習）
+   --------------------------------------------------------- */
+function drill(){
+  const POOL=[
+    ...[1,2,3,4,5].map(k=>({ans:k,mk:()=>condFig(k),why:`${CAPS[k-1]}。これは<b>条件${'①②③④⑤'[k-1]}</b>です。`})),
+    ...NG.map(g=>({ans:0,mk:g.mk,why:g.why}))
+  ];
+  const sec=el(`<section class="card quiz"><header><span class="tag pr">練習</span><b>条件カルタ：どの条件？</b></header>
+  <p>図の印を見て、<b>平行四辺形になる条件</b>のどれにあたるか選びます。足りない条件は「平行四辺形とは限らない」を選びましょう。10問で1セットです。</p>
+  <div class="qbox"><div class="prog"><i></i></div><div class="qno" style="font-size:14px;color:var(--sub)"></div>
+  <div class="qfig" style="max-width:320px;margin:4px auto"></div>
+  <div class="qopts"></div><div class="fb"></div><div class="acts"><button class="sub" data-next hidden>次の問題へ</button><button class="gray" data-restart>はじめからやり直す</button></div></div></section>`);
+  const fig=sec.querySelector('.qfig'),opts=sec.querySelector('.qopts'),fb=sec.querySelector('.fb'),no=sec.querySelector('.qno'),prog=sec.querySelector('.prog i'),nx=sec.querySelector('[data-next]');
+  let q=[],i=0,sc=0;
+  const labels=['①','②','③','④','⑤','平行四辺形とは限らない'];
+  function start(){const ng=shuf(POOL.filter(x=>!x.ans)),ok=shuf(POOL.filter(x=>x.ans));q=shuf([...ng.slice(0,4),...ok.slice(0,5),...shuf([...ng.slice(4),...ok.slice(5)]).slice(0,1)]);i=0;sc=0;show();}
+  function show(){
+    if(i>=q.length){fig.innerHTML='';opts.innerHTML='';nx.hidden=true;prog.style.width='100%';no.textContent='';
+      const best=+(LS.get('heiko:drill-best')||0);if(sc>best)LS.set('heiko:drill-best',String(sc));
+      fb.className='fb '+(sc>=9?'ok':'');fb.innerHTML=`<b>結果：${sc} / ${q.length} 問</b>　（これまでの最高：${Math.max(sc,best)}）<br>${sc===q.length?'🎉 全問正解です！':sc>=8?'よくできました。まちがえた条件を、もう一度図でたしかめましょう。':'「5つの条件」の図カードを見直してから、もう一度ちょうせんしましょう。'}`;return;}
+    const it=q[i];fig.innerHTML=it.mk();no.textContent=`第${i+1}問 / ${q.length}`;prog.style.width=(i/q.length*100)+'%';fb.textContent='';fb.className='fb';nx.hidden=true;
+    opts.innerHTML=labels.map((t,k)=>`<button data-k="${k===5?0:k+1}">${t}</button>`).join('');
+    opts.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=+b.dataset.k;const right=v===it.ans;
+      opts.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.k===it.ans)x.classList.add('right');});
+      if(right){sc++;hanafubuki();fb.className='fb ok';fb.innerHTML='⭕ 正解！ '+it.why;}else{b.classList.add('wrong');fb.className='fb ng';fb.innerHTML='❌ ざんねん。 '+it.why;}
+      nx.hidden=false;nx.textContent=i===q.length-1?'結果を見る':'次の問題へ';});
+  }
+  nx.onclick=()=>{i++;show();};sec.querySelector('[data-restart]').onclick=start;start();return sec;
+}
+
+/* =========================================================
+   長方形・ひし形・正方形 ／ 等積変形
+   ========================================================= */
+const areaPoly=(ps)=>{let s=0;for(let i=0;i<ps.length;i++){const a=ps[i],b=ps[(i+1)%ps.length];s+=a[0]*b[1]-a[1]*b[0];}return Math.abs(s)/2;};
+const lineThru=(p,d,L=900)=>{const u=unit(d);return [[p[0]-u[0]*L,p[1]-u[1]*L],[p[0]+u[0]*L,p[1]+u[1]*L]];};
+const clipLine=(p,d,x0,y0,x1,y1)=>{ // 直線 p+t*d を枠 [x0,x1]×[y0,y1] で切る
+  let ts=[];const eps=1e-9;
+  if(Math.abs(d[0])>eps){ts.push((x0-p[0])/d[0],(x1-p[0])/d[0]);}
+  if(Math.abs(d[1])>eps){ts.push((y0-p[1])/d[1],(y1-p[1])/d[1]);}
+  const pts=ts.map(t=>[p[0]+d[0]*t,p[1]+d[1]*t]).filter(q=>q[0]>=x0-.5&&q[0]<=x1+.5&&q[1]>=y0-.5&&q[1]<=y1+.5).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  return pts.length>=2?[pts[0],pts[pts.length-1]]:[p,p];
+};
+const tag3=(t)=>t.split('').map(c=>c).join('');
+const vtx=(P,nm)=>nm.split('').map(c=>P[c]);
+
+/* ---------------------------------------------------------
+   ひし形・長方形・正方形：形を変えて、分類を確かめる
+   --------------------------------------------------------- */
+function vennSVG(mark,letters){
+  const m={para:[210,38],rect:[108,128],rhom:[312,128],sq:[210,128]}[mark];
+  let s=`<svg class="vn" viewBox="0 0 420 235"><rect x="8" y="8" width="404" height="219" rx="18" fill="#f3faff" stroke="#74c0fc" stroke-width="2.4"/>
+   <text x="24" y="32" font-size="17" font-weight="700" fill="#1864ab">平行四辺形</text>
+   <circle cx="160" cy="130" r="80" fill="#fff4e6" fill-opacity=".85" stroke="#e8590c" stroke-width="2.4"/>
+   <circle cx="260" cy="130" r="80" fill="#ebfbee" fill-opacity=".7" stroke="#2b8a3e" stroke-width="2.4"/>`;
+  if(!letters){s+=`<text x="108" y="130" font-size="17" font-weight="700" text-anchor="middle" fill="#d9480f">長方形</text><text x="312" y="130" font-size="17" font-weight="700" text-anchor="middle" fill="#2b8a3e">ひし形</text><text x="210" y="130" font-size="17" font-weight="700" text-anchor="middle" fill="#862e9c">正方形</text>`;}
+  else{s+=`<text x="312" y="130" font-size="17" font-weight="700" text-anchor="middle" fill="#2b8a3e">ひし形</text><text x="108" y="130" font-size="22" font-weight="700" text-anchor="middle" fill="#d9480f">A</text><text x="210" y="130" font-size="22" font-weight="700" text-anchor="middle" fill="#862e9c">B</text>`;}
+  if(m)s+=`<text x="${m[0]}" y="${m[1]+(mark==='para'?0:30)}" font-size="26" text-anchor="middle" fill="#e03131">★</text>`;
+  return s+'</svg>';
+}
+function morph(){
+  const sec=el(`<section class="card wd"><header><span class="tag wk">動かす</span><b>平行四辺形を変形して、長方形・ひし形・正方形をつくろう</b></header>
+  <p>2つのスライダーを動かして、<b>角A</b>と<b>辺ADの長さ</b>を変えてみましょう。ぴったり 90°、ぴったり同じ長さになると、形の名前が変わります。</p>
+  <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 440 280" id="mpSvg"></svg>
+   <div class="sl"><span>角A</span><input type="range" id="mpT" min="30" max="150" step="1" value="70"><b id="mpTv"></b></div>
+   <div class="sl"><span>AD ÷ AB</span><input type="range" id="mpR" min="0.4" max="2.2" step="0.01" value="1.6"><b id="mpRv"></b></div>
+   <div class="chips"><button class="chip" data-p="para">平行四辺形</button><button class="chip" data-p="rect">長方形にする</button><button class="chip" data-p="rhom">ひし形にする</button><button class="chip" data-p="sq">正方形にする</button>
+   <label style="font-size:14px;margin-left:8px"><input type="checkbox" id="mpDiag"> 対角線を見る</label></div></div>
+  <div><div class="big" id="mpName"></div><div id="mpVenn"></div><div id="mpInfo"></div></div></div></section>`);
+  const svg=sec.querySelector('#mpSvg');const T=sec.querySelector('#mpT'),R=sec.querySelector('#mpR'),D=sec.querySelector('#mpDiag');
+  function render(){
+    let th=+T.value,r=+R.value;if(Math.abs(th-90)<=3){th=90;T.value=90;}if(Math.abs(r-1)<=.04){r=1;R.value=1;}
+    sec.querySelector('#mpTv').textContent=th+'°';sec.querySelector('#mpRv').textContent='× '+r.toFixed(2);
+    const a=110,b=a*r,c=Math.cos(th*D2R),sn=Math.sin(th*D2R);
+    let A=[0,0],B=[a*c,a*sn],Dd=[b,0],C=[b+a*c,a*sn];
+    const xs=[A[0],B[0],Dd[0],C[0]],ox=(440-(Math.max(...xs)-Math.min(...xs)))/2-Math.min(...xs),oy=(280-a*sn)/2;
+    const sh=p=>[p[0]+ox,p[1]+oy];A=sh(A);B=sh(B);Dd=sh(Dd);C=sh(C);
+    const P={A,B,C,D:Dd},f=FP(P),rect=th===90,rhom=r===1;
+    const nm=rect&&rhom?'正方形':rect?'長方形':rhom?'ひし形':'平行四辺形';
+    const col=rect&&rhom?'#862e9c':rect?'#d9480f':rhom?'#2b8a3e':'#1864ab';
+    let s=poly([A,B,C,Dd],col,.14,'#2b2f36',2.8);
+    s+=chevrons(f,'AD',1,'#868e96')+chevrons(f,'BC',1,'#868e96')+chevrons(f,'AB',2,'#868e96')+chevrons(f,'DC',2,'#868e96');
+    if(rect){['DAB','ABC','BCD','CDA'].forEach(q=>{s+=rightMark(f,q,'#d9480f',true);});}
+    else{s+=arcs(f,'DAB',22,1,'#c92a2a',.15,false)+arcs(f,'BCD',22,1,'#c92a2a',.15,false)+arcs(f,'ABC',22,2,'#1c7ed6',.15,false)+arcs(f,'CDA',22,2,'#1c7ed6',.15,false);}
+    if(rhom){s+=ticks(f,'AB',1,'#2b8a3e')+ticks(f,'BC',1,'#2b8a3e')+ticks(f,'CD'.split('').reverse().join(''),1,'#2b8a3e')+ticks(f,'AD',1,'#2b8a3e');}
+    const ce=cen([A,B,C,Dd]);
+    let info=`<div class="meter"><span class="nm">∠A</span><span class="v">${th}°</span><span>${rect?'直角！':''}</span><span class="nm">AB と AD</span><span class="v">${f1(dist(A,B)/a*5)}cm と ${f1(dist(A,Dd)/a*5)}cm</span><span>${rhom?'同じ長さ！':''}</span></div>`;
+    if(D.checked){const O=inter(A,C,B,Dd);s+=lineS(A,C,'#e03131',2.4)+lineS(B,Dd,'#1c7ed6',2.4)+`<circle cx="${O[0].toFixed(1)}" cy="${O[1].toFixed(1)}" r="4" fill="#1f2933"/>`;
+      const ac=dist(A,C),bd=dist(B,Dd),ang=angAt(A,O,B);
+      info+=`<div class="eqrow ${Math.abs(ac-bd)<.5?'on':''}"><span class="lamp"></span>AC と BD の長さ：${f1(ac/a*5)} と ${f1(bd/a*5)} → ${Math.abs(ac-bd)<.5?'<b>等しい</b>（長方形・正方形）':'ちがう'}</div>
+        <div class="eqrow ${Math.abs(ang-90)<.7?'on':''}"><span class="lamp"></span>2本の対角線の角度：${f0(ang)}° → ${Math.abs(ang-90)<.7?'<b>垂直に交わる</b>（ひし形・正方形）':'垂直ではない'}</div>`;}
+    ['A','B','C','D'].forEach(k=>{s+=txt(outward(P[k],ce,22),k,{w:700,fs:19});});
+    svg.innerHTML=s;
+    const big=sec.querySelector('#mpName');big.textContent=nm;big.style.color=col;
+    sec.querySelector('#mpVenn').innerHTML=vennSVG({平行四辺形:'para',長方形:'rect',ひし形:'rhom',正方形:'sq'}[nm]);
+    sec.querySelector('#mpInfo').innerHTML=info+`<div class="point" style="font-size:14px"><b class="t">${nm}</b>${{平行四辺形:'2組の対辺が平行な四角形。ふつうの平行四辺形です。',長方形:'4つの角が等しい（すべて90°）四角形。平行四辺形の角Aを 90° にした形です。',ひし形:'4つの辺が等しい四角形。平行四辺形の AB＝AD にした形です。',正方形:'4つの角が等しく、4つの辺が等しい四角形。長方形とひし形の両方の性質をもっています。'}[nm]}</div>`;
+    sec.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.p==={平行四辺形:'para',長方形:'rect',ひし形:'rhom',正方形:'sq'}[nm]));
+  }
+  const go=(t,r)=>{T.value=t;R.value=r;render();};
+  sec.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{({para:()=>go(70,1.6),rect:()=>go(90,1.6),rhom:()=>go(70,1),sq:()=>go(90,1)})[b.dataset.p]();});
+  T.oninput=render;R.oninput=render;D.onchange=render;render();return sec;
+}
+/* 関係図の問題 */
+function quadQuiz(){
+  const lab=(x,y,t,w)=>`<rect x="${x-w/2}" y="${y-10}" width="${w}" height="20" rx="4" fill="#fff"/><text x="${x}" y="${y+4}" font-size="13" text-anchor="middle">${t}</text>`;
+  const arrow=`<svg class="vn" viewBox="0 0 520 210" style="max-width:540px"><defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#495057"/></marker></defs>
+   <rect x="6" y="82" width="104" height="46" rx="10" fill="#e7f5ff" stroke="#1864ab" stroke-width="2"/><text x="58" y="111" font-size="15" font-weight="700" text-anchor="middle">平行四辺形</text>
+   <rect x="236" y="10" width="70" height="42" rx="10" fill="#fff" stroke="#495057" stroke-width="2"/><text x="271" y="38" font-size="22" font-weight="700" text-anchor="middle">ア</text>
+   <rect x="236" y="158" width="70" height="42" rx="10" fill="#fff" stroke="#495057" stroke-width="2"/><text x="271" y="186" font-size="22" font-weight="700" text-anchor="middle">イ</text>
+   <rect x="440" y="84" width="70" height="42" rx="10" fill="#fff" stroke="#495057" stroke-width="2"/><text x="475" y="112" font-size="22" font-weight="700" text-anchor="middle">ウ</text>
+   <path d="M110 94 L234 42" stroke="#495057" stroke-width="2.2" marker-end="url(#ah)"/>${lab(166,68,'AB＝BC とする',104)}
+   <path d="M110 116 L234 168" stroke="#495057" stroke-width="2.2" marker-end="url(#ah)"/>${lab(166,142,'∠A＝90° とする',110)}
+   <path d="M306 34 L438 92" stroke="#495057" stroke-width="2.2" marker-end="url(#ah)"/>${lab(372,63,'∠A＝90° とする',110)}
+   <path d="M306 176 L438 118" stroke="#495057" stroke-width="2.2" marker-end="url(#ah)"/>${lab(372,147,'AB＝BC とする',104)}</svg>`;
+  const SH4='[[長方形|ひし形|正方形|平行四辺形]]';
+  const sh=(ans)=>`[[${ans}|${['長方形','ひし形','正方形','平行四辺形'].filter(x=>x!==ans).join('|')}]]`;
+  const sec=el(`<section class="card quiz"><header><span class="tag pr">練習</span><b>四角形のなかまわけ</b></header>
+   <div class="row"><b>(1)</b> 次の定義を完成させましょう。</div>
+   <div class="row">平行四辺形…2組の対辺が${blankIn('qd1','[[それぞれ平行|それぞれ等しい|垂直]]')}な四角形</div>
+   <div class="row">長方形…4つの${blankIn('qd2','[[角|辺|対角線]]')}が等しい四角形</div>
+   <div class="row">ひし形…4つの${blankIn('qd3','[[辺|角|対角線]]')}が等しい四角形</div>
+   <div class="row">正方形…4つの${blankIn('qd4','[[角|辺|対角線]]')}が等しく，4つの${blankIn('qd5','[[辺|角|対角線]]')}が等しい四角形</div>
+   <div class="row"><b>(2)</b> 四角形の関係を表した図です。A，B にあてはまる四角形の名前を選びましょう。</div>
+   ${vennSVG(null,true)}
+   <div class="row">A：${blankIn('qv1',sh('長方形'))}　B：${blankIn('qv2',sh('正方形'))}</div>
+   <div class="row"><b>(3)</b> 次の図のア，イ，ウにあてはまる四角形の名前を選びましょう。</div>${arrow}
+   <div class="row">ア：${blankIn('qa1',sh('ひし形'))}　イ：${blankIn('qa2',sh('長方形'))}　ウ：${blankIn('qa3',sh('正方形'))}</div>
+   <div class="row"><b>(4)</b> 次の定義にあてはまる四角形を選びましょう。</div>
+   <div class="row">4つの角が等しい四角形 → ${blankIn('qm1',sh('長方形'))}</div>
+   <div class="row">4つの角が等しく，4つの辺が等しい四角形 → ${blankIn('qm2',sh('正方形'))}</div>
+   <div class="row">2組の対辺が平行な四角形 → ${blankIn('qm3',sh('平行四辺形'))}</div>
+   <div class="row">4つの辺が等しい四角形 → ${blankIn('qm4',sh('ひし形'))}</div>
+   <div class="row"><b>(5)</b> 平行四辺形ABCDに，次の条件をつけると何という四角形になりますか。（ア ∠A＝90°とする　イ AB＝BCとする　ウ ∠A＝90°で，AB＝BCとする）</div>
+   <div class="row">正方形 → ${blankIn('qc1','[[ウ|ア|イ]]')}　長方形 → ${blankIn('qc2','[[ア|イ|ウ]]')}　ひし形 → ${blankIn('qc3','[[イ|ア|ウ]]')}</div>
+   ${quizActs}</section>`);
+  wireQuiz(sec,'quiz-quad');return sec;
+}
+
+/* ---------------------------------------------------------
+   等積変形 1：高さが同じなら面積は同じ
+   --------------------------------------------------------- */
+function baseHeight(){
+  const sec=el(`<section class="card wd"><header><span class="tag wk">動かす</span><b>頂点を動かしても、面積は変わらない？</b></header>
+  <p>2本の平行な直線 ℓ，m の間で、<b>底辺 BC を動かさずに</b>、頂点 A と D を ℓ にそって動かしてみましょう。</p>
+  <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 440 280" id="bhSvg"></svg>
+  <div class="sl"><span>高さ h</span><input type="range" id="bhH" min="2" max="6" step="0.5" value="5"><b id="bhHv"></b></div></div>
+  <div><div class="area" id="bhA"></div><div class="point" style="font-size:15px"><b class="t">わかること</b>ℓ∥m なので、ℓ上のどこに頂点があっても<b>高さ（2直線の距離）は同じ</b>。底辺も同じなので、<b>面積も同じ</b>です。<br>面積が変わるのは、<b>底辺か高さを変えたとき</b>だけです。</div></div></div></section>`);
+  const svg=sec.querySelector('#bhSvg'),dyn=document.createElementNS(NSVG,'g');svg.appendChild(dyn);
+  const sc=30,B=[110,225],C=[290,225];let hh=5,xa=170,xd=340;
+  const hA=mkHandle(svg),hD=mkHandle(svg);
+  function render(){
+    const y=225-hh*sc,A=[xa,y],D=[xd,y];let s='';
+    s+=lineS([20,y],[420,y],'#868e96',2)+lineS([20,225],[420,225],'#868e96',2)+txt([410,y-12],'ℓ',{it:true,c:'#495057',fs:19})+txt([410,213],'m',{it:true,c:'#495057',fs:19});
+    s+=poly([D,B,C],'#9775fa',.2,'#7048e8',2.4,true)+poly([A,B,C],'#ffa94d',.3,'#e8590c',2.8);
+    s+=lineS(A,[A[0],225],'#e8590c',1.8,true)+`<polyline points="${A[0]-9},225 ${A[0]-9},216 ${A[0]},216" fill="none" stroke="#e8590c" stroke-width="1.8"/>`;
+    s+=txt([A[0]+22,(y+225)/2],'h＝'+hh+'cm',{c:'#e8590c',fs:15,w:700});
+    s+=lineS([B[0],252],[C[0],252],'#495057',2)+lineS([B[0],246],[B[0],258],'#495057',2)+lineS([C[0],246],[C[0],258],'#495057',2)+txt([200,268],'BC＝6cm',{fs:15,w:700});
+    s+=txt([A[0],y-28],'A',{w:700,fs:19})+txt([D[0],y-28],'D',{w:700,fs:19})+txt([B[0]-16,236],'B',{w:700,fs:19})+txt([C[0]+16,236],'C',{w:700,fs:19});
+    dyn.innerHTML=s;setH(hA,A);setH(hD,D);
+    const ar=6*hh/2;
+    sec.querySelector('#bhHv').textContent=hh+'cm';
+    sec.querySelector('#bhA').innerHTML=`<div style="border-left-color:#e8590c">△ABC<br><b>${f1(ar)}</b> cm²<br><small>6×${hh}÷2</small></div><div style="border-left-color:#7048e8">△DBC<br><b>${f1(ar)}</b> cm²<br><small>6×${hh}÷2</small></div><div style="border-left-color:#2b8a3e">△ABC ＝ △DBC<br><b>面積が等しい</b></div>`;
+  }
+  makeDrag(svg,hA,p=>{xa=clamp(p[0],30,410);render();});makeDrag(svg,hD,p=>{xd=clamp(p[0],30,410);render();});
+  sec.querySelector('#bhH').oninput=e=>{hh=+e.target.value;render();};render();return sec;
+}
+
+/* ---------------------------------------------------------
+   等積変形 2：四角形・五角形を、同じ面積の三角形にする
+   --------------------------------------------------------- */
+const STEPCOL='#e03131';
+/* 四角形 → 三角形（1回の変形） spec:{id,title,names:[V1,V2,V3,V4,E],pts:[...],steps:[...],stem} */
+function quadTri(spec){
+  const [n1,n2,n3,n4,nE]=spec.names;
+  const sec=el(`<section class="card wd"><header><span class="tag ${spec.kind||'wk'}">${spec.tag||'動かす'}</span><b>${spec.title}</b></header>
+  <div class="stem">${spec.stem}</div>
+  <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 440 270" id="qtSvg"></svg>
+  <div class="sl"><span>${n4} を動かす</span><input type="range" id="qtT" min="0" max="1" step="0.005" value="0" disabled><b id="qtTv"></b></div></div>
+  <div><div class="stepbar" id="qtSteps"></div><div class="steptext" id="qtText"></div><div class="area" id="qtA"></div></div></div></section>`);
+  const svg=sec.querySelector('#qtSvg');
+  const raw={};spec.names.slice(0,4).forEach((n,i)=>raw[n]=spec.pts[i]);
+  /* 枠にあわせて拡大 */
+  const V1=raw[n1],V2=raw[n2],V3=raw[n3],V4=raw[n4];
+  const dir=vec(V1,V3),Eraw=inter(V2,V3,V4,[V4[0]+dir[0],V4[1]+dir[1]]);
+  const all=[V1,V2,V3,V4,Eraw],mx=[Math.min(...all.map(p=>p[0])),Math.max(...all.map(p=>p[0]))],my=[Math.min(...all.map(p=>p[1])),Math.max(...all.map(p=>p[1]))];
+  const k=Math.min(380/(mx[1]-mx[0]),200/(my[1]-my[0]),1.6),tf=p=>[(p[0]-mx[0])*k+30,(p[1]-my[0])*k+30];
+  const Q={};spec.names.slice(0,4).forEach(n=>Q[n]=tf(raw[n]));const E=tf(Eraw);Q[nE]=E;
+  const U=22;let step=0;const Tn=sec.querySelector('#qtT');
+  const stepsTxt=spec.steps;const bar=sec.querySelector('#qtSteps');
+  stepsTxt.forEach((t,i)=>{const b=document.createElement('button');b.textContent='ステップ'+(i+1);b.dataset.i=i+1;b.disabled=i>0;b.onclick=()=>{step=i+1;render();};bar.appendChild(b);});
+  const rb=document.createElement('button');rb.textContent='はじめにもどす';rb.className='';rb.style.cssText='border-color:#aaa;color:#555';rb.onclick=()=>{step=0;Tn.value=0;render();};bar.appendChild(rb);
+  function render(){
+    const t=+Tn.value;let s='';
+    const d=Q[n4].map((v,i)=>v+(E[i]-v)*t),dr=[d[0],d[1]];
+    const ln=clipLine(Q[n4],vec(Q[n1],Q[n3]),10,10,430,260);
+    /* 辺・図形 */
+    if(step>=4){s+=poly([Q[n1],Q[n2],E],STEPCOL,.14,STEPCOL,3);}
+    s+=poly([Q[n1],Q[n2],Q[n3],dr],'#ffa94d',.3,'#2b2f36',2.6);
+    s+=lineS(Q[n3],E,'#868e96',2,true);                       // 延長
+    if(step>=1)s+=lineS(Q[n1],Q[n3],'#1c7ed6',2.4,true);
+    if(step>=2)s+=lineS(ln[0],ln[1],'#2f9e44',2.4,true);
+    if(step>=2)s+=chevrons(FP({a:Q[n1],c:Q[n3],x:ln[0],y:ln[1]}),'ac',1,'#1c7ed6')+chevrons(FP({a:ln[0],c:ln[1]}),'ac',1,'#2f9e44');
+    if(step>=3)s+=`<circle cx="${E[0].toFixed(1)}" cy="${E[1].toFixed(1)}" r="5" fill="${STEPCOL}"/>`;
+    const names=[n1,n2,n3,n4];const ce=cen(names.map(n=>Q[n]));
+    names.forEach(n=>{const p=n===n4?dr:Q[n];s+=txt(outward(p,ce,20),n,{w:700,fs:18});});
+    if(step>=3)s+=txt([E[0],E[1]+20],nE,{w:700,fs:18,c:STEPCOL});
+    svg.innerHTML=s;
+    bar.querySelectorAll('button[data-i]').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('on',i===step);b.disabled=i>step+1;});
+    Tn.disabled=step<3;sec.querySelector('#qtTv').textContent=step>=3?Math.round(t*100)+'%':'';
+    sec.querySelector('#qtText').innerHTML=step?stepsTxt[step-1]:'「ステップ1」から順に押して、作図の手順を見ていきましょう。';
+    const a1=areaPoly([Q[n1],Q[n2],Q[n3]])/(U*U),a2=areaPoly([Q[n1],Q[n3],dr])/(U*U);
+    sec.querySelector('#qtA').innerHTML=`<div style="border-left-color:#e8590c">四角形 ${n1}${n2}${n3}${n4}${t>0?'′':''}<br><b>${f1(a1+a2)}</b> cm²</div><div style="border-left-color:#1c7ed6">△${n1}${n2}${n3}（そのまま）<br><b>${f1(a1)}</b> cm²</div><div style="border-left-color:#2f9e44">△${n1}${n3}${n4}${t>0?'′':''}（変形する部分）<br><b>${f1(a2)}</b> cm²</div>`;
+  }
+  Tn.oninput=()=>{if(step>=3){if(+Tn.value>=.995&&step<4)step=4;render();}};render();return sec;
+}
+/* 五角形 → 三角形（2回の変形） */
+function pentTri(spec){
+  const [a,b,c,d,e,f_,g]=spec.names;   // 頂点A，B，C，D，E，交点F，G
+  const sec=el(`<section class="card wd"><header><span class="tag ${spec.kind||'wk'}">${spec.tag||'動かす'}</span><b>${spec.title}</b></header>
+  <div class="stem">${spec.stem}</div>
+  <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 440 270" id="ptSvg"></svg>
+  <div class="sl"><span>${b}・${e} を動かす</span><input type="range" id="ptT" min="0" max="1" step="0.005" value="0" disabled><b id="ptTv"></b></div></div>
+  <div><div class="stepbar" id="ptSteps"></div><div class="steptext" id="ptText"></div><div class="area" id="ptA"></div></div></div></section>`);
+  const svg=sec.querySelector('#ptSvg');
+  const P={[a]:[220,22],[b]:[100,88],[c]:[135,176],[d]:[305,176],[e]:[340,88]};
+  const lineY=176;                                       // ℓ（CDの延長）
+  const dirAC=vec(P[a],P[c]),dirAD=vec(P[a],P[d]);
+  const F=inter(P[b],[P[b][0]+dirAC[0],P[b][1]+dirAC[1]],[0,lineY],[1,lineY]),G=inter(P[e],[P[e][0]+dirAD[0],P[e][1]+dirAD[1]],[0,lineY],[1,lineY]);
+  P[f_]=F;P[g]=G;const U=20;let step=0;const Tn=sec.querySelector('#ptT');
+  const bar=sec.querySelector('#ptSteps');
+  spec.steps.forEach((t,i)=>{const bt=document.createElement('button');bt.textContent='ステップ'+(i+1);bt.dataset.i=i+1;bt.disabled=i>0;bt.onclick=()=>{step=i+1;render();};bar.appendChild(bt);});
+  const rb=document.createElement('button');rb.textContent='はじめにもどす';rb.style.cssText='border-color:#aaa;color:#555';rb.onclick=()=>{step=0;Tn.value=0;render();};bar.appendChild(rb);
+  function render(){
+    const t=+Tn.value;let s='';
+    const B2=P[b].map((v,i)=>v+(F[i]-v)*t),E2=P[e].map((v,i)=>v+(G[i]-v)*t);
+    s+=lineS([10,lineY],[430,lineY],'#868e96',2)+txt([420,lineY+16],'ℓ',{it:true,c:'#495057',fs:18});
+    if(step>=5)s+=poly([P[a],F,G],STEPCOL,.14,STEPCOL,3);
+    s+=poly([P[a],B2,P[c],P[d],E2],'#ffa94d',.3,'#2b2f36',2.6);
+    if(step>=1)s+=lineS(P[a],P[c],'#1c7ed6',2.4,true);
+    if(step>=2){const ln=clipLine(P[b],dirAC,10,10,430,260);s+=lineS(ln[0],ln[1],'#2f9e44',2.2,true)+`<circle cx="${F[0].toFixed(1)}" cy="${F[1].toFixed(1)}" r="5" fill="${STEPCOL}"/>`+txt([F[0]-4,F[1]+18],f_,{w:700,fs:18,c:STEPCOL});}
+    if(step>=3)s+=lineS(P[a],P[d],'#1c7ed6',2.4,true);
+    if(step>=4){const ln=clipLine(P[e],dirAD,10,10,430,260);s+=lineS(ln[0],ln[1],'#2f9e44',2.2,true)+`<circle cx="${G[0].toFixed(1)}" cy="${G[1].toFixed(1)}" r="5" fill="${STEPCOL}"/>`+txt([G[0]+4,G[1]+18],g,{w:700,fs:18,c:STEPCOL});}
+    const ce=cen([P[a],P[b],P[c],P[d],P[e]]);
+    [[a,P[a]],[b,B2],[c,P[c]],[d,P[d]],[e,E2]].forEach(([n,p])=>{s+=txt(outward(p,ce,19),n,{w:700,fs:18});});
+    svg.innerHTML=s;
+    bar.querySelectorAll('button[data-i]').forEach(bt=>{const i=+bt.dataset.i;bt.classList.toggle('on',i===step);bt.disabled=i>step+1;});
+    Tn.disabled=step<4;sec.querySelector('#ptTv').textContent=step>=4?Math.round(t*100)+'%':'';
+    sec.querySelector('#ptText').innerHTML=step?spec.steps[step-1]:'「ステップ1」から順に押して、作図の手順を見ていきましょう。';
+    const ar=areaPoly([P[a],B2,P[c],P[d],E2])/(U*U),tri=areaPoly([P[a],F,G])/(U*U);
+    sec.querySelector('#ptA').innerHTML=`<div style="border-left-color:#e8590c">${a}${b}${c}${d}${e}${t>0?'（変形中）':''}の面積<br><b>${f1(ar)}</b> cm²</div><div style="border-left-color:#e03131">△${a}${f_}${g}の面積<br><b>${f1(tri)}</b> cm²</div>`+(Math.abs(ar-tri)<.05?'<div style="border-left-color:#2b8a3e"><b>同じ面積！</b></div>':'');
+  }
+  Tn.oninput=()=>{if(step>=4){if(+Tn.value>=.995&&step<5)step=5;render();}};render();return sec;
+}
+/* 折れ線の境界を直線に */
+function straighten(spec){
+  const nm=spec.names;                                   // {A,B,C,D,E}
+  const sec=el(`<section class="card wd"><header><span class="tag ${spec.kind||'wk'}">${spec.tag||'動かす'}</span><b>${spec.title}</b></header>
+  <div class="stem">${spec.stem}</div>
+  <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 440 270" id="stSvg"></svg>
+  <div class="sl"><span>${nm.B} を動かす</span><input type="range" id="stT" min="0" max="1" step="0.005" value="0" disabled><b id="stTv"></b></div></div>
+  <div><div class="stepbar" id="stSteps"></div><div class="steptext" id="stText"></div><div class="area" id="stA"></div></div></div></section>`);
+  const svg=sec.querySelector('#stSvg'),Tn=sec.querySelector('#stT');
+  const A=spec.A,B=spec.B,C=spec.C,ell=spec.ell,mm=spec.m;               // ell, m: [p,q]
+  const dAC=vec(A,C);const Dd=inter(B,[B[0]+dAC[0],B[1]+dAC[1]],ell[0],ell[1]),Ee=inter(B,[B[0]+dAC[0],B[1]+dAC[1]],mm[0],mm[1]);
+  const U=20;let step=0;const bar=sec.querySelector('#stSteps');
+  spec.steps.forEach((t,i)=>{const bt=document.createElement('button');bt.textContent='ステップ'+(i+1);bt.dataset.i=i+1;bt.disabled=i>0;bt.onclick=()=>{step=i+1;render();};bar.appendChild(bt);});
+  const rb=document.createElement('button');rb.textContent='はじめにもどす';rb.style.cssText='border-color:#aaa;color:#555';rb.onclick=()=>{step=0;Tn.value=0;render();};bar.appendChild(rb);
+  const ext=(l)=>{const d=vec(l[0],l[1]);return clipLine(l[0],d,8,8,432,262);};
+  function render(){
+    const t=+Tn.value;let s='';
+    const B2=B.map((v,i)=>v+(Dd[i]-v)*t);
+    const le=ext(ell),me=ext(mm);
+    s+=lineS(le[0],le[1],'#868e96',2.2)+lineS(me[0],me[1],'#868e96',2.2);
+    s+=txt([le[1][0]-10,le[1][1]-14],'ℓ',{it:true,c:'#495057',fs:18})+txt([me[1][0]-10,me[1][1]+14],'m',{it:true,c:'#495057',fs:18});
+    s+=poly([A,B2,C],'#ffa94d',.35,'none');
+    s+=`<polyline points="${P2(A)} ${P2(B2)} ${P2(C)}" fill="none" stroke="#c92a2a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(step>=1)s+=lineS(A,C,'#1c7ed6',2.4,true);
+    if(step>=2){const ln=clipLine(B,dAC,8,8,432,262);s+=lineS(ln[0],ln[1],'#2f9e44',2.2,true);}
+    if(step>=3){s+=`<circle cx="${Dd[0].toFixed(1)}" cy="${Dd[1].toFixed(1)}" r="5" fill="${STEPCOL}"/>`+txt([Dd[0],Dd[1]-16],nm.D,{w:700,fs:18,c:STEPCOL})+`<circle cx="${Ee[0].toFixed(1)}" cy="${Ee[1].toFixed(1)}" r="5" fill="${STEPCOL}"/>`+txt([Ee[0],Ee[1]+16],nm.E,{w:700,fs:18,c:STEPCOL});}
+    if(step>=4)s+=lineS(Dd,C,STEPCOL,4)+lineS(A,Ee,STEPCOL,4,true);
+    s+=txt(outward(A,B,18),nm.A,{w:700,fs:18})+txt(outward(B2,mid(A,C),18),nm.B,{w:700,fs:18})+txt(outward(C,B,18),nm.C,{w:700,fs:18});
+    (spec.owners||[]).forEach(o=>{s+=txt(o.at,o.t,{w:700,fs:16,c:'#495057'});});
+    svg.innerHTML=s;
+    bar.querySelectorAll('button[data-i]').forEach(bt=>{const i=+bt.dataset.i;bt.classList.toggle('on',i===step);bt.disabled=i>step+1;});
+    Tn.disabled=step<3;sec.querySelector('#stTv').textContent=step>=3?Math.round(t*100)+'%':'';
+    sec.querySelector('#stText').innerHTML=step?spec.steps[step-1]:'「ステップ1」から順に押して、作図の手順を見ていきましょう。';
+    const a=areaPoly([A,B2,C])/(U*U);
+    sec.querySelector('#stA').innerHTML=`<div style="border-left-color:#e8590c">△${nm.A}${nm.B}${t>0?'′':''}${nm.C}（境界と${nm.A}${nm.C}の間）<br><b>${f1(a)}</b> cm²</div><div style="border-left-color:#2b8a3e">${t>=.995?'<b>境界がまっすぐになった！</b><br>両方の土地の面積は同じ':'どこへ動かしても<br><b>面積は変わらない</b>'}</div>`;
+  }
+  Tn.oninput=()=>{if(step>=3){if(+Tn.value>=.995&&step<4)step=4;render();}};render();return sec;
+}
+
+/* ---------------------------------------------------------
+   等積変形 3：面積が等しい三角形をつなぐ（平行四辺形の中）
+   --------------------------------------------------------- */
+const GP={TL:[70,34],TR:[270,34],BL:[28,206],BR:[228,206]};      // 平行四辺形の4つの頂点（共通）
+function autoTriOpts(P,chain,id){
+  const labs=Object.keys(P),A0=areaPoly(chain[0].split('').map(c=>P[c]));
+  const key=t=>t.split('').sort().join('');const used=new Set(chain.map(key));const cand=[];
+  for(let i=0;i<labs.length;i++)for(let j=i+1;j<labs.length;j++)for(let k=j+1;k<labs.length;k++){
+    const t=labs[i]+labs[j]+labs[k];if(used.has(key(t)))continue;
+    const a=areaPoly([P[labs[i]],P[labs[j]],P[labs[k]]]);if(a<A0*.25||Math.abs(a-A0)/A0<.07)continue;cand.push(t);}
+  return [1,2,3].map(i=>{seed(id+':o'+i);return shuf(cand).slice(0,3);});
+}
+function chainWidget(spec){
+  /* spec:{id,title,stem,map:{TL,TR,BL,BR→文字},K:'BR',Xk:'BL',Yk:'TR',E,F,chain:[4つ],bases:[3つ],apex:[[..],[..],[..]],why:[3つ]} */
+  const m=spec.map,K=GP[spec.K],X=GP[spec.Xk],Y=GP[spec.Yk];let kk=spec.k0||.55;
+  const pos=()=>{const P={};['TL','TR','BL','BR'].forEach(q=>P[m[q]]=GP[q]);P[spec.E]=lerp(K,X,kk);P[spec.F]=lerp(K,Y,kk);return P;};
+  spec.opts=autoTriOpts(pos(),spec.chain,spec.id);
+  const sec=el(`<section class="card wd"><header><span class="tag ${spec.kind||'wk'}">${spec.tag||'動かす'}</span><b>${spec.title}</b></header>
+  <div class="stem">${spec.stem}</div>
+  <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 330 250" id="chSvg"></svg>
+  <p style="font-size:13px;color:var(--sub);margin:2px 0">○ をドラッグすると、${spec.E}と${spec.F}の位置が変わります（EF の向きはそのまま）。</p></div>
+  <div><div class="hintbar" id="chHint"></div><div class="steptext" id="chText"></div><div class="area" id="chA"></div></div></div>
+  <div class="row" style="margin-top:8px"><b>答え：</b> △${spec.chain[0]} ＝ ${[1,2,3].map(i=>blankIn(spec.id+'-'+i,`[[△${spec.chain[i]}|${spec.opts[i-1].map(x=>'△'+x).join('|')}]]`)).join(' ＝ ')}</div>
+  ${quizActs}</section>`);
+  const svg=sec.querySelector('#chSvg'),dyn=document.createElementNS(NSVG,'g');svg.appendChild(dyn);let hint=0;
+  const hE=mkHandle(svg,'#fff',12);
+  const COLS=['#e8590c','#e03131','#1c7ed6','#2f9e44'];
+  const U=22;
+  const hb=sec.querySelector('#chHint');
+  function render(){
+    const P=pos();let s='';
+    const quad=['TL','BL','BR','TR'].map(q=>GP[q]);
+    s+=poly(quad,'#e7f5ff',.5,'#2b2f36',2.6);
+    s+=lineS(P[spec.E],P[spec.F],'#868e96',2,true);
+    s+=chevrons(FP({a:GP.TL,b:GP.TR}),'ab',1,'#adb5bd')+chevrons(FP({a:GP.BL,b:GP.BR}),'ab',1,'#adb5bd')+chevrons(FP({a:GP.TL,b:GP.BL}),'ab',2,'#adb5bd')+chevrons(FP({a:GP.TR,b:GP.BR}),'ab',2,'#adb5bd');
+    for(let i=0;i<=hint;i++){const tri=spec.chain[i];if(!tri)continue;
+      s+=poly(tri.split('').map(c=>P[c]),COLS[i],i===hint?.32:.14,COLS[i],i===hint?3:1.6);}
+    if(hint>=1){const h=hint-1,bs=spec.bases[h],ap=spec.apex[h];
+      s+=lineS(P[bs[0]],P[bs[1]],COLS[hint],6,false,.9);
+      const ln=clipLine(P[ap[0]],vec(P[bs[0]],P[bs[1]]),6,6,324,244);s+=lineS(ln[0],ln[1],COLS[hint],2.2,true)+`<circle cx="${P[ap[0]][0]}" cy="${P[ap[0]][1]}" r="4.5" fill="${COLS[hint]}"/><circle cx="${P[ap[1]][0]}" cy="${P[ap[1]][1]}" r="4.5" fill="${COLS[hint]}"/>`;}
+    const ce=cen(quad);
+    Object.keys(P).forEach(n=>{const p=P[n];const o=(n===spec.E||n===spec.F)?outward(p,ce,-17):outward(p,ce,19);s+=txt(o,n,{w:700,fs:18});});
+    dyn.innerHTML=s;setH(hE,P[spec.E]);
+    sec.querySelector('#chA').innerHTML=spec.chain.map((t,i)=>`<div style="border-left-color:${COLS[i]}">△${t}<br><b>${f1(areaPoly(t.split('').map(c=>P[c]))/(U*U))}</b> cm²</div>`).join('');
+    sec.querySelector('#chText').innerHTML=hint===0?`まず、基準の△${spec.chain[0]}（オレンジ）です。この三角形と面積が等しい三角形を、<b>「底辺をそのままにして、頂点を平行線にそって動かす」</b>のくり返しで見つけます。ヒントを順に押しましょう。`:
+      `<b>ヒント${hint}</b>　底辺 <b>${spec.bases[hint-1]}</b>（太線）をそのままにして、頂点を ${spec.apex[hint-1][0]} から ${spec.apex[hint-1][1]} へ動かします。<br>${spec.why[hint-1]}<br>よって △${spec.chain[hint-1]}＝<b>△${spec.chain[hint]}</b>（${['赤','青','緑'][hint-1]}）。`;
+    hb.querySelectorAll('button[data-h]').forEach(b=>{const i=+b.dataset.h;b.classList.toggle('on',i===hint);b.disabled=i>hint+1;});
+  }
+  [1,2,3].forEach(i=>{const b=document.createElement('button');b.textContent='ヒント'+i;b.dataset.h=i;b.className='h'+(i-1);b.disabled=i>1;b.onclick=()=>{hint=i;render();};hb.appendChild(b);});
+  const pb=document.createElement('button');pb.textContent='ヒントをかくす';pb.className='plain';pb.onclick=()=>{hint=0;render();};hb.appendChild(pb);
+  makeDrag(svg,hE,p=>{const v=vec(K,X),w=vec(K,p);kk=clamp((w[0]*v[0]+w[1]*v[1])/(v[0]*v[0]+v[1]*v[1]),.15,.9);render();});
+  wireQuiz(sec,spec.id);render();return sec;
+}
+
+/* =========================================================
+   画面：章ナビ・導入・クイズ・総合テスト
+   ========================================================= */
+/* ---------- クイズの共通部品 ---------- */
+function wireQuiz(sec,key){
+  const res=sec.querySelector('.result');
+  const sels=()=>[...sec.querySelectorAll('select.bl')];
+  sec.querySelector('[data-check]').addEventListener('click',()=>{
+    let ng=0,em=0;sels().forEach(s=>{s.classList.remove('ok','ng','shown');
+      if(!s.value){em++;s.classList.add('ng');return;}
+      if(nk(s.value)===nk(s.dataset.ans))s.classList.add('ok');else{ng++;s.classList.add('ng');}});
+    if(!ng&&!em){res.className='result ok';res.textContent='🎉 全部正解！';LS.set('heiko:'+key,'ok');hanafubuki();document.dispatchEvent(new CustomEvent('heiko-progress'));}
+    else{res.className='result ng';res.textContent=`まちがい ${ng} か所・未入力 ${em} か所があります。`;}
+  });
+  sec.querySelector('[data-show]').addEventListener('click',()=>{sels().forEach(s=>{s.value=s.dataset.ans;s.classList.remove('ok','ng');s.classList.add('shown');});res.className='result';res.textContent='答えを表示しました。もう一度、自分で選んでみましょう。';});
+  sec.querySelector('[data-reset]').addEventListener('click',()=>{sels().forEach(s=>{s.value='';s.classList.remove('ok','ng','shown');});res.textContent='';});
+}
+const quizActs='<div class="acts"><button data-check>答え合わせ</button><button class="sub" data-show>答えを見る</button><button class="gray" data-reset>やり直し</button><span class="result"></span></div>';
+function blankIn(id,s){return markup({id,f:null,sideNames:[],angNames:[],rhs:false},s,'q');}
+function memoQuiz(key,title,rows){
+  const sec=el(`<section class="card quiz"><header><span class="tag mm">暗記</span><b>${title}</b></header>${rows.map((r,i)=>`<div class="row">${blankIn(key+i,r)}</div>`).join('')}${quizActs}</section>`);
+  wireQuiz(sec,key);return sec;
+}
+const POINT=(t,h)=>`<div class="point"><b class="t">${t}</b>${h}</div>`;
+const HOWTO=`<div class="point"><b class="t">💡 ヒントの使い方</b>「ヒント1・2・3」を順に押すと、図に<b class="c0">赤</b>→<b class="c1">青</b>→<b class="c2">緑</b>の順で色がつきます。この色は、証明の①②③の行に対応しています（黄色くひかる行が、いま見ている行です）。<br>自分で考えてから、行きづまったときにヒントを使いましょう。最後の<b class="c3">ピンク</b>のヒントは「ゴール」です。証明の空らんは、プルダウンから選んで「答え合わせ」を押します。</div>`;
+const miniThm=(k,t)=>`<div class="c5"><b>${t}</b>${miniFig(SH.para(),MARKS[k],{diag:k===5})}</div>`;
+
+/* ---------- 章の説明文 ---------- */
+const INTRO={
+c0:`<div class="card lead"><h2 class="ch">平行四辺形の定義と定理</h2>
+<p><b>【定義】</b>2組の<b>対辺</b>（向かい合う辺）がそれぞれ<b>平行</b>な四角形を、<b>平行四辺形</b>といいます。</p>
+<p>定義は「言葉の約束」です。この約束から証明されたことがらを<b>定理</b>といいます。平行四辺形には、次の3つの定理があります。</p>
+<div class="cards5">${miniThm(2,'定理① 対辺は等しい')}${miniThm(4,'定理② 対角は等しい')}${miniThm(5,'定理③ 対角線は中点で交わる')}</div>
+${POINT('この章のねらい','①定義と3つの定理を<b>覚える</b>　②下の図を動かして、<b>いつも成り立つ</b>ことを確かめる　③なぜ成り立つのかを、<b>合同</b>を使って<b>証明</b>する。<br>ここで覚えた定義と定理は、次の章の「平行四辺形になるための条件」で、そのまま使います。')}</div>`,
+c1:`<div class="card lead"><h2 class="ch">平行四辺形になるための条件</h2>
+<p>前の章では、「平行四辺形ならば、○○になる」という<b>性質</b>を学びました。この章は<b>反対向き</b>です。「○○ならば、平行四辺形になる」という<b>条件</b>です。四角形が平行四辺形であると証明したいときは、<b>5つの条件のうち、どれか1つ</b>を示せば十分です。</p>
+${POINT('覚え方①　「辺で3つ、角で1つ、対角線で1つ」','<b>辺</b>：①2組の対辺が平行　②2組の対辺が等しい　③1組の対辺が平行で等しい<br><b>角</b>：④2組の対角が等しい<br><b>対角線</b>：⑤対角線がそれぞれの中点で交わる')}
+<div class="mnemo"><span>ヘイ</span><span>トウ</span><span>ヘイトウ</span><span>カク</span><span>チュウ</span></div>
+<p style="text-align:center;margin-top:0">ヘイ＝<b>平行</b>（①）　トウ＝<b>等しい</b>（②）　ヘイトウ＝<b>平行で等しい</b>（③）　カク＝<b>対角</b>が等しい（④）　チュウ＝<b>中点</b>（⑤）<br><small>声に出して、「ヘイ・トウ・ヘイトウ・カク・チュウ」と5回言ってみましょう。</small></p>
+${POINT('覚え方②　性質を「ひっくり返す」',`前の章の定義・定理を、ひっくり返すと条件になります。<table class="ft"><tr><th>平行四辺形の性質（定義・定理）</th><th>ひっくり返した条件</th></tr>
+<tr><td>定義　2組の対辺が平行</td><td>① 2組の対辺がそれぞれ<b>平行</b></td></tr>
+<tr><td>定理①　対辺が等しい</td><td>② 2組の対辺がそれぞれ<b>等しい</b></td></tr>
+<tr><td>定理②　対角が等しい</td><td>④ 2組の対角がそれぞれ<b>等しい</b></td></tr>
+<tr><td>定理③　対角線が中点で交わる</td><td>⑤ 対角線がそれぞれの<b>中点</b>で交わる</td></tr>
+<tr><td>（性質にはない、条件だけの特別なもの）</td><td>③ <b>1組</b>の対辺が<b>平行で等しい</b></td></tr></table>③だけは「1組」でいいので、<b>ラクに使える</b>条件です。証明問題でとても出てきます。`)}
+${POINT('どれを使うか迷ったら',`<table class="ft"><tr><th>問題や図に出てくるもの</th><th>使う条件</th></tr>
+<tr><td>2組の辺が<b>平行</b></td><td>①</td></tr><tr><td>2組の辺が<b>等しい</b>（AB＝DC かつ AD＝BC）</td><td>②</td></tr>
+<tr><td><b>同じ1組</b>の辺が、平行で<b>しかも</b>等しい（AB∥DC かつ AB＝DC）</td><td>③</td></tr>
+<tr><td>2組の<b>角</b>が等しい</td><td>④</td></tr><tr><td><b>対角線</b>・中点（AO＝CO かつ BO＝DO）</td><td>⑤</td></tr></table>
+<span class="ngcap">注意！</span>「1組の辺が平行で、<b>別の</b>1組の辺が等しい」は条件になりません（等脚台形になることがあります）。下のひっかけ図で確かめましょう。`)}</div>`,
+c2:`<div class="card lead"><h2 class="ch">長方形・ひし形・正方形</h2>
+<p>平行四辺形に条件を1つ加えると、特別な四角形になります。</p>
+<table class="ft"><tr><th>四角形</th><th>定義</th><th>平行四辺形に加える条件</th></tr>
+<tr><td>平行四辺形</td><td>2組の対辺がそれぞれ平行な四角形</td><td>―</td></tr>
+<tr><td>長方形</td><td>4つの<b>角</b>が等しい四角形</td><td>∠A＝90° とする</td></tr>
+<tr><td>ひし形</td><td>4つの<b>辺</b>が等しい四角形</td><td>AB＝BC とする</td></tr>
+<tr><td>正方形</td><td>4つの角が等しく、4つの辺が等しい四角形</td><td>両方</td></tr></table>
+${POINT('大事なこと','長方形・ひし形・正方形は、どれも<b>平行四辺形の仲間</b>です。だから、平行四辺形の性質（対辺が等しい、対角線が中点で交わる…）が<b>すべて使えます</b>。<br>さらに、<b>長方形は対角線の長さが等しく</b>、<b>ひし形は対角線が垂直に交わり</b>、<b>正方形は両方</b>をもっています。')}</div>`,
+c3:`<div class="card lead"><h2 class="ch">等積変形</h2>
+<p>形を変えても<b>面積が変わらない</b>ように図形を変えることを、<b>等積変形</b>といいます。</p>
+${POINT('等積変形の考え方（これだけ！）','<b>底辺を動かさず</b>に、頂点を<b>底辺と平行な直線の上</b>で動かします。底辺が同じで、高さ（平行線の間のはば）も同じなので、<b>面積は変わりません</b>。')}
+${POINT('作図の流れ','① 動かしたくない辺の反対側の頂点を、<b>対角線</b>で切り離す　② その対角線に<b>平行な直線</b>をひく　③ 辺の延長との<b>交点</b>に頂点をうつす。<br>図形が「四角形」でも「五角形」でも、<b>この3つをくり返すだけ</b>です。')}
+<p>まず、「頂点を動かしても面積が変わらない」ことを、実際に動かして確かめましょう。</p></div>`
+};
+
+/* ---------- 章の構成 ---------- */
+const H=(t)=>({t:'h',text:t});
+const PI=(id)=>({t:'p',id});
+const W=(fn)=>({t:'w',fn});
+const HT=(html)=>({t:'html',html});
+
+/* 等積変形の問題 */
+const QT=(o)=>W(()=>quadTri(o));
+const stepsQuad=(n)=>{const [a,b,c,d,e]=n;return [
+ `<b>${a}${c} を結びます。</b>四角形 ${a}${b}${c}${d} を、△${a}${b}${c} と △${a}${c}${d} の2つに分けて考えます。${a}${b} は、そのままにしておきます。`,
+ `<b>${d} を通って、${a}${c} に平行な直線</b>をひきます（緑の点線）。この直線の上のどこに頂点があっても、△${a}${c}${d} は底辺 ${a}${c} と高さが変わらないので、面積は変わりません。`,
+ `<b>${b}${c} の延長</b>と、さきほどの平行線との交点を <b>${e}</b> とします。△${a}${c}${d}＝△${a}${c}${e}（底辺 ${a}${c} が共通で、${d} と ${e} が平行線上）。下のスライダーで、${d} を ${e} まで動かして確かめましょう。`,
+ `四角形 ${a}${b}${c}${d} ＝ △${a}${b}${c} ＋ △${a}${c}${d} ＝ △${a}${b}${c} ＋ △${a}${c}${e} ＝ <b>△${a}${b}${e}</b>。${a}${b} をくずさずに、同じ面積の三角形 ${a}${b}${e} ができました。`];};
+const stepsPent=(n)=>{const [a,b,c,d,e,f,g]=n;return [
+ `<b>${a}${c} を結びます。</b>五角形を、△${a}${b}${c} と、残りの部分に分けて考えます。`,
+ `<b>${b} を通って ${a}${c} に平行な直線</b>をひき、ℓ（${c}${d} の延長）との交点を <b>${f}</b> とします。△${a}${b}${c}＝△${a}${f}${c}（底辺 ${a}${c} が共通で、${b} と ${f} が平行線上）。`,
+ `<b>${a}${d} を結びます。</b>残りの部分を、△${a}${c}${d} と △${a}${d}${e} に分けて考えます。`,
+ `<b>${e} を通って ${a}${d} に平行な直線</b>をひき、ℓ との交点を <b>${g}</b> とします。△${a}${d}${e}＝△${a}${d}${g}（底辺 ${a}${d} が共通で、${e} と ${g} が平行線上）。スライダーで、${b} と ${e} を同時に動かして確かめましょう。`,
+ `五角形 ${a}${b}${c}${d}${e} ＝ △${a}${f}${c} ＋ △${a}${c}${d} ＋ △${a}${d}${g} ＝ <b>△${a}${f}${g}</b>。同じ面積の三角形ができました。`];};
+const stepsStr=(n)=>[
+ `<b>${n.A}${n.C} を結びます。</b>境界の折れ曲がり ${n.B} をなくしたいので、△${n.A}${n.B}${n.C} に注目します。`,
+ `<b>${n.B} を通って、${n.A}${n.C} に平行な直線</b>をひきます。`,
+ `この直線と ℓ，m の交点を <b>${n.D}</b>，<b>${n.E}</b> とします。△${n.A}${n.B}${n.C}＝△${n.A}${n.D}${n.C}（底辺 ${n.A}${n.C} が共通で、${n.B} と ${n.D} が平行線上）。スライダーで ${n.B} を ${n.D} まで動かして確かめましょう。`,
+ `新しい境界は <b>${n.D}${n.C}</b>（または ${n.A}${n.E}）です。折れ線 ${n.A}${n.B}${n.C} を直線にしても、両方の土地の面積は変わりません。`];
+
+const CHAPTERS=[
+ {id:'c0',nav:'0 定義と定理',items:[HT(INTRO.c0),W(explorer),
+   {t:'quiz',fn:()=>memoQuiz('memo-def','暗記：平行四辺形の定義と定理',['【定義】2組の[[対辺|対角|対角線]]がそれぞれ[[平行|等しい|垂直]]な四角形を平行四辺形という。','【定理①】平行四辺形の[[対辺|対角|対角線]]は等しい。','【定理②】平行四辺形の[[対角|対辺|対角線]]は等しい。','【定理③】平行四辺形の[[対角線|対辺|対角]]は，それぞれの[[中点|頂点|垂線]]で交わる。'])},
+   H('証明してみよう'),HT(`<div class="card lead">${HOWTO}${POINT('証明のコツ','平行四辺形の証明では、<b>対角線をひいて三角形をつくり、合同を証明</b>します。平行な辺があるので、<b>錯角が等しい</b>（Zの形）が使えます。')}</div>`),
+   H('例題1　対辺・対角は等しい'),PI('th-e1'),PI('th-p1'),H('例題2　対角線は中点で交わる'),PI('th-e2'),PI('th-p2'),H('例題3　垂線をおろす'),PI('th-e3'),PI('th-p3'),
+   H('テスト（ヒントなし）'),PI('th-t1'),PI('th-t2'),PI('th-t3')]},
+ {id:'c1',nav:'1 5つの条件',items:[HT(INTRO.c1),W(condCards),
+   {t:'quiz',fn:()=>memoQuiz('memo-cond','暗記：平行四辺形になるための5つの条件',['1）2組の向かい合う[[辺|角|対角線]]がそれぞれ[[平行|等しい|垂直]]','2）2組の向かい合う[[辺|角|対角線]]がそれぞれ[[等しい|平行|垂直]]','3）1組の向かい合う[[辺|角|対角線]]が[[平行|等しい|垂直]]で[[等しい|平行|垂直]]','4）2組の向かい合う[[角|辺|対角線]]がそれぞれ[[等しい|平行|垂直]]','5）[[対角線|辺|角]]がそれぞれの[[中点|頂点|垂線]]で交わる'])},
+   H('ステップ1　動かして確かめる'),W(condLab),H('ステップ2　図と条件を結ぶ'),W(matchQuiz),H('ステップ3　自分で組み立てる'),W(condBuilder),H('ステップ4　条件カルタ（くり返し）'),W(drill),
+   H('証明してみよう'),HT(`<div class="card lead">${HOWTO}${POINT('証明のコツ','「平行四辺形である」ことを証明するには、<b>5つの条件のどれか1つ</b>を示せばOKです。まず<b>どの条件で攻めるか</b>を決めましょう。<br>辺や角が等しい（②④）ことを示すには<b>合同</b>を使います。逆に、合同で等しい辺・角がいえたら、<b>錯角が等しい→平行</b>も使えます。')}</div>`),
+   H('条件②　2組の対辺がそれぞれ等しい'),PI('jk-e1'),PI('jk-p1a'),H('条件④　2組の対角がそれぞれ等しい'),PI('jk-e2'),PI('jk-p1b'),
+   H('条件⑤　対角線がそれぞれの中点で交わる'),PI('jk-e3'),PI('jk-p2b'),H('条件③　1組の対辺が平行で等しい'),PI('jk-e4'),PI('jk-p2a'),
+   H('平行四辺形の対角線上の点（条件⑤を使う）'),PI('jk-e5'),PI('jk-p3a'),PI('jk-p3c'),H('平行四辺形の辺の延長（条件③を使う）'),PI('jk-e6'),PI('jk-p3b'),PI('jk-p3d'),
+   H('テスト（ヒントなし）'),PI('jk-t1'),PI('jk-t2'),PI('jk-t3'),PI('jk-t4')]},
+ {id:'c2',nav:'2 長方形とひし形',items:[HT(INTRO.c2),W(morph),W(quadQuiz),
+   H('証明してみよう'),HT(`<div class="card lead">${HOWTO}${POINT('証明のコツ','長方形・ひし形は平行四辺形の仲間。だから<b>向かい合う辺が等しい</b>、<b>対角線が中点で交わる</b>は、そのまま使えます。長方形では<b>角が90°</b>、ひし形では<b>4つの辺が等しい</b>も使えます。')}</div>`),
+   H('長方形の対角線'),PI('rh-e1'),PI('rh-p1'),H('ひし形の対角線'),PI('rh-e2'),PI('rh-p2'),H('テスト（ヒントなし）'),PI('rh-t1'),PI('rh-t2')]},
+ {id:'c3',nav:'3 等積変形',items:[HT(INTRO.c3),W(baseHeight),
+   H('例題1　四角形を三角形に'),
+   QT({title:'例題1　四角形ABCDを、同じ面積の三角形にしよう',tag:'例題',kind:'ex',stem:'四角形ABCDの AB をくずさずに，同じ面積の三角形ABEを作図しなさい。',names:['A','B','C','D','E'],pts:[[70,30],[30,170],[140,170],[240,100]],steps:stepsQuad(['A','B','C','D','E'])}),
+   H('練習1　作図してみよう'),
+   QT({title:'練習1(1)　AB をくずさずに三角形ABEをつくる',tag:'練習',kind:'pr',stem:'AB をくずさずに，四角形ABCDと面積の等しい三角形ABEを作図せよ。E は BC の延長上にあるとする。',names:['A','B','C','D','E'],pts:[[60,25],[25,160],[165,185],[250,110]],steps:stepsQuad(['A','B','C','D','E'])}),
+   QT({title:'練習1(2)　SR をくずさずに三角形TRSをつくる',tag:'練習',kind:'pr',stem:'SR をくずさずに，四角形PQRSの面積と等しい三角形TRSを作図せよ。ただし T は QR の延長上の点である。',names:['S','R','Q','P','T'],pts:[[215,40],[250,190],[110,190],[60,70]],steps:stepsQuad(['S','R','Q','P','T'])}),
+   W(()=>pentTri({title:'練習1(3)　五角形を三角形にしよう',tag:'練習',kind:'pr',stem:'五角形ABCDEの面積と等しい△AFGを作図せよ。ただし F，G は CD の延長上にあるとする。',names:['A','B','C','D','E','F','G'],steps:stepsPent(['A','B','C','D','E','F','G'])})),
+   W(()=>pentTri({title:'練習1(4)　五角形を三角形にしよう',tag:'練習',kind:'pr',stem:'五角形PQRSTと同じ面積の三角形PUVを作図せよ。ただし U，V は RS の延長上にあるとする。',names:['P','Q','R','S','T','U','V'],steps:stepsPent(['P','Q','R','S','T','U','V'])})),
+   W(()=>straighten({title:'練習1(5)　牧草地の仕切りを直線にしよう',tag:'練習',kind:'pr',stem:'P さんと Q さんの牧草地は，区切り ABC で仕切られている。P，Q の牧草地の面積をかえずに，この仕切りを直線にしたい。その仕切りを作図せよ。',
+     names:{A:'A',B:'B',C:'C',D:'D',E:'E'},A:[210,69.5],B:[105,135],C:[170,212.6],ell:[[10,60],[430,80]],m:[[10,205],[430,225]],owners:[{at:[48,150],t:'Pさん'},{at:[300,150],t:'Qさん'}],steps:stepsStr({A:'A',B:'B',C:'C',D:'D',E:'E'})})),
+   W(()=>straighten({title:'練習1(6)　土地の境界を直線にしよう',tag:'練習',kind:'pr',stem:'A さん，B さんの土地に境界PQRがある。この境界PQRを，土地の面積をかえずに直線にしたい。作図せよ。',
+     names:{A:'P',B:'Q',C:'R',D:'S',E:'T'},A:[190,50.7],B:[330,140],C:[250,232.9],ell:[[10,55],[430,45]],m:[[10,230],[430,235]],owners:[{at:[90,150],t:'Aさん'},{at:[385,160],t:'Bさん'}],steps:stepsStr({A:'P',B:'Q',C:'R',D:'S',E:'T'})})),
+   H('例題2　面積の等しい三角形をつなぐ'),HT(`<div class="card lead">${POINT('考え方（バトンリレー）','①ある三角形から、<b>底辺をそのまま</b>にして、頂点を<b>平行線にそって</b>動かす。②できた三角形から、また<b>別の辺を底辺</b>にして、同じことをくり返す。<br>こうして、面積が等しい三角形を<b>1つずつつないで</b>いきます。「ヒント1・2・3」で、リレーの様子を見てみましょう。')}</div>`),
+   W(()=>chainWidget({id:'ch-e2',kind:'ex',tag:'例題',title:'例題2　△ABE と面積の等しい三角形は？',stem:'右図で，四角形ABCDは平行四辺形です。EF∥BD とすると，△ABE と面積の等しい三角形は3つあります。それらはどの三角形ですか。',
+     map:{TL:'A',TR:'D',BL:'B',BR:'C'},K:'BR',Xk:'BL',Yk:'TR',E:'E',F:'F',chain:['ABE','DBE','DBF','AFD'],bases:['BE','DB','FD'],apex:[['A','D'],['E','F'],['B','A']],
+     why:['AD∥BC なので、A と D は底辺 BE（BC の上）に平行な直線の上にあります。','EF∥BD なので、E と F は底辺 DB に平行な直線の上にあります。','AB∥DC なので、B と A は底辺 FD（DC の上）に平行な直線の上にあります。']})),
+   H('練習2　面積の等しい三角形を3つあげよう'),
+   W(()=>chainWidget({id:'ch-p1',kind:'pr',tag:'練習',title:'練習2(1)',stem:'下図で，四角形ABCDは平行四辺形で，BD∥EF のとき，△FCD と面積の等しい三角形を3つあげよ。',
+     map:{TL:'A',TR:'D',BL:'B',BR:'C'},K:'TL',Xk:'BL',Yk:'TR',E:'E',F:'F',chain:['FCD','FBD','EBD','EBC'],bases:['FD','BD','EB'],apex:[['C','B'],['F','E'],['D','C']],
+     why:['BC∥AD なので、C と B は底辺 FD（AD の上）に平行な直線の上にあります。','EF∥BD なので、F と E は底辺 BD に平行な直線の上にあります。','DC∥AB なので、D と C は底辺 EB（AB の上）に平行な直線の上にあります。']})),
+   W(()=>chainWidget({id:'ch-p2',kind:'pr',tag:'練習',title:'練習2(2)',stem:'下図で，四角形PQRSは平行四辺形で，TU∥PR のとき，△PQT と面積の等しい三角形を3つあげよ。',
+     map:{TL:'P',TR:'S',BL:'Q',BR:'R'},K:'TR',Xk:'TL',Yk:'BR',E:'T',F:'U',chain:['PQT','PRT','UPR','UQR'],bases:['PT','PR','UR'],apex:[['Q','R'],['T','U'],['P','Q']],
+     why:['QR∥PS なので、Q と R は底辺 PT（PS の上）に平行な直線の上にあります。','TU∥PR なので、T と U は底辺 PR に平行な直線の上にあります。','PQ∥SR なので、P と Q は底辺 UR（SR の上）に平行な直線の上にあります。']})),
+   W(()=>chainWidget({id:'ch-p3',kind:'pr',tag:'練習',title:'練習2(3)',stem:'下図で，四角形ABCDは平行四辺形で，AC∥EF のとき，△AED と面積の等しい三角形を3つあげよ。',
+     map:{TL:'A',TR:'D',BL:'B',BR:'C'},K:'BL',Xk:'TL',Yk:'BR',E:'E',F:'F',chain:['AED','AEC','AFC','FDC'],bases:['AE','AC','FC'],apex:[['D','C'],['E','F'],['A','D']],
+     why:['DC∥AB なので、D と C は底辺 AE（AB の上）に平行な直線の上にあります。','AC∥EF なので、E と F は底辺 AC に平行な直線の上にあります。','AD∥BC なので、A と D は底辺 FC（BC の上）に平行な直線の上にあります。']})),
+   W(()=>chainWidget({id:'ch-p4',kind:'pr',tag:'練習',title:'練習2(4)',stem:'下図で，四角形PQRSは平行四辺形で，QS∥TU のとき，△SPU と面積の等しい三角形を3つあげよ。',
+     map:{TL:'P',TR:'S',BL:'Q',BR:'R'},K:'BR',Xk:'BL',Yk:'TR',E:'T',F:'U',chain:['SPU','SQU','SQT','QPT'],bases:['SU','SQ','QT'],apex:[['P','Q'],['U','T'],['S','P']],
+     why:['PQ∥SR なので、P と Q は底辺 SU（SR の上）に平行な直線の上にあります。','QS∥TU なので、U と T は底辺 SQ に平行な直線の上にあります。','SP∥QR なので、S と P は底辺 QT（QR の上）に平行な直線の上にあります。']}))]},
+ {id:'c4',nav:'総合テスト',test:true,items:[]}
+];
+
+/* ---------- 画面表示 ---------- */
+const mainEl=()=>document.getElementById('main');
+let curChapter='c0',testTimer=null;
+function chProblems(ch){return ch.items.filter(i=>i.t==='p').map(i=>i.id);}
+function allDone(ch){return chProblems(ch).filter(id=>LS.get('heiko:'+id)==='ok').length;}
+function renderNav(){
+  const nav=document.getElementById('nav');nav.innerHTML='';
+  CHAPTERS.forEach(ch=>{const b=document.createElement('button');
+    const n=ch.test?0:chProblems(ch).length,d=ch.test?0:allDone(ch);
+    b.innerHTML=esc(ch.nav)+(n?`<span class="cnt">${d}/${n}</span>`:'');
+    if(ch.id===curChapter)b.classList.add('on');
+    b.addEventListener('click',()=>show(ch.id));nav.appendChild(b);});
+}
+function show(id,noScroll){
+  if(testTimer){clearInterval(testTimer);testTimer=null;}
+  curChapter=id;const ch=CHAPTERS.find(c=>c.id===id)||CHAPTERS[0];
+  const m=mainEl();m.innerHTML='';m.classList.remove('testmode');
+  if(ch.test)renderTest(m);
+  else ch.items.forEach(it=>{
+    if(it.t==='html')m.appendChild(el(it.html));
+    else if(it.t==='h')m.appendChild(el(`<h3 class="sec">${esc(it.text)}</h3>`));
+    else if(it.t==='quiz'||it.t==='w')m.appendChild(it.fn());
+    else if(it.t==='p')m.appendChild(problemCard(PB[it.id]));
+  });
+  renderNav();
+  try{history.replaceState(null,'','#'+id);}catch(e){}
+  if(!noScroll)window.scrollTo({top:0});
+  const nav=document.getElementById('nav'),on=nav.querySelector('.on');if(on)nav.scrollLeft=on.offsetLeft-20;
+}
+
+/* ---------- 総合テスト ---------- */
+function renderTest(m){
+  m.appendChild(el(`<div class="card lead"><h2 class="ch">総合確認テスト</h2>
+  <p>各章の「テスト」から <b>8問</b> を出題します。制限時間は <b>25分</b>。ヒントは使えません。<br>自分の力で、<b>2つの三角形 → 等しいところ → 合同条件 → 結論</b>の順に証明を組み立てましょう。<br>「平行四辺形になる条件」の問題では、<b>どの条件を使うか</b>を最初に決めることが大切です。</p>
+  <button class="btn" id="tstart">テストを始める</button></div>`));
+  document.getElementById('tstart').addEventListener('click',()=>startTest(m));
+}
+function startTest(m){
+  m.innerHTML='';
+  const ids=TS_POOL.slice().sort(()=>Math.random()-.5).slice(0,8);
+  const bar=el(`<div class="testbar"><span>残り時間</span><span class="tm" id="tm">25:00</span><button class="btn" id="tgrade">まとめて採点する</button></div>`);
+  m.appendChild(bar);m.classList.add('testmode');
+  const cards=ids.map((id,i)=>{const c=problemCard(PB[id],{noHint:true,noReveal:true});
+    const b=c.querySelector('header b');b.textContent=`第${i+1}問`;c.querySelector('.tag').textContent='問題';m.appendChild(c);return c;});
+  let left=25*60;const tm=document.getElementById('tm');
+  const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  const finish=()=>{
+    if(testTimer){clearInterval(testTimer);testTimer=null;}
+    let ok=0;
+    cards.forEach(c=>{const ss=c._sels();const good=ss.every(s=>s.value&&nk(s.value)===nk(s.dataset.ans));if(good)ok++;
+      ss.forEach(s=>{s.classList.remove('ok','ng');if(!s.value||nk(s.value)!==nk(s.dataset.ans))s.classList.add('ng');else s.classList.add('ok');});
+      c.querySelector('[data-show]').hidden=false;
+      const r=c.querySelector('.result');r.className='result '+(good?'ok':'ng');r.textContent=good?'🎉 正解':'まちがいがあります。「答えを見る」で確認しましょう。';});
+    bar.insertAdjacentElement('afterend',el(`<div class="score">結果：${ok} / ${cards.length} 問 正解　${ok===cards.length?'🎉 満点です！':ok>=6?'よくできました！まちがえた問題を見直しましょう。':'ヒントありの練習にもどって、もう一度ちょうせんしましょう。'}</div>`));
+    if(ok===cards.length)hanafubuki();document.getElementById('tgrade').disabled=true;window.scrollTo({top:0,behavior:'smooth'});
+  };
+  document.getElementById('tgrade').addEventListener('click',finish);
+  testTimer=setInterval(()=>{left--;tm.textContent=fmt(Math.max(left,0));if(left<=0)finish();},1000);
+}
+
+/* ---------- 起動 ---------- */
+document.addEventListener('heiko-progress',()=>renderNav());
+window.addEventListener('DOMContentLoaded',()=>{
+  const h=(location.hash||'').replace('#','');
+  show(CHAPTERS.some(c=>c.id===h)?h:'c0',true);
+});
+</script>
+</body>
+</html>
