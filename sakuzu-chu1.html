@@ -615,7 +615,7 @@ function stopAll(){CARDS.forEach(c=>c.stop());CARDS=[];stopSum();if(SUMOBS){SUMO
 function buildNav(){const s=document.getElementById('secs');s.innerHTML='';
  SECS.forEach(x=>{const b=document.createElement('button');b.textContent=x.name;b.className=x.id===SECID?'on':'';b.onclick=()=>{renderSection(x.id);window.scrollTo({top:0})};s.appendChild(b)})}
 function mkCard(parent,p){const h=document.createElement('div');parent.appendChild(h);
- const c=makeCard(h,p,{mode:p.kind==='ex'?'full':'try',onDone:()=>{DONE[p.id]=1;const t=h.querySelector('[data-id="ptitle"]');t.textContent=p.title+'　✓ できた！'}});
+ const c=makeCard(h,p,{mode:p.kind==='ex'?'full':'try',onDone:()=>{hanafubuki();DONE[p.id]=1;const t=h.querySelector('[data-id="ptitle"]');t.textContent=p.title+'　✓ できた！'}});
  if(DONE[p.id])h.querySelector('[data-id="ptitle"]').textContent=p.title+'　✓ できた！';CARDS.push(c);return h}
 function renderSection(id){stopAll();SECID=id;buildNav();const root=document.getElementById('content');root.innerHTML='';
  const blocks=[];let cur=null;
@@ -634,4 +634,25 @@ function renderSection(id){stopAll();SECID=id;buildNav();const root=document.get
     box.style.display=open?'block':'none';btn.textContent=open?`▲ 練習問題をとじる`:`✏️ 練習問題を出す（${n}問）`;if(open)box.scrollIntoView({block:'nearest',behavior:'smooth'})}}});
 }
 renderSection('basic');
+
+/* ===== 花吹雪 ===== */
+let HANA=null;
+function hanafubuki(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(HANA){HANA.t0=performance.now();return}
+ const cv=document.createElement('canvas');cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9999';
+ const dpr=window.devicePixelRatio||1,w=innerWidth,h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;document.body.appendChild(cv);
+ const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+ const cols=['#ffc9d9','#ffb3c8','#ff9fb8','#ffe0ea','#fff3f7'];
+ const N=Math.round(Math.min(160,w/6));
+ const ps=Array.from({length:N},()=>({x:Math.random()*w*1.2-w*0.1,y:-20-Math.random()*h*0.7,s:7+Math.random()*10,vy:1.6+Math.random()*2.6,vx:0.8+Math.random()*1.8,ph:Math.random()*6.28,sw:0.6+Math.random()*1.6,r:Math.random()*6.28,vr:(Math.random()-0.5)*0.12,c:cols[Math.floor(Math.random()*cols.length)],fl:Math.random()*6.28}));
+ const st={t0:performance.now()};HANA=st;const DUR=5200;
+ function petal(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.scale(1,0.55+0.45*Math.abs(Math.cos(p.fl)));ctx.fillStyle=p.c;ctx.beginPath();
+  const s=p.s;ctx.moveTo(0,-s);ctx.bezierCurveTo(s*0.9,-s*0.9,s*0.9,s*0.5,0.12*s,s);ctx.lineTo(0,s*0.72);ctx.lineTo(-0.12*s,s);ctx.bezierCurveTo(-s*0.9,s*0.5,-s*0.9,-s*0.9,0,-s);ctx.fill();ctx.restore()}
+ (function f(now){const el=now-st.t0;ctx.clearRect(0,0,w,h);
+  ctx.globalAlpha=el>DUR-1200?Math.max(0,(DUR-el)/1200):1;
+  ps.forEach(p=>{p.ph+=0.04;p.x+=p.vx+Math.sin(p.ph)*p.sw;p.y+=p.vy;p.r+=p.vr;p.fl+=0.07;
+   if(p.y>h+20&&el<DUR-1800){p.y=-20;p.x=Math.random()*w*1.1-w*0.1}petal(p)});
+  if(el<DUR)requestAnimationFrame(f);else{cv.remove();HANA=null}})(performance.now());
+}
 </script></body></html>
