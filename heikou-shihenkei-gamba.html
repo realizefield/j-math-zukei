@@ -175,6 +175,29 @@ table.ft th{background:#eef6f7}
 .okcap{color:#2b8a3e;font-weight:700}
 
 </style>
+<style>
+.vx{margin:0 0 10px;border:2px solid #f5a3c7;border-radius:16px;background:linear-gradient(135deg,#fff0f6,#fff9db);padding:10px 12px;position:relative}
+.vx .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vx .ava{width:40px;height:40px;border-radius:50%;background:#e64980;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:11.5px;letter-spacing:-.05em;flex:0 0 auto;box-shadow:0 2px 0 #a61e4d}
+.vx.play .ava{animation:vxbob .5s ease-in-out infinite alternate}
+@keyframes vxbob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.vx .ttl{font-weight:700;color:#a61e4d;font-size:15px}
+.vx button{font:inherit;font-size:14px;border:none;border-radius:999px;padding:5px 12px;cursor:pointer;background:#e64980;color:#fff;box-shadow:0 2px 0 #a61e4d}
+.vx button.g{background:#fff;color:#a61e4d;border:1px solid #f5a3c7;box-shadow:none}
+.vx button:active{transform:translateY(2px);box-shadow:none}
+.vx .dots{display:flex;gap:4px;margin-left:auto}
+.vx .dots i{width:9px;height:9px;border-radius:50%;background:#fcc2d7;cursor:pointer}
+.vx .dots i.on{background:#e64980;transform:scale(1.3)}
+.vx .bub{display:none;margin-top:8px;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid #fcc2d7;font-size:15.5px;line-height:1.8;min-height:3.6em}
+.vx.open .bub{display:block}
+.vx .bub.pop{animation:vxpop .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes vxpop{from{transform:scale(.85);opacity:.2}to{transform:scale(1);opacity:1}}
+.vx .bub .rest{color:#c9ced6}
+.vx .bar{height:4px;background:#fcc2d7;border-radius:2px;margin-top:6px;overflow:hidden}
+.vx .bar b{display:block;height:100%;width:0;background:#e64980}
+.vx .cr{font-size:11px;color:#868e96;text-align:right;margin-top:4px}
+select.bl.vxfill{animation:vxpop .45s cubic-bezier(.3,1.6,.6,1)}
+</style>
 </head>
 <body>
 <header class="top"><h1>中学数学　平行四辺形 GAMBA</h1><p>江原予備校　図を動かして確かめ、ヒントで「目をつけるところ」を見つけ、5つの条件を自分のものにします</p></header>
@@ -1605,6 +1628,62 @@ window.addEventListener('DOMContentLoaded',()=>{
   const h=(location.hash||'').replace('#','');
   show(CHAPTERS.some(c=>c.id===h)?h:'c0',true);
 });
+</script>
+<script>
+(function(){
+const VX={"th-e1":[{"act":"","sub":"例題1を、いっしょに考えていきましょう。平行四辺形の向かい合う辺と角が等しいことを、証明します。","a":"th-e1-0.mp3"},{"act":"","sub":"平行四辺形のままでは、合同が使えません。そこで、対角線 BD をひいて、四角形を2つの三角形に分けます。","a":"th-e1-1.mp3"},{"act":"h1","sub":"オレンジが △ABD、むらさきが △CDB です。平行四辺形は、向かい合う辺が平行です。平行な2本の線に1本の線が交わると、Zの形の位置にある角、つまり錯角が等しくなります。","a":"th-e1-2.mp3"},{"act":"f0","sub":"AB∥DC なので、∠ABD＝∠CDB です（赤い角）。証明では、先に「平行四辺形だから AB∥DC」と、理由を書いておきます。","a":"th-e1-3.mp3"},{"act":"h2 f1","sub":"2つ目も錯角です。AD∥BC なので、∠ADB＝∠CBD です（青い角）。","a":"th-e1-4.mp3"},{"act":"h3 f2","sub":"3つ目は、2つの三角形が両方ふくんでいる辺 BD です。同じ辺なので、「BD は共通」と書きます（緑の辺）。","a":"th-e1-5.mp3"},{"act":"ft","sub":"緑の辺 BD の両はしに、赤い角と青い角があります。だから、合同条件は「1組の辺とその両端の角がそれぞれ等しい」です。よって、△ABD≡△CDB といえます。","a":"th-e1-6.mp3"},{"act":"h4 fg","sub":"合同な図形では、対応する辺と角が等しくなります。だから、AB＝CD、AD＝BC、そして ∠A＝∠C です（ピンク）。これで、平行四辺形の向かい合う辺と角は等しいことが証明できました。","a":"th-e1-7.mp3"},{"act":"","sub":"ここで証明したことは、このあとの問題で「平行四辺形の向かい合う辺は等しい」と、理由として使えます。では、次は自分で穴うめに挑戦してみましょう。","a":"th-e1-8.mp3"}],"th-e2":[{"act":"","sub":"例題2です。平行四辺形の対角線の交わる点を O とします。AO＝CO、BO＝DO、つまり対角線がおたがいの真ん中で交わることを証明します。","a":"th-e2-0.mp3"},{"act":"h1","sub":"AO と CO をふくむ三角形を考えます。オレンジの △ABO と、むらさきの △CDO を比べましょう。","a":"th-e2-1.mp3"},{"act":"f0","sub":"1つ目です。平行四辺形なので AB∥DC です。平行線の錯角は等しいので、∠ABO＝∠CDO です（赤い角）。","a":"th-e2-2.mp3"},{"act":"h2 f1","sub":"2つ目も同じ平行線の錯角です。∠BAO＝∠DCO です（青い角）。","a":"th-e2-3.mp3"},{"act":"h3 f2","sub":"3つ目は辺です。問題文には書いてありませんが、例題1で、平行四辺形の向かい合う辺は等しいことを証明しました。この定理を使って、AB＝DC です（緑の辺）。","a":"th-e2-4.mp3"},{"act":"ft","sub":"緑の辺 AB の両はしに、赤い角と青い角があります。だから、「1組の辺とその両端の角がそれぞれ等しい」を使って、△ABO≡△CDO といえます。","a":"th-e2-5.mp3"},{"act":"h4 fg","sub":"合同なので、対応する辺 AO と CO、BO と DO は等しくなります（ピンク）。これで、平行四辺形の対角線は、それぞれの中点で交わることが証明できました。","a":"th-e2-6.mp3"},{"act":"","sub":"前に証明した定理を、次の証明の理由に使う。これが、図形の証明の大事な進め方です。では、次は自分で穴うめに挑戦してみましょう。","a":"th-e2-7.mp3"}],"th-e3":[{"act":"","sub":"例題3です。平行四辺形の対角線 BD に、点 A と点 C から垂線をおろします。その足を P、Q とするとき、AP＝CQ を証明します。","a":"th-e3-0.mp3"},{"act":"h1","sub":"AP をふくむ △ABP（オレンジ）と、CQ をふくむ △CDQ（むらさき）を比べます。垂線をおろしているので、どちらも直角三角形です。","a":"th-e3-1.mp3"},{"act":"f0","sub":"1つ目は、直角に向かい合う、いちばん長い辺、斜辺です。平行四辺形の向かい合う辺は等しいので、AB＝DC です（赤い辺）。","a":"th-e3-2.mp3"},{"act":"h2 f1","sub":"2つ目です。平行四辺形なので AB∥DC です。平行線の錯角なので、∠ABP＝∠CDQ です（青い角）。","a":"th-e3-3.mp3"},{"act":"h3 f2","sub":"3つ目です。垂線をおろしたので、∠APB と ∠CQD は、どちらも90°です（緑の直角）。","a":"th-e3-4.mp3"},{"act":"ft","sub":"直角三角形で、斜辺と、直角でない1つの角、つまり鋭角が等しくなっています。だから、合同条件は「直角三角形の斜辺と1つの鋭角がそれぞれ等しい」です。よって、△ABP≡△CDQ といえます。","a":"th-e3-5.mp3"},{"act":"h4 fg","sub":"合同なので、対応する辺 AP と CQ は等しくなります（ピンク）。これがゴールです。","a":"th-e3-6.mp3"},{"act":"","sub":"直角が出てきたら、直角三角形の合同条件が使えないか考えてみましょう。では、次は自分で穴うめに挑戦してみましょう。","a":"th-e3-7.mp3"}],"jk-e1":[{"act":"","sub":"ここからは、四角形が平行四辺形になることを証明します。例題1は、AB＝CD、AD＝BC のとき、四角形 ABCD が平行四辺形になることの証明です。","a":"jk-e1-0.mp3"},{"act":"h1","sub":"対角線 BD をひいて、△ABD（オレンジ）と △CDB（むらさき）を比べます。","a":"jk-e1-1.mp3"},{"act":"f0","sub":"1つ目は、問題文に書いてある AB＝CD です（赤い辺）。","a":"jk-e1-2.mp3"},{"act":"h2 f1","sub":"2つ目も問題文から、AD＝CB です（青い辺）。","a":"jk-e1-3.mp3"},{"act":"h3 f2","sub":"3つ目は、2つの三角形が両方ふくんでいる辺 BD です。「BD は共通」と書きます（緑の辺）。","a":"jk-e1-4.mp3"},{"act":"ft","sub":"3組の辺がそろいました。だから、「3組の辺がそれぞれ等しい」を使って、△ABD≡△CDB といえます。","a":"jk-e1-5.mp3"},{"act":"h4","sub":"合同なので、対応する角 ∠ABD と ∠CDB は等しくなります（ピンク）。この2つの角は、錯角の位置にあります。","a":"jk-e1-6.mp3"},{"act":"fg","sub":"錯角が等しいので、AB∥CD です。同じように、∠ADB＝∠CBD から AD∥BC もいえます。2組の向かい合う辺がそれぞれ平行なので、定義から、四角形 ABCD は平行四辺形です。","a":"jk-e1-7.mp3"},{"act":"","sub":"「錯角が等しいならば平行」と、逆向きに使うところがポイントです。では、次は自分で穴うめに挑戦してみましょう。","a":"jk-e1-8.mp3"}],"jk-e2":[{"act":"","sub":"例題2です。∠A＝∠C、∠ABC＝∠D のとき、四角形 ABCD が平行四辺形になることを証明します。この問題は、三角形の合同を使わずに、角の大きさの計算で考えます。","a":"jk-e2-0.mp3"},{"act":"h1 f0","sub":"まず、辺 AB を B の先へのばして、点 E をとっておきます。1つ目の仮定は、∠A＝∠C です（赤い角）。","a":"jk-e2-1.mp3"},{"act":"h2 f1","sub":"2つ目の仮定は、∠ABC＝∠D です（青い角）。","a":"jk-e2-2.mp3"},{"act":"h3","sub":"四角形の4つの角をたすと、360度です。∠C は ∠A と、∠D は ∠ABC と同じ大きさなので、∠A と ∠ABC を2つずつたすと360度になります。だから、∠A＋∠ABC は、その半分の180度です。","a":"jk-e2-3.mp3"},{"act":"f2","sub":"一方、AE は一直線なので、∠EBC＋∠ABC も180度です。どちらも ∠ABC に何かをたして180度なのですから、∠A＝∠EBC になります（緑の角）。","a":"jk-e2-4.mp3"},{"act":"h4 fg","sub":"∠A と ∠EBC は、同位角の位置にあります。同位角が等しいので、AD∥BC です。同じようにして、AB∥DC もいえます。2組の向かい合う辺がそれぞれ平行なので、四角形 ABCD は平行四辺形です。","a":"jk-e2-5.mp3"},{"act":"","sub":"「同じものに同じものをたして等しいなら、もとも等しい」。この考え方は、角の証明でよく使います。では、次は自分で穴うめに挑戦してみましょう。","a":"jk-e2-6.mp3"}],"jk-e3":[{"act":"","sub":"例題3です。対角線の交点を M とします。AM＝CM、BM＝DM のとき、四角形 ABCD が平行四辺形になることを証明します。","a":"jk-e3-0.mp3"},{"act":"h1 f0","sub":"△ABM（オレンジ）と △CDM（むらさき）を比べます。1つ目は、問題文の AM＝CM です（赤い辺）。","a":"jk-e3-1.mp3"},{"act":"h2 f1","sub":"2つ目も問題文から、BM＝DM です（青い辺）。","a":"jk-e3-2.mp3"},{"act":"h3 f2","sub":"3つ目は、2本の対角線が交わってできる、向かい合った角です。対頂角は等しいので、∠AMB＝∠CMD です（緑の角）。","a":"jk-e3-3.mp3"},{"act":"ft","sub":"緑の角は、赤い辺と青い辺の間にあります。だから、「2組の辺とその間の角がそれぞれ等しい」を使って、△ABM≡△CDM といえます。","a":"jk-e3-4.mp3"},{"act":"h4 fg","sub":"合同なので、対応する辺 AB と CD は等しくなります。同じようにして、△AMD と △CMB も合同になるので、AD＝CB もいえます。2組の向かい合う辺がそれぞれ等しいので、四角形 ABCD は平行四辺形です。","a":"jk-e3-5.mp3"},{"act":"","sub":"このように、合同から「2組の向かい合う辺が等しい」を作って、平行四辺形の条件につなげます。では、次は自分で穴うめに挑戦してみましょう。","a":"jk-e3-6.mp3"}],"jk-e4":[{"act":"","sub":"例題4です。AB＝CD、AB∥CD のとき、四角形 ABCD が平行四辺形になることを証明します。","a":"jk-e4-0.mp3"},{"act":"h1 f0","sub":"対角線 BD をひいて、△ABD（オレンジ）と △CDB（むらさき）を比べます。1つ目は、問題文の AB＝CD です（赤い辺）。","a":"jk-e4-1.mp3"},{"act":"h2 f1","sub":"2つ目は、2つの三角形が両方ふくんでいる辺 BD です。「BD は共通」と書きます（青い辺）。","a":"jk-e4-2.mp3"},{"act":"h3 f2","sub":"3つ目です。AB∥CD なので、平行線の錯角が等しくなります。∠ABD＝∠CDB です（緑の角）。","a":"jk-e4-3.mp3"},{"act":"ft","sub":"緑の角は、赤い辺と青い辺の間にあります。だから、「2組の辺とその間の角がそれぞれ等しい」を使って、△ABD≡△CDB といえます。","a":"jk-e4-4.mp3"},{"act":"h4 fg","sub":"合同なので、対応する辺 AD と BC は等しくなります（ピンク）。はじめの AB＝CD とあわせると、2組の向かい合う辺がそれぞれ等しくなります。だから、四角形 ABCD は平行四辺形です。","a":"jk-e4-5.mp3"},{"act":"","sub":"この例題で、「1組の向かい合う辺が平行で等しい」四角形は平行四辺形になる、ということが証明できました。では、次は自分で穴うめに挑戦してみましょう。","a":"jk-e4-6.mp3"}],"jk-e5":[{"act":"","sub":"例題5です。平行四辺形の対角線の上に、AP＝CQ、BR＝DS となる点 P、Q、R、S をとります。四角形 PRQS が平行四辺形になることを証明します。","a":"jk-e5-0.mp3"},{"act":"","sub":"四角形 PRQS の対角線は、PQ と RS です。この2本が、それぞれの真ん中で交わることを示せば、平行四辺形といえます。","a":"jk-e5-1.mp3"},{"act":"h1","sub":"1つ目です。平行四辺形 ABCD の対角線は中点で交わるので、AO＝CO です。","a":"jk-e5-2.mp3"},{"act":"f0","sub":"AO から AP をとった残りが PO、CO から CQ をとった残りが QO です。同じ長さから同じ長さをひいたので、PO＝QO になります（赤い辺）。","a":"jk-e5-3.mp3"},{"act":"h2 f1","sub":"2つ目も同じ考え方です。BO＝DO から、等しい BR と DS をひくと、RO＝SO になります（青い辺）。","a":"jk-e5-4.mp3"},{"act":"h3 fg","sub":"PO＝QO、RO＝SO なので、四角形 PRQS の対角線は、それぞれの中点で交わっています。だから、四角形 PRQS は平行四辺形です。","a":"jk-e5-5.mp3"},{"act":"","sub":"「等しい長さから、等しい長さをひくと、残りも等しい」。この考え方を使いました。では、次は自分で穴うめに挑戦してみましょう。","a":"jk-e5-6.mp3"}],"jk-e6":[{"act":"","sub":"例題6です。平行四辺形 ABCD の辺 AB を B の先へのばし、AB＝BE となる点 E をとります。四角形 BECD が平行四辺形になることを証明します。","a":"jk-e6-0.mp3"},{"act":"","sub":"四角形 BECD の向かい合う辺 BE と DC に注目して、「1組の向かい合う辺が平行で等しい」を使います。","a":"jk-e6-1.mp3"},{"act":"h1 f0","sub":"1つ目は長さです。平行四辺形の向かい合う辺なので、AB＝DC です。問題文から AB＝BE です。どちらも AB と等しいので、BE＝DC になります（赤い辺）。","a":"jk-e6-2.mp3"},{"act":"h2 f1","sub":"2つ目は平行です。平行四辺形なので AB∥DC です。BE は AB をまっすぐのばした線の上にあるので、BE∥DC です（青い辺）。","a":"jk-e6-3.mp3"},{"act":"h3 fg","sub":"BE と DC は、平行で、長さも等しくなりました。1組の向かい合う辺が平行で等しいので、四角形 BECD は平行四辺形です。","a":"jk-e6-4.mp3"},{"act":"","sub":"等しいものを、ほかの辺をはさんでつなぐと、新しい等しい辺が見つかります。では、次は自分で穴うめに挑戦してみましょう。","a":"jk-e6-5.mp3"}],"rh-e1":[{"act":"","sub":"長方形の例題1です。長方形の対角線の長さは等しいことを、証明します。","a":"rh-e1-0.mp3"},{"act":"h1","sub":"対角線 AC をふくむ △ABC（オレンジ）と、対角線 DB をふくむ △DCB（むらさき）を比べます。","a":"rh-e1-1.mp3"},{"act":"f0","sub":"1つ目です。長方形は平行四辺形の仲間なので、向かい合う辺は等しくなります。AB＝DC です（赤い辺）。","a":"rh-e1-2.mp3"},{"act":"h2 f1","sub":"2つ目です。長方形の4つの角は、すべて90°です。だから、∠ABC＝∠DCB です（青い直角）。","a":"rh-e1-3.mp3"},{"act":"h3 f2","sub":"3つ目は、2つの三角形が両方ふくんでいる辺 BC です。「BC は共通」と書きます（緑の辺）。","a":"rh-e1-4.mp3"},{"act":"ft","sub":"青い直角は、赤い辺と緑の辺の間にあります。だから、「2組の辺とその間の角がそれぞれ等しい」を使って、△ABC≡△DCB といえます。","a":"rh-e1-5.mp3"},{"act":"h4 fg","sub":"合同なので、対応する辺 AC と DB は等しくなります（ピンク）。これで、長方形の対角線の長さは等しいことが証明できました。","a":"rh-e1-6.mp3"},{"act":"","sub":"長方形では、平行四辺形の性質に加えて、角が90°であることが使えます。では、次は自分で穴うめに挑戦してみましょう。","a":"rh-e1-7.mp3"}],"rh-e2":[{"act":"","sub":"例題2です。ひし形の対角線は垂直に交わることを証明します。対角線の交点を O とします。","a":"rh-e2-0.mp3"},{"act":"h1","sub":"△ABO（オレンジ）と △ADO（むらさき）を比べます。","a":"rh-e2-1.mp3"},{"act":"f0","sub":"1つ目です。ひし形は4つの辺がすべて等しい四角形なので、AB＝AD です（赤い辺）。","a":"rh-e2-2.mp3"},{"act":"h2 f1","sub":"2つ目です。ひし形は平行四辺形の仲間なので、対角線は中点で交わります。だから、BO＝DO です（青い辺）。","a":"rh-e2-3.mp3"},{"act":"h3 f2","sub":"3つ目は、2つの三角形が両方ふくんでいる辺 AO です。「AO は共通」と書きます（緑の辺）。","a":"rh-e2-4.mp3"},{"act":"ft","sub":"3組の辺がそろいました。だから、「3組の辺がそれぞれ等しい」を使って、△ABO≡△ADO といえます。","a":"rh-e2-5.mp3"},{"act":"h4","sub":"合同なので、対応する角 ∠AOB と ∠AOD は等しくなります（ピンク）。","a":"rh-e2-6.mp3"},{"act":"fg","sub":"BD は一直線なので、∠AOB と ∠AOD をたすと180°です。等しい2つの角をたして180°なので、1つは、その半分の90°です。だから、ひし形の対角線は垂直に交わります。","a":"rh-e2-7.mp3"},{"act":"","sub":"「等しい2つの角の和が180°なら、どちらも90°」。垂直を証明するときによく使う考え方です。では、次は自分で穴うめに挑戦してみましょう。","a":"rh-e2-8.mp3"}]};
+function attach(sec,STEPS){
+  if(sec._vx)return;sec._vx=1;
+  const box=document.createElement('div');box.className='vx';
+  box.innerHTML=`<div class="top"><div class="ava">めたん</div><span class="ttl">音声で解説（例題）</span>
+  <button data-p>▶ 解説を聞く</button><button class="g" data-b>◀ 前</button><button class="g" data-n>次 ▶</button>
+  <span class="dots">${STEPS.map((_,i)=>`<i data-i="${i}"></i>`).join('')}</span></div>
+  <div class="bub"></div><div class="bar"><b></b></div><div class="cr">VOICEVOX:四国めたん</div>`;
+  const work=sec.querySelector('.work');work.insertBefore(box,work.firstChild);
+  const au=new Audio();au.preload='none';
+  const bub=box.querySelector('.bub'),bar=box.querySelector('.bar b'),pb=box.querySelector('[data-p]');
+  const dots=[...box.querySelectorAll('.dots i')];
+  let cur=-1,playing=false;
+  const hint=k=>{const b=sec.querySelector(`.hintbar button[data-h="${k}"]`);if(b){b.disabled=false;b.click();}};
+  const fill=g=>sec.querySelectorAll(`.pl[data-g="${g}"] select.bl`).forEach((s,j)=>{setTimeout(()=>{s.value=s.dataset.ans;s.classList.remove('ok','ng');s.classList.add('shown','vxfill');},j*350);});
+  const resetAll=()=>{const h=sec.querySelector('[data-hide]');if(h)h.click();sec.querySelectorAll('select.bl').forEach(s=>{s.value='';s.classList.remove('ok','ng','shown','vxfill');});};
+  // ステップkまでの状態をつくる（前・次で飛んだときも図と証明が合うように）
+  function stateTo(k){
+    resetAll();
+    for(let i=0;i<=k;i++)STEPS[i].act.split(' ').filter(Boolean).forEach(a=>{
+      if(a[0]==='h')hint(+a.slice(1));else if(a==='ft')fill('tail');else if(a==='fg')fill('goal');else if(a[0]==='f')fill('c'+a.slice(1));});
+  }
+  function show(k,txtPart){
+    const t=STEPS[k].sub,n=Math.round(t.length*txtPart);
+    bub.innerHTML=`${t.slice(0,n).replace(/</g,'&lt;')}<span class="rest">${t.slice(n).replace(/</g,'&lt;')}</span>`;
+  }
+  function go(k,auto){
+    if(k<0||k>=STEPS.length)return;
+    cur=k;box.classList.add('open');dots.forEach((d,i)=>d.classList.toggle('on',i===k));
+    stateTo(k);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop');
+    show(k,0);bar.style.width='0';
+    au.src='voice/'+STEPS[k].a;if(STEPS[k+1]){const n=new Audio();n.preload='auto';n.src='voice/'+STEPS[k+1].a;}
+    if(auto){au.play().then(()=>{playing=true;box.classList.add('play');pb.textContent='⏸ 一時停止';}).catch(()=>{show(k,1);});}
+    else show(k,1);
+  }
+  au.addEventListener('timeupdate',()=>{if(!au.duration)return;const r=au.currentTime/au.duration;bar.style.width=(r*100)+'%';show(cur,Math.min(1,r*1.08));});
+  au.addEventListener('ended',()=>{show(cur,1);bar.style.width='100%';
+    if(cur<STEPS.length-1)setTimeout(()=>{if(playing)go(cur+1,true);},600);
+    else{playing=false;box.classList.remove('play');pb.textContent='▶ もう一度聞く';
+      setTimeout(()=>{resetAll();bub.innerHTML+='<br><b style="color:#a61e4d">→ 答えを消しました。ヒントを見ながら、自分で穴うめしてみましょう。</b>';},1200);}});
+  pb.addEventListener('click',()=>{
+    if(playing){au.pause();playing=false;box.classList.remove('play');pb.textContent='▶ つづきを聞く';return;}
+    if(cur<0||(au.ended&&cur===STEPS.length-1)){go(0,true);return;}
+    au.play().then(()=>{playing=true;box.classList.add('play');pb.textContent='⏸ 一時停止';}).catch(()=>{});
+  });
+  box.querySelector('[data-b]').addEventListener('click',()=>go(Math.max(0,cur-1),playing));
+  box.querySelector('[data-n]').addEventListener('click',()=>go(Math.min(STEPS.length-1,cur+1),playing));
+  dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i,playing)));
+}
+const scan=()=>{Object.keys(VX).forEach(id=>{const s=document.getElementById('p-'+id);if(s)attach(s,VX[id]);});};
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('DOMContentLoaded',scan);
+})();
 </script>
 </body>
 </html>
