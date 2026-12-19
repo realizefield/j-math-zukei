@@ -1386,7 +1386,7 @@ function chainWidget(spec){
   const m=spec.map,K=GP[spec.K],X=GP[spec.Xk],Y=GP[spec.Yk];let kk=spec.k0||.55;
   const pos=()=>{const P={};['TL','TR','BL','BR'].forEach(q=>P[m[q]]=GP[q]);P[spec.E]=lerp(K,X,kk);P[spec.F]=lerp(K,Y,kk);return P;};
   spec.opts=autoTriOpts(pos(),spec.chain,spec.id);
-  const sec=el(`<section class="card wd"><header><span class="tag ${spec.kind||'wk'}">${spec.tag||'動かす'}</span><b>${spec.title}</b></header>
+  const sec=el(`<section class="card wd" id="w-${spec.id}"><header><span class="tag ${spec.kind||'wk'}">${spec.tag||'動かす'}</span><b>${spec.title}</b></header>
   <div class="stem">${spec.stem}</div>
   <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 330 250" id="chSvg"></svg>
   <p style="font-size:13px;color:var(--sub);margin:2px 0">○ をドラッグすると、${spec.E}と${spec.F}の位置が変わります（EF の向きはそのまま）。</p></div>
@@ -1421,6 +1421,104 @@ function chainWidget(spec){
   const pb=document.createElement('button');pb.textContent='ヒントをかくす';pb.className='plain';pb.onclick=()=>{hint=0;render();};hb.appendChild(pb);
   makeDrag(svg,hE,p=>{const v=vec(K,X),w=vec(K,p);kk=clamp((w[0]*v[0]+w[1]*v[1])/(v[0]*v[0]+v[1]*v[1]),.15,.9);render();});
   wireQuiz(sec,spec.id);render();return sec;
+}
+
+/* ---------------------------------------------------------
+   等積変形 4：3学期の問題（図を固定して、ヒントで頂点を動かす）
+   --------------------------------------------------------- */
+/* spec:{id,title,tag,kind,stem,P:{名前:[x,y]},quad:[4つ],segs:[['A','C'],..],pars:[[['A','D'],['B','C'],1],..],
+         parts:[{lab,base,hints:[{tri,base,from,to,why} または {tri,eq:[['B','C'],['A','D']],apex,why}],ans:[[正解,ちがう,ちがう..],..]}],note} */
+function eqWidget(spec){
+  const P=spec.P,COLS=['#e8590c','#e03131','#1c7ed6','#2f9e44'],U=22;
+  const parts=spec.parts;let pi=0,hint=0,anim=null;
+  const ansRow=parts.map((pt,j)=>`<div class="row"><b>${pt.lab?pt.lab+' ':''}答え：</b>△${pt.base} ＝ ${pt.ans.map((a,i)=>blankIn(spec.id+'-'+j+'-'+i,`[[${a.map(x=>'△'+x).join('|')}]]`)).join('，')}</div>`).join('');
+  const sec=el(`<section class="card wd" id="w-${spec.id}"><header><span class="tag ${spec.kind||'pr'}">${spec.tag||'練習'}</span><b>${spec.title}</b></header>
+  <div class="stem">${spec.stem}</div>
+  <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 ${spec.vb||'380 240'}" id="eqSvg"></svg></div>
+  <div>${parts.length>1?`<div class="stepbar" id="eqPart">${parts.map((pt,j)=>`<button data-p="${j}">${pt.lab}</button>`).join('')}</div>`:''}
+  <div class="hintbar" id="eqHint"></div><div class="steptext" id="eqText"></div><div class="area" id="eqA"></div></div></div>
+  ${ansRow}${spec.note?`<div class="point" style="font-size:14.5px;margin-top:6px"><b class="t">もっと知りたい人へ</b>${spec.note}</div>`:''}
+  ${quizActs}</section>`);
+  const svg=sec.querySelector('#eqSvg'),hb=sec.querySelector('#eqHint');
+  const A=n=>P[n],area=t=>areaPoly(t.split('').map(A))/(U*U);
+  function draw(mv){                         // mv: 動いている頂点 {name,pos}
+    const pt=parts[pi];let s='';
+    const Q=Object.assign({},P);if(mv)Q[mv.name]=mv.pos;
+    s+=poly(spec.quad.map(A),'#e7f5ff',.5,'#2b2f36',2.6);
+    (spec.chev||[]).forEach(([a,b,n])=>{s+=chevrons(FP({a:A(a),b:A(b)}),'ab',n,'#adb5bd');});
+    (spec.ticks||[]).forEach(([a,b,n])=>{s+=ticks(FP({a:A(a),b:A(b)}),'ab',n,'#e8590c');});
+    (spec.segs||[]).forEach(([a,b])=>{s+=lineS(A(a),A(b),'#495057',1.8);});
+    const tris=[pt.base].concat(pt.hints.slice(0,hint).map(h=>h.tri));
+    tris.forEach((t,i)=>{const now=i===hint;let ps=t.split('').map(c=>P[c]);
+      if(now&&mv&&i>0){const h=pt.hints[i-1];if(h.from)ps=h.tri.split('').map(c=>c===h.to?mv.pos:P[c]);}
+      s+=poly(ps,COLS[i],now?.32:.13,COLS[i],now?3:1.6);});
+    if(hint>=1){const h=pt.hints[hint-1],c=COLS[hint];
+      if(h.from){const bs=h.base;s+=lineS(A(bs[0]),A(bs[1]),c,6,false,.9);
+        const ln=clipLine(A(h.from),vec(A(bs[0]),A(bs[1])),4,4,376,236);
+        s+=lineS(ln[0],ln[1],c,2.2,true)+`<circle cx="${A(h.from)[0]}" cy="${A(h.from)[1]}" r="4.5" fill="${c}"/><circle cx="${A(h.to)[0]}" cy="${A(h.to)[1]}" r="4.5" fill="${c}"/>`;
+        if(mv)s+=`<circle cx="${mv.pos[0].toFixed(1)}" cy="${mv.pos[1].toFixed(1)}" r="7" fill="#fff" stroke="${c}" stroke-width="3"/>`;}
+      else h.eq.forEach(e=>{s+=lineS(A(e[0]),A(e[1]),c,6,false,.9);});}
+    const ce=cen(spec.quad.map(A));
+    Object.keys(P).forEach(n=>{const o=(spec.lab&&spec.lab[n])?[P[n][0]+spec.lab[n][0],P[n][1]+spec.lab[n][1]]:outward(P[n],ce,19);s+=txt(o,n,{w:700,fs:18});});
+    svg.innerHTML=s;
+  }
+  function render(){
+    const pt=parts[pi];draw();
+    sec.querySelector('#eqA').innerHTML=[pt.base].concat(pt.hints.slice(0,hint).map(h=>h.tri)).map((t,i)=>`<div style="border-left-color:${COLS[i]}">△${t}<br><b>${f1(area(t))}</b> cm²</div>`).join('');
+    const h=hint?pt.hints[hint-1]:null;
+    sec.querySelector('#eqText').innerHTML=!h?`${pt.lab?'<b>'+pt.lab+'</b>　':''}基準の△${pt.base}（オレンジ）と面積が等しい三角形を探します。自分で考えてから、ヒントを順に押しましょう。`:
+      h.from?`<b>ヒント${hint}</b>　底辺 <b>${h.base}</b>（太線）をそのままにして、頂点を ${h.from} から ${h.to} へ動かします。<br>${h.why}<br>よって <b>△${h.vs||(pt.hints[hint-2]?pt.hints[hint-2].tri:pt.base)}＝△${h.tri}</b>。`
+            :`<b>ヒント${hint}</b>　${h.why}<br>よって <b>△${h.vs||(pt.hints[hint-2]?pt.hints[hint-2].tri:pt.base)}＝△${h.tri}</b>。`;
+    hb.querySelectorAll('button[data-h]').forEach(b=>{const i=+b.dataset.h;b.classList.toggle('on',i===hint);b.disabled=i>hint+1;});
+    sec.querySelectorAll('#eqPart button').forEach(b=>b.classList.toggle('on',+b.dataset.p===pi));
+  }
+  function play(){                            // 頂点を平行線にそってすべらせる
+    if(anim)cancelAnimationFrame(anim);const h=parts[pi].hints[hint-1];if(!h||!h.from)return;
+    const t0=performance.now(),a=A(h.from),b=A(h.to);
+    const f=now=>{const r=Math.min(1,(now-t0)/1400),e=r<.5?2*r*r:1-Math.pow(-2*r+2,2)/2;draw({name:h.to,pos:lerp(a,b,e)});if(r<1)anim=requestAnimationFrame(f);else{anim=null;draw();}};
+    anim=requestAnimationFrame(f);
+  }
+  function mkHints(){hb.innerHTML='';parts[pi].hints.forEach((_,i)=>{const b=document.createElement('button');b.textContent='ヒント'+(i+1);b.dataset.h=i+1;b.className='h'+i;b.onclick=()=>{hint=i+1;render();play();};hb.appendChild(b);});
+    const pb=document.createElement('button');pb.textContent='ヒントをかくす';pb.className='plain';pb.onclick=()=>{hint=0;render();};hb.appendChild(pb);}
+  sec.querySelectorAll('#eqPart button').forEach(b=>b.onclick=()=>{pi=+b.dataset.p;hint=0;mkHints();render();});
+  mkHints();wireQuiz(sec,spec.id);render();return sec;
+}
+/* 折れ線の境界を、点Aを通る線分ADに改める（土地の形のまま） */
+function landAD(spec){
+  const {A,B,C,out,pl,pr}=spec;                // out: 土地の外周（A，C をふくむ順）、pl/pr: 左右の土地の名前の位置
+  const sec=el(`<section class="card wd" id="w-${spec.id}"><header><span class="tag ${spec.kind||'pr'}">${spec.tag||'練習'}</span><b>${spec.title}</b></header>
+  <div class="stem">${spec.stem}</div>
+  <div class="wgrid"><div><svg class="wsvg" viewBox="0 0 440 280" id="ldSvg"></svg>
+  <div class="sl"><span>B を動かす</span><input type="range" id="ldT" min="0" max="1" step="0.005" value="0" disabled><b id="ldTv"></b></div></div>
+  <div><div class="stepbar" id="ldSteps"></div><div class="steptext" id="ldText"></div><div class="area" id="ldA"></div></div></div></section>`);
+  const svg=sec.querySelector('#ldSvg'),Tn=sec.querySelector('#ldT'),bar=sec.querySelector('#ldSteps');
+  const dAC=vec(A,C),D=inter(B,[B[0]+dAC[0],B[1]+dAC[1]],spec.bot[0],spec.bot[1]);
+  const U=20;let step=0;
+  spec.steps.forEach((t,i)=>{const bt=document.createElement('button');bt.textContent='ステップ'+(i+1);bt.dataset.i=i+1;bt.disabled=i>0;bt.onclick=()=>{step=i+1;if(step>=4)Tn.value=1;render();};bar.appendChild(bt);});
+  const rb=document.createElement('button');rb.textContent='はじめにもどす';rb.style.cssText='border-color:#aaa;color:#555';rb.onclick=()=>{step=0;Tn.value=0;render();};bar.appendChild(rb);
+  const iA=out.findIndex(p=>p===A),iC=out.findIndex(p=>p===C);
+  // 左の土地：C → （外周を左回り）→ A，そこから B を通って C へ
+  const leftPoly=b=>{const r=[];for(let i=iC;;i=(i+1)%out.length){r.push(out[i]);if(i===iA)break;}return r.concat([b]);};
+  const rightPoly=b=>{const r=[];for(let i=iA;;i=(i+1)%out.length){r.push(out[i]);if(i===iC)break;}return r.concat([b]);};
+  function render(){
+    const t=+Tn.value,B2=lerp(B,D,t);let s='';
+    s+=poly(leftPoly(B2),'#d3f9d8',.6,'none')+poly(rightPoly(B2),'#fff3bf',.7,'none');
+    s+=poly(out,'none',0,'#2b2f36',2.6);
+    s+=`<polyline points="${P2(A)} ${P2(B2)} ${P2(C)}" fill="none" stroke="#c92a2a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(step>=1)s+=lineS(A,C,'#1c7ed6',2.4,true);
+    if(step>=2){const ln=[lerp(B,D,-.35),lerp(B,D,1.12)];s+=lineS(ln[0],ln[1],'#2f9e44',2.2,true)+chevrons(FP({a:A,b:C}),'ab',1,'#1c7ed6')+chevrons(FP({a:B,b:D}),'ab',1,'#2f9e44');}
+    if(step>=3)s+=`<circle cx="${D[0].toFixed(1)}" cy="${D[1].toFixed(1)}" r="5" fill="${STEPCOL}"/>`+txt([D[0],D[1]+17],'D',{w:700,fs:18,c:STEPCOL});
+    if(step>=4)s+=lineS(A,D,STEPCOL,4.5);
+    s+=txt([A[0],A[1]-15],'A',{w:700,fs:18})+txt([B2[0]-16,B2[1]+4],'B',{w:700,fs:18})+txt([C[0],C[1]+17],'C',{w:700,fs:18});
+    s+=txt(pl,'P',{w:700,fs:20,c:'#2b8a3e'})+txt(pr,'Q',{w:700,fs:20,c:'#e67700'});
+    svg.innerHTML=s;
+    bar.querySelectorAll('button[data-i]').forEach(bt=>{const i=+bt.dataset.i;bt.classList.toggle('on',i===step);bt.disabled=i>step+1;});
+    Tn.disabled=step<3;sec.querySelector('#ldTv').textContent=step>=3?Math.round(t*100)+'%':'';
+    sec.querySelector('#ldText').innerHTML=step?spec.steps[step-1]:'「ステップ1」から順に押して、作図の手順を見ていきましょう。';
+    const aL=areaPoly(leftPoly(B2))/(U*U),aR=areaPoly(rightPoly(B2))/(U*U);
+    sec.querySelector('#ldA').innerHTML=`<div style="border-left-color:#2b8a3e">P の土地<br><b>${f1(aL)}</b> cm²</div><div style="border-left-color:#e67700">Q の土地<br><b>${f1(aR)}</b> cm²</div><div style="border-left-color:#2b8a3e">${t>=.995?'<b>境界が AD になった！</b><br>P も Q も四角形で、面積はそのまま':'B を動かしても<br><b>面積は変わらない</b>'}</div>`;
+  }
+  Tn.oninput=()=>{if(step>=3){if(+Tn.value>=.995&&step<4)step=4;render();}};render();return sec;
 }
 
 /* =========================================================
@@ -1558,7 +1656,41 @@ const CHAPTERS=[
      why:['DC∥AB なので、D と C は底辺 AE（AB の上）に平行な直線の上にあります。','AC∥EF なので、E と F は底辺 AC に平行な直線の上にあります。','AD∥BC なので、A と D は底辺 FC（BC の上）に平行な直線の上にあります。']})),
    W(()=>chainWidget({id:'ch-p4',kind:'pr',tag:'練習',title:'練習2(4)',stem:'下図で，四角形PQRSは平行四辺形で，QS∥TU のとき，△SPU と面積の等しい三角形を3つあげよ。',
      map:{TL:'P',TR:'S',BL:'Q',BR:'R'},K:'BR',Xk:'BL',Yk:'TR',E:'T',F:'U',chain:['SPU','SQU','SQT','QPT'],bases:['SU','SQ','QT'],apex:[['P','Q'],['U','T'],['S','P']],
-     why:['PQ∥SR なので、P と Q は底辺 SU（SR の上）に平行な直線の上にあります。','QS∥TU なので、U と T は底辺 SQ に平行な直線の上にあります。','SP∥QR なので、S と P は底辺 QT（QR の上）に平行な直線の上にあります。']}))]},
+     why:['PQ∥SR なので、P と Q は底辺 SU（SR の上）に平行な直線の上にあります。','QS∥TU なので、U と T は底辺 SQ に平行な直線の上にあります。','SP∥QR なので、S と P は底辺 QT（QR の上）に平行な直線の上にあります。']})),
+   H('練習3　3学期の問題にチャレンジ'),HT(`<div class="card lead">${POINT('3学期のテストに出た問題','ここまでの「バトンリレー」（底辺をそのままにして、頂点を平行線にそって動かす）と、等積変形の作図だけで、全部とけます。まず自分で考えてから、ヒントを順に押しましょう。')}</div>`),
+   W(()=>chainWidget({id:'ch-s1',kind:'pr',tag:'練習',title:'練習3(1)　AC∥EF のとき',stem:'平行四辺形ABCDの対角線ACに平行な直線が辺AD，CDと交わる点を，それぞれE，Fとする。このとき，△ABE と面積が等しい三角形を3つ答えよ。',
+     map:{TL:'A',TR:'D',BL:'B',BR:'C'},K:'TR',Xk:'TL',Yk:'BR',E:'E',F:'F',k0:.6,chain:['ABE','ACE','ACF','BCF'],bases:['AE','AC','FC'],apex:[['B','C'],['E','F'],['A','B']],
+     why:['BC∥AD なので、B と C は底辺 AE（AD の上）に平行な直線の上にあります。','AC∥EF なので、E と F は底辺 AC に平行な直線の上にあります。','AB∥DC なので、A と B は底辺 FC（DC の上）に平行な直線の上にあります。']})),
+   W(()=>chainWidget({id:'ch-s2',kind:'pr',tag:'練習',title:'練習3(2)　BD∥EF のとき',stem:'平行四辺形ABCDの対角線BDに平行な直線が辺AD，ABと交わる点をそれぞれE，Fとする。このとき，△BCF と面積が等しい三角形を3つあげよ。',
+     map:{TL:'A',TR:'D',BL:'B',BR:'C'},K:'TL',Xk:'TR',Yk:'BL',E:'E',F:'F',k0:.45,chain:['BCF','BDF','BDE','CDE'],bases:['BF','BD','DE'],apex:[['C','D'],['F','E'],['B','C']],
+     why:['DC∥AB なので、C と D は底辺 BF（AB の上）に平行な直線の上にあります。','BD∥EF なので、F と E は底辺 BD に平行な直線の上にあります。','BC∥AD なので、B と C は底辺 DE（AD の上）に平行な直線の上にあります。']})),
+   W(()=>eqWidget({id:'eq-s3',title:'練習3(3)　BC∥EF のとき',stem:'次の平行四辺形ABCDで，BC∥EF であるとき，△FCB と面積が等しい三角形を2つ書け。',
+     P:{A:[100,30],D:[330,30],E:[65.7,110],F:[295.7,110],B:[40,170],C:[270,170]},quad:['A','B','C','D'],segs:[['E','F'],['A','F'],['A','C'],['B','F']],
+     chev:[['A','D',1],['B','C',1],['E','F',1],['A','B',2],['D','C',2]],lab:{E:[-15,0],F:[15,0]},
+     parts:[{base:'FCB',hints:[
+       {tri:'FCA',base:'FC',from:'B',to:'A',why:'AB∥DC なので、B と A は底辺 FC（DC の上）に平行な直線（AB）の上にあります。'},
+       {tri:'BEF',eq:[['B','C'],['E','F']],vs:'FCB',why:'EB∥FC，BC∥EF なので、四角形 EBCF は平行四辺形です。だから EF＝BC。△FCB は底辺 BC、△BEF は底辺 EF で、高さはどちらも EF と BC の間のはばです。底辺も高さも同じです。'}],
+       ans:[['FCA','AED','ADF','AEF'],['BEF','AEF','DEF','ABF']]}],
+     note:'△EBC と △ECF も、△FCB と面積が等しくなります。（△EBC は底辺 BC、E と F が BC に平行な EF の上。△ECF は底辺 EF、C と B が EF に平行な BC の上。）答えは2つ書けば正解です。'})),
+   W(()=>{const A=[110,40],M=[225,40],D=[340,40],B=[40,210],C=[270,210];return eqWidget({id:'eq-s4',title:'練習3(4)　M が辺 AD の中点のとき',stem:'右の図の平行四辺形ABCDで，M は辺 AD の中点である。このとき，次の各問いに答えよ。<br>(1) △ABC と面積の等しい三角形を2つあげよ。　(2) △ABM と面積の等しい三角形を2つあげよ。',
+     P:{A,M,D,B,C,N:inter(A,C,B,M)},quad:['A','B','C','D'],segs:[['A','C'],['B','M'],['M','C']],
+     chev:[['B','C',1],['A','B',2],['D','C',2]],ticks:[['A','M',1],['M','D',1]],lab:{M:[0,-17],N:[0,-17]},
+     parts:[
+      {lab:'(1)',base:'ABC',hints:[
+        {tri:'MBC',base:'BC',from:'A',to:'M',why:'AD∥BC なので、A と M は底辺 BC に平行な直線（AD）の上にあります。'},
+        {tri:'CDA',eq:[['B','C'],['D','A']],vs:'ABC',why:'△ABC は底辺 BC、△CDA は底辺 DA です。平行四辺形なので BC＝DA、高さはどちらも AD と BC の間のはばです。（対角線 AC は、平行四辺形の面積をちょうど半分に分けます）'}],
+       ans:[['MBC','MBA','NBC','AMC'],['CDA','MDC','ANM','ABN']]},
+      {lab:'(2)',base:'ABM',hints:[
+        {tri:'AMC',base:'AM',from:'B',to:'C',why:'BC∥AD なので、B と C は底辺 AM（AD の上）に平行な直線（BC）の上にあります。'},
+        {tri:'MDC',eq:[['A','M'],['M','D']],vs:'AMC',why:'△AMC と △MDC は頂点 C が同じで、底辺 AM と MD は同じ直線 AD の上にあります。M は中点なので AM＝MD。底辺も高さも同じです。'}],
+       ans:[['AMC','ABN','NBC','MBC'],['MDC','ACD','ANM','ABD']]}],
+     note:'(2)では △MBD も △ABM と面積が等しくなります（底辺 MD＝AM、頂点 B は AD に平行な BC の上）。また、△ABM−△ANM＝△AMC−△ANM なので、<b>△ABN＝△MNC</b> もいえます。'});}),
+   W(()=>{const A=[254,24],C=[290,255];return landAD({id:'ld-s5',title:'練習3(5)　境界線を、点Aを通る線分にしよう',stem:'右の図において，折れ線ABCを境界線とする P と Q の2つの土地がある。この2つの土地の面積を変えずに2つとも四角形になるように，図の点Aを通る線分に境界線を改めたい。この条件に合うように，境界線ADを作図せよ。ただし，平行な線は記号であらわすこと。',
+     A,B:[170,198],C,out:[[149,77],A,[380,20],[387,255],C,[80,255]],bot:[[80,255],[290,255]],pl:[115,175],pr:[320,150],
+     steps:['<b>AC を結びます。</b>折れ線 ABC の折れ曲がり B をなくしたいので、△ABC に注目します。',
+       '<b>B を通って、AC に平行な直線</b>をひきます（緑の点線）。AC とこの直線には、平行の記号（＞）をつけておきます。',
+       'この直線と、下の辺との交点を <b>D</b> とします。△ABC＝△ADC（底辺 AC が共通で、B と D が AC に平行な直線の上）。スライダーで B を D まで動かして、P と Q の面積が変わらないことを確かめましょう。',
+       '線分 <b>AD</b> が新しい境界線です。P も Q も四角形になり、面積はもとのままです。答えの図には、AC と BD に平行の記号をかいておきましょう。']});})]},
  {id:'c4',nav:'総合テスト',test:true,items:[]}
 ];
 
@@ -1683,6 +1815,158 @@ function attach(sec,STEPS){
 const scan=()=>{Object.keys(VX).forEach(id=>{const s=document.getElementById('p-'+id);if(s)attach(s,VX[id]);});};
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
 window.addEventListener('DOMContentLoaded',scan);
+})();
+</script>
+<script>window.VXT={"ch-e2":{"steps":[{"s":"この例題では、平行四辺形ABCDの中で、△ABEと面積が等しい三角形を3つ見つけます。問題文から、EFとBDは平行です。まず、図の中の平行な線の組を確認しましょう。ADとBC、ABとDC、そしてEFとBDの、3組です。","b":"<b>問題</b>　EF∥BD のとき、△ABE と面積が等しい三角形を3つ","f":{"t":[["ABE",0]],"par":1},"a":"ch-e2-0.mp3"},{"s":"使う考え方は、ひとつだけです。底辺を動かさずに、頂点を、底辺と平行な直線にそって動かします。底辺も高さも変わらないので、面積は変わりません。これを、バトンリレーのように、つないでいきます。","b":"<b>考え方</b>　底辺はそのまま、頂点を<b>平行線にそって</b>動かす","f":{"t":[["ABE",0]],"b":"BE"},"a":"ch-e2-1.mp3"},{"s":"まず、△ABEの底辺を、BEと見ます。BEは、辺BCの上にあります。ADとBCは平行なので、頂点Aを、ADにそってDまで動かしても、高さは変わりません。だから、△ABEと△DBEは、面積が等しくなります。","b":"<b>①</b> 底辺 BE、AD∥BC → A を D へ<br>　△ABE＝<b>△DBE</b>","f":{"t":[["ABE",0],["DBE",1]],"b":"BE","m":["A","D"]},"a":"ch-e2-2.mp3"},{"s":"そのとおり。次は△DBEです。今度は、底辺をDBと見ます。EFとBDは平行なので、頂点Eを、EFにそってFまで動かしても、面積は変わりません。△DBEと△DBFは、面積が等しくなります。","b":"<b>②</b> 底辺 DB、EF∥BD → E を F へ<br>　△DBE＝<b>△DBF</b>","f":{"t":[["DBE",1],["DBF",2]],"b":"DB","m":["E","F"]},"a":"ch-e2-3.mp3"},{"s":"最後に、△DBFの底辺を、FDと見ます。FDは、辺DCの上にあります。ABとDCは平行なので、頂点Bを、ABにそってAまで動かします。△DBFと△AFDは、面積が等しくなります。","b":"<b>③</b> 底辺 FD、AB∥DC → B を A へ<br>　△DBF＝<b>△AFD</b>","f":{"t":[["DBF",2],["AFD",3]],"b":"FD","m":["B","A"]},"a":"ch-e2-4.mp3"},{"s":"まとめます。△ABE＝△DBE＝△DBF＝△AFD。答えは、△DBE、△DBF、△AFDの3つです。平行な線の組を、1回ずつ使いました。平行線を見つけたら、底辺をその線の上にとる、と覚えておきましょう。","b":"<b>答え</b>　△DBE，△DBF，△AFD","f":{"t":[["ABE",0],["DBE",1],["DBF",2],["AFD",3]],"par":1},"a":"ch-e2-5.mp3"}],"q":{"at":3,"ask":"△DBE の底辺を DB と見ます。頂点 E は、どの点まで動かせば面積が変わらない？","opts":["F","C","A"],"ok":0,"hint":"問題文に EF∥BD とあります。E を通って BD に平行な直線は、どこを通っていますか。"}}};</script>
+<script>
+/* 平行四辺形GAMBA 等積変形：例題の「音声で解説（ポップ）」  VOICEVOX:四国めたん
+   window.VXT={id:{steps:[{s:字幕,b:板書,f:図,a:mp3}],q:{at,ask,opts,ok,hint}}}
+   図は chainWidget と同じ平行四辺形（GP）を、ページの描画関数でかく。 */
+(function(){
+var D=window.VXT||{};
+var css=`
+.vxb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 8px;padding:8px 12px;border:2px solid #f5a3c7;border-radius:14px;background:linear-gradient(135deg,#fff0f6,#fff9db)}
+.vxb .ava,.vxp .ava{width:38px;height:38px;border-radius:50%;background:#e64980;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:-.05em;flex:0 0 auto;box-shadow:0 2px 0 #a61e4d}
+.vxb .t{font-weight:700;color:#a61e4d}
+.vxb button,.vxp button{font:inherit;font-size:14.5px;font-weight:700;border:none;border-radius:999px;padding:7px 14px;cursor:pointer;background:#e64980;color:#fff;box-shadow:0 2px 0 #a61e4d}
+.vxb button:active,.vxp button:active{transform:translateY(2px);box-shadow:none}
+.vxb .cr{font-size:10.5px;color:#868e96;margin-left:auto}
+.vxo{position:fixed;inset:0;background:rgba(30,41,59,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:8px;animation:vxfade .2s}
+@keyframes vxfade{from{opacity:0}to{opacity:1}}
+.vxp{background:#fff;border-radius:20px;width:min(900px,100%);max-height:97vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);border:3px solid #f5a3c7;animation:vxin .35s cubic-bezier(.3,1.5,.6,1);line-height:1.8}
+@keyframes vxin{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.vxp .hd{display:flex;align-items:center;gap:10px;padding:9px 14px;background:linear-gradient(135deg,#fff0f6,#fff9db);border-bottom:1px solid #fcc2d7;position:sticky;top:0;z-index:2}
+.vxp .hd .tt{font-weight:700;color:#a61e4d;flex:1;line-height:1.35}
+.vxp .hd .x{background:#fff;color:#a61e4d;border:1.5px solid #f5a3c7;box-shadow:none;padding:4px 11px}
+.vxp.play .hd .ava{animation:vxbob .5s ease-in-out infinite alternate}
+@keyframes vxbob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.vxp .qq{margin:10px 14px 0;padding:8px 14px;border-radius:12px;background:#e8f3ef;color:#14503f;font-weight:700;line-height:1.7}
+.vxp .wk{display:flex;gap:12px;margin:10px 14px 0;align-items:flex-start}
+.vxp .bd{flex:1 1 50%;min-width:0;min-height:140px;padding:8px 10px;border-radius:12px;background:#fffdf6;border:2px solid #e9d8a6}
+.vxp .fg{flex:0 0 360px;max-width:360px}
+.vxp .fg svg{width:100%;height:auto;background:#fff;border:2px solid #e9d8a6;border-radius:12px}
+.vxp .fg .ar{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:13px}
+.vxp .fg .ar span{border-left:5px solid #adb5bd;background:#f5f7f9;border-radius:6px;padding:1px 7px}
+.vxp .bd .st{border-left:5px solid #e07a1f;background:#fffaf0;margin:6px 0;padding:4px 10px;border-radius:0 8px 8px 0;opacity:.5;transition:opacity .3s}
+.vxp .bd .st.now{opacity:1;background:#fff3bf;box-shadow:0 0 0 2px #ffd43b inset;animation:vxpop .45s cubic-bezier(.3,1.7,.6,1)}
+@keyframes vxpop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.vxp .bub{margin:10px 14px 0;background:#fff;border:1.5px solid #fcc2d7;border-radius:14px;padding:8px 13px;font-size:1.02em;line-height:1.85;min-height:3.6em}
+.vxp .bub .rest{color:#c9ced6}
+.vxp .qz{margin:8px 14px 0;display:none;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;border:2px dashed #ffa94d;border-radius:12px;background:#fff9f0}
+.vxp .qz.on{display:flex;animation:vxpop .4s cubic-bezier(.3,1.7,.6,1)}
+.vxp .qz .k{font-weight:700;color:#d9480f;width:100%}
+.vxp .qz button{background:#fff;color:#1a56a0;border:2px solid #74c0fc;box-shadow:0 2px 0 #74c0fc;min-width:64px}
+.vxp .qz button.ok{background:#d3f9d8;border-color:#40c057;color:#2b8a3e}
+.vxp .qz button.ng{background:#ffe3e3;border-color:#fa5252;color:#c92a2a;animation:vxshake .35s}
+@keyframes vxshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.vxp .qz .hint{width:100%;color:#c92a2a;font-size:.92em}
+.vxp .ctl{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 14px 4px}
+.vxp .ctl .g{background:#fff;color:#a61e4d;border:1.5px solid #f5a3c7;box-shadow:none}
+.vxp .dots{display:flex;gap:5px;margin-left:auto}
+.vxp .dots i{width:10px;height:10px;border-radius:50%;background:#fcc2d7;cursor:pointer}
+.vxp .dots i.on{background:#e64980;transform:scale(1.3)}
+.vxp .bar{height:4px;background:#fcc2d7;border-radius:2px;margin:6px 14px 0;overflow:hidden}
+.vxp .bar b{display:block;height:100%;width:0;background:#e64980}
+.vxp .ft{display:flex;align-items:center;gap:8px;padding:8px 14px 12px}
+.vxp .ft .cr{font-size:10.5px;color:#868e96;margin-left:auto}
+.vxp .try{display:none;background:#16a34a;box-shadow:0 2px 0 #0f7a36}
+.vxp .try.on{display:inline-block;animation:vxpop .45s cubic-bezier(.3,1.7,.6,1)}
+@media(max-width:720px){.vxp .wk{flex-direction:column-reverse}.vxp .fg{flex:none;max-width:none;width:100%}}
+`;
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var COLS=['#e8590c','#e03131','#1c7ed6','#2f9e44'],U=22;
+function figPts(){            // 例題2（ch-e2）と同じ配置：A左上 D右上 B左下 C右下、E は CB 上、F は CD 上（0.55）
+  var P={A:GP.TL,D:GP.TR,B:GP.BL,C:GP.BR};P.E=lerp(P.C,P.B,.55);P.F=lerp(P.C,P.D,.55);return P;}
+function drawFig(svg,ar,f,mv){
+  var P=figPts(),s='',quad=['A','B','C','D'].map(function(n){return P[n];});
+  s+=poly(quad,'#e7f5ff',.5,'#2b2f36',2.6);
+  var pc=f.par?['#e8590c','#1c7ed6','#2f9e44']:['#adb5bd','#adb5bd','#868e96'];
+  s+=chevrons(FP({a:P.A,b:P.D}),'ab',1,pc[0])+chevrons(FP({a:P.B,b:P.C}),'ab',1,pc[0])+chevrons(FP({a:P.A,b:P.B}),'ab',2,pc[1])+chevrons(FP({a:P.D,b:P.C}),'ab',2,pc[1]);
+  s+=lineS(P.E,P.F,f.par?pc[2]:'#868e96',f.par?3:2,!f.par)+lineS(P.B,P.D,f.par?pc[2]:'#ced4da',f.par?3:1.6,true);
+  if(f.par)s+=chevrons(FP({a:P.E,b:P.F}),'ab',3,pc[2])+chevrons(FP({a:P.B,b:P.D}),'ab',3,pc[2]);
+  var tr=f.t||[],last=tr.length-1;
+  tr.forEach(function(t,i){var now=i===last,ps=t[0].split('').map(function(c){return (now&&mv&&c===mv.to)?mv.pos:P[c];});
+    s+=poly(ps,COLS[t[1]],now?.33:.12,COLS[t[1]],now?3:1.5);});
+  if(f.b){var b0=P[f.b[0]],b1=P[f.b[1]],col=COLS[tr[last][1]];s+=lineS(b0,b1,col,7,false,.85);
+    if(f.m){var a=P[f.m[0]],ln=clipLine(a,vec(b0,b1),6,6,324,244);s+=lineS(ln[0],ln[1],col,2.2,true)+'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="4.5" fill="'+col+'"/>';
+      if(mv)s+='<circle cx="'+mv.pos[0].toFixed(1)+'" cy="'+mv.pos[1].toFixed(1)+'" r="7.5" fill="#fff" stroke="'+col+'" stroke-width="3"/>';}}
+  var ce=cen(quad);
+  Object.keys(P).forEach(function(n){var o=(n==='E'||n==='F')?outward(P[n],ce,-17):outward(P[n],ce,19);s+=txt(o,n,{w:700,fs:18});});
+  svg.innerHTML=s;
+  ar.innerHTML=tr.map(function(t){var ps=t[0].split('').map(function(c){return (mv&&c===mv.to)?mv.pos:P[c];});
+    return '<span style="border-left-color:'+COLS[t[1]]+'">△'+t[0]+'　<b>'+f1(areaPoly(ps)/(U*U))+'</b> cm²</span>';}).join('');
+}
+function open(id,card){
+  var ex=D[id],S=ex.steps,Q=ex.q;
+  var ov=document.createElement('div');ov.className='vxo';
+  ov.innerHTML='<div class="vxp" role="dialog" aria-label="音声で解説"><div class="hd"><div class="ava">めたん</div><div class="tt">音声で解説：'+card.querySelector('header b').textContent+'</div><button class="x">✕ とじる</button></div>'+
+   '<div class="qq">'+card.querySelector('.stem').innerHTML+'</div>'+
+   '<div class="wk"><div class="bd"></div><div class="fg"><svg viewBox="0 0 330 250"></svg><div class="ar"></div></div></div>'+
+   '<div class="bub"></div><div class="qz"></div><div class="bar"><b></b></div>'+
+   '<div class="ctl"><button data-p>▶ 聞く</button><button class="g" data-b>◀ 前</button><button class="g" data-n>次 ▶</button><button class="try">✏️ 自分でやってみる</button><span class="dots">'+S.map(function(_,i){return '<i data-i="'+i+'"></i>';}).join('')+'</span></div>'+
+   '<div class="ft"><span style="font-size:12.5px;color:#868e96">図の中の色と、黒板の行が対応しています。</span><span class="cr">VOICEVOX:四国めたん</span></div></div>';
+  document.body.appendChild(ov);
+  var pp=ov.querySelector('.vxp'),bd=pp.querySelector('.bd'),svg=pp.querySelector('svg'),ar=pp.querySelector('.ar'),bub=pp.querySelector('.bub'),qz=pp.querySelector('.qz'),bar=pp.querySelector('.bar b'),pb=pp.querySelector('[data-p]'),tryb=pp.querySelector('.try');
+  var dots=[].slice.call(pp.querySelectorAll('.dots i'));
+  var au=new Audio(),cur=-1,playing=false,anim=null,qDone=false,dead=false;
+  bd.innerHTML=S.map(function(x,i){return '<div class="st" data-k="'+i+'" style="display:none">'+x.b+'</div>';}).join('');
+  function show(k,r){var t=S[k].s,n=Math.round(t.length*r);bub.innerHTML=t.slice(0,n).replace(/</g,'&lt;')+'<span class="rest">'+t.slice(n).replace(/</g,'&lt;')+'</span>';}
+  function moveFig(k){
+    if(anim)cancelAnimationFrame(anim);var f=S[k].f;drawFig(svg,ar,f,null);
+    if(!f.m)return;var P=figPts(),a=P[f.m[0]],b=P[f.m[1]],t0=performance.now()+700;
+    var step=function(now){var r=Math.max(0,Math.min(1,(now-t0)/2200)),e=r<.5?2*r*r:1-Math.pow(-2*r+2,2)/2;
+      drawFig(svg,ar,f,{to:f.m[1],pos:lerp(a,b,e)});if(r<1&&!dead)anim=requestAnimationFrame(step);else{anim=null;drawFig(svg,ar,f,null);}};
+    anim=requestAnimationFrame(step);}
+  function setPlay(on){playing=on;pp.classList.toggle('play',on);pb.textContent=on?'⏸ 一時停止':'▶ 聞く';}
+  function go(k,auto){
+    if(k<0||k>=S.length)return;
+    if(Q&&k===Q.at&&!qDone){quiz(auto);return;}
+    qz.classList.remove('on');cur=k;
+    dots.forEach(function(d,i){d.classList.toggle('on',i===k);});
+    [].forEach.call(bd.querySelectorAll('.st'),function(e){var i=+e.dataset.k;e.style.display=i<=k?'':'none';e.classList.toggle('now',i===k);});
+    var now=bd.querySelector('.st.now');if(now)now.scrollIntoView({block:'nearest'});
+    moveFig(k);show(k,0);bar.style.width='0';
+    au.src='voice/'+S[k].a;
+    if(auto)au.play().then(function(){setPlay(true);}).catch(function(){setPlay(false);show(k,1);});else{au.pause();setPlay(false);show(k,1);}
+    tryb.classList.toggle('on',k===S.length-1);
+  }
+  function quiz(auto){
+    au.pause();setPlay(false);bar.style.width='0';
+    qz.innerHTML='<div class="k">🤔 確認クイズ：'+Q.ask+'</div>'+Q.opts.map(function(o,i){return '<button data-o="'+i+'">'+o+'</button>';}).join('')+'<div class="hint"></div>';
+    qz.classList.add('on');bub.textContent='ここで問題です。答えを選んでね。';
+    [].forEach.call(qz.querySelectorAll('button'),function(b){b.onclick=function(){
+      if(+b.dataset.o===Q.ok){b.classList.add('ok');qz.querySelector('.hint').innerHTML='<span style="color:#2b8a3e">⭕ 正解！</span>';qDone=true;setTimeout(function(){go(Q.at,true);},900);}
+      else{b.classList.remove('ng');void b.offsetWidth;b.classList.add('ng');qz.querySelector('.hint').textContent='❌ '+Q.hint;}};});
+  }
+  au.addEventListener('timeupdate',function(){if(!au.duration||qz.classList.contains('on'))return;var r=au.currentTime/au.duration;bar.style.width=(r*100)+'%';show(cur,Math.min(1,r*1.08));});
+  au.addEventListener('ended',function(){show(cur,1);bar.style.width='100%';
+    if(cur<S.length-1){setTimeout(function(){if(playing&&!dead)go(cur+1,true);},700);}else setPlay(false);});
+  pb.onclick=function(){if(playing){au.pause();setPlay(false);return;}
+    if(cur<0||(au.ended&&cur===S.length-1)){qDone=false;go(0,true);return;}
+    if(qz.classList.contains('on'))return;
+    au.play().then(function(){setPlay(true);}).catch(function(){});};
+  pp.querySelector('[data-b]').onclick=function(){go(Math.max(0,cur-1),playing);};
+  pp.querySelector('[data-n]').onclick=function(){go(Math.min(S.length-1,cur+1),playing);};
+  dots.forEach(function(d){d.onclick=function(){go(+d.dataset.i,playing);};});
+  function close(){dead=true;au.pause();if(anim)cancelAnimationFrame(anim);ov.remove();document.removeEventListener('keydown',esc);}
+  function esc(e){if(e.key==='Escape')close();}
+  document.addEventListener('keydown',esc);
+  pp.querySelector('.x').onclick=close;ov.addEventListener('click',function(e){if(e.target===ov)close();});
+  tryb.onclick=function(){close();var r=card.querySelector('[data-reset]');if(r)r.click();var h=card.querySelector('.hintbar button.plain');if(h)h.click();
+    var s=card.querySelector('select.bl');if(s){s.scrollIntoView({block:'center',behavior:'smooth'});s.focus();}};
+  drawFig(svg,ar,S[0].f,null);bub.textContent='▶ を押すと、四国めたんが解説します。';
+  go(0,true);
+}
+function attach(card,id){
+  if(card._vx)return;card._vx=1;
+  var b=document.createElement('div');b.className='vxb';
+  b.innerHTML='<div class="ava">めたん</div><span class="t">音声で解説（図が動きます）</span><button>▶ 解説を聞く</button><span class="cr">VOICEVOX:四国めたん</span>';
+  card.insertBefore(b,card.querySelector('.stem'));
+  b.querySelector('button').onclick=function(){open(id,card);};
+}
+function scan(){Object.keys(D).forEach(function(id){var c=document.getElementById('w-'+id);if(c)attach(c,id);});}
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+if(document.readyState!=='loading')scan();else window.addEventListener('DOMContentLoaded',scan);
 })();
 </script>
 </body>
