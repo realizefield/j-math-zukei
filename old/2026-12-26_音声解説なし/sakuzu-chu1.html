@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中1数学　作図 ― コンパスと定規でかいてみよう</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2937;--sub:#5b6472;--line:#d9dee5;--bg:#f6f4ee;--card:#fff;--acc:#1971c2;--org:#e8590c;--ok:#2f9e44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Meiryo",sans-serif;line-height:1.7}
+header{background:#14365d;color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:1.25rem;letter-spacing:.02em}
+header p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+.wrap{max-width:900px;margin:0 auto;padding:12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+nav button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;cursor:pointer;color:var(--ink)}
+#secs button{font-weight:700}
+#secs button.on{background:#14365d;color:#fff;border-color:#14365d}
+#chips button{font-size:.88rem;padding:3px 11px}
+#chips button.ex{border-color:#a5d8ff;background:#edf6ff}
+#chips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#chips button.done::after{content:" ✓";color:var(--ok);font-weight:700}
+#chips button.on.done::after{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{margin:0 0 2px;font-size:1.1rem}
+.ptext{margin:0 0 8px;color:#333}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.bar button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:#f8f9fb;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.bar button:hover{background:#eef2f7}
+.bar button.on{background:#e7f1fb;border-color:var(--acc);color:#0b4f8a;font-weight:700}
+.bar button.hot{background:#fff4e6;border-color:#ffa94d;color:#a64800;font-weight:700}
+.bar button.go{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar .sp{flex:1}
+.stage{border:1px solid var(--line);border-radius:10px;background:#fffdf8;overflow:hidden;touch-action:none}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.tip{font-size:.82rem;color:var(--sub);margin:6px 2px}
+.msg{margin:8px 0 2px;font-size:.95rem;min-height:1.4em}
+.msg .ok{color:var(--ok);font-weight:700}.msg .ng{color:#c92a2a}
+.msg ul{margin:4px 0;padding-left:1.2em}
+.steps{margin:10px 0 0;padding:0;list-style:none}
+.steps li{border-left:5px solid var(--c,#999);background:#fafbfc;padding:6px 10px;margin:6px 0;border-radius:0 8px 8px 0;font-size:.95rem}
+.steps li.cur{background:#fff6e8;box-shadow:0 0 0 2px var(--c,#e8590c) inset}
+.steps li b{color:var(--c,#555);margin-right:.4em}
+.ans{display:flex;align-items:center;gap:6px;margin:6px 0}
+.ans input{font:inherit;width:9em;padding:5px 8px;border:1px solid #aab;border-radius:7px}
+footer{font-size:.78rem;color:var(--sub);text-align:center;padding:14px}
+.sumtop{background:#fff8e6;border:2px solid #ffd43b;border-radius:12px;padding:10px 12px;margin:6px 0 10px}
+.sumtop h3{margin:0 0 4px;font-size:1.02rem}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.92rem}
+.flow span{background:#fff;border:1px solid #ffd43b;border-radius:8px;padding:3px 9px;font-weight:700}
+.flow i{font-style:normal;color:#e8590c;font-weight:700}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.sumgrid{grid-template-columns:1fr}}
+.sumcell{border:2px solid var(--c);border-radius:12px;overflow:hidden;background:#fffdf8;cursor:pointer}
+.sumcell h4{margin:0;padding:4px 10px;background:var(--c);color:#fff;font-size:.95rem}
+.sumcell .sc{padding:5px 9px 8px;font-size:.82rem;min-height:4.6em;color:#333;line-height:1.5}
+.sumcell .rule{padding:0 9px 6px;font-size:.8rem;font-weight:700;color:var(--c)}
+.sumbot{margin-top:10px;background:#f1f8f1;border:1px solid #b2dfb2;border-radius:12px;padding:8px 14px;font-size:.92rem}
+.sumbot ul{margin:4px 0;padding-left:1.2em}
+.block{margin:16px 0}
+.block>div>.card,.prbox .card{margin-bottom:12px}
+.prbtn{font:inherit;font-size:1.02rem;font-weight:700;padding:11px 16px;border-radius:12px;border:2px solid var(--acc);background:#e7f1fb;color:#0b4f8a;cursor:pointer;width:100%;margin:4px 0 10px}
+.prbtn:hover{background:#d0e6fa}
+.prbox{border-left:6px solid #74c0fc;padding-left:8px;margin-bottom:6px}
+.prbox .card{background:#fbfdff}
+.prlab{font-size:.85rem;font-weight:700;color:#0b4f8a;margin:2px 0 4px}
+</style></head><body>
+<header><h1>中1数学　作図 ― コンパスと定規でかいてみよう</h1>
+<p>例題は、完成図と手順が一度に見られます（「動かして見る」でコンパスの動きも見られます）。練習は、ボタンを押すと出てきます。</p></header>
+<div class="wrap">
+<nav id="secs"></nav><div id="content"></div>
+</div>
+<footer>江原予備校　中1数学　作図（GAMBA教材）</footer>
+<script>
+'use strict';
+const W=640,H=400,TAU=Math.PI*2;
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,k)=>[a[0]*k,a[1]*k];
+const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b));
+const unit=a=>{const l=len(a)||1;return [a[0]/l,a[1]/l]};
+const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const ang=(c,p)=>Math.atan2(p[1]-c[1],p[0]-c[0]);
+const pol=(c,r,a)=>[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)];
+const rotP=(p,o,a)=>{const d=sub(p,o),c=Math.cos(a),s=Math.sin(a);return [o[0]+d[0]*c-d[1]*s,o[1]+d[0]*s+d[1]*c]};
+const D2R=Math.PI/180;
+function foot(p,a,b){const d=unit(sub(b,a));const t=(p[0]-a[0])*d[0]+(p[1]-a[1])*d[1];return [a[0]+d[0]*t,a[1]+d[1]*t]}
+const refl=(p,a,b)=>{const f=foot(p,a,b);return [2*f[0]-p[0],2*f[1]-p[1]]};
+function llInt(p,q,r,s){const d1=sub(q,p),d2=sub(s,r);const det=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(det)<1e-9)return null;
+ const t=((r[0]-p[0])*d2[1]-(r[1]-p[1])*d2[0])/det,u=((r[0]-p[0])*d1[1]-(r[1]-p[1])*d1[0])/det;return {pt:[p[0]+d1[0]*t,p[1]+d1[1]*t],t,u}}
+function lcInt(p,q,c,r){const d=sub(q,p),f=sub(p,c);const a=d[0]*d[0]+d[1]*d[1],b=2*(f[0]*d[0]+f[1]*d[1]),k=f[0]*f[0]+f[1]*f[1]-r*r;
+ const disc=b*b-4*a*k;if(disc<0||a<1e-12)return [];const s=Math.sqrt(disc);return [(-b-s)/(2*a),(-b+s)/(2*a)].map(t=>({t,pt:[p[0]+d[0]*t,p[1]+d[1]*t]}))}
+function ccInt(c1,r1,c2,r2){const d=dist(c1,c2);if(d<1e-9||d>r1+r2+1e-9||d<Math.abs(r1-r2)-1e-9)return [];
+ const a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(Math.max(r1*r1-a*a,0)),u=unit(sub(c2,c1));
+ const b=add(c1,mul(u,a)),n=[-u[1],u[0]];return [add(b,mul(n,h)),add(b,mul(n,-h))]}
+function angIn(a0,sw,a){if(Math.abs(sw)>=TAU-1e-6)return true;let d=sw>=0?a-a0:a0-a;d=((d%TAU)+TAU)%TAU;return d<=Math.abs(sw)+0.02}
+function clipLine(p,q){const d=sub(q,p),ts=[];
+ if(Math.abs(d[0])>1e-9){[0,W].forEach(x=>{const t=(x-p[0])/d[0],y=p[1]+d[1]*t;if(y>=-0.5&&y<=H+0.5)ts.push(t)})}
+ if(Math.abs(d[1])>1e-9){[0,H].forEach(y=>{const t=(y-p[1])/d[1],x=p[0]+d[0]*t;if(x>=-0.5&&x<=W+0.5)ts.push(t)})}
+ if(ts.length<2)return [p,q];return [Math.min(...ts),Math.max(...ts)].map(t=>[p[0]+d[0]*t,p[1]+d[1]*t])}
+/* primitives: L{p,q,t0,t1}  C{c,r,a0,sw} */
+function toPrims(objs){const o=[];
+ (objs||[]).forEach(x=>{
+  if(x.t==='seg')o.push({k:'L',p:x.p,q:x.q,t0:0,t1:1});
+  else if(x.t==='ray')o.push({k:'L',p:x.p,q:x.q,t0:0,t1:1e9});
+  else if(x.t==='line')o.push({k:'L',p:x.p,q:x.q,t0:-1e9,t1:1e9});
+  else if(x.t==='circ')o.push({k:'C',c:x.c,r:x.r,a0:0,sw:TAU});
+  else if(x.t==='arc')o.push({k:'C',c:x.c,r:x.r,a0:x.a0,sw:x.sw});
+  else if(x.t==='poly'){const n=x.pts.length;for(let i=0;i<n-(x.open?1:0);i++)o.push({k:'L',p:x.pts[i],q:x.pts[(i+1)%n],t0:0,t1:1})}});
+ return o}
+function primInts(a,b){const out=[];
+ if(a.k==='L'&&b.k==='L'){const r=llInt(a.p,a.q,b.p,b.q);if(r&&r.t>=a.t0-1e-6&&r.t<=a.t1+1e-6&&r.u>=b.t0-1e-6&&r.u<=b.t1+1e-6)out.push(r.pt)}
+ else if(a.k==='L'&&b.k==='C'){lcInt(a.p,a.q,b.c,b.r).forEach(h=>{if(h.t>=a.t0-1e-6&&h.t<=a.t1+1e-6&&angIn(b.a0,b.sw,ang(b.c,h.pt)))out.push(h.pt)})}
+ else if(a.k==='C'&&b.k==='L')return primInts(b,a);
+ else{ccInt(a.c,a.r,b.c,b.r).forEach(p=>{if(angIn(a.a0,a.sw,ang(a.c,p))&&angIn(b.a0,b.sw,ang(b.c,p)))out.push(p)})}
+ return out}
+function allInts(prims){const out=[];for(let i=0;i<prims.length;i++)for(let j=i+1;j<prims.length;j++)primInts(prims[i],prims[j]).forEach(p=>{
+ if(p[0]>=-2&&p[0]<=W+2&&p[1]>=-2&&p[1]<=H+2&&!out.some(q=>dist(p,q)<2))out.push(p)});return out}
+/* ---- hint step builders ---- */
+const aw=r=>Math.min(0.6,Math.max(0.2,58/r));
+const arcAt=(c,r,th,w)=>{w=w||aw(r);return {k:'arc',c,r,a0:th-w,sw:2*w}};
+const arcBt=(c,r,a,b)=>{let d=b-a;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;return {k:'arc',c,r,a0:a,sw:d}};
+const P_=(p,n)=>({k:'pt',p,n});
+const L_=(p,q,mode)=>({k:'ln',p,q,mode:mode||'seg'}); // mode: seg | line | ray | dash
+const C_=(c,r)=>({k:'arc',c,r,a0:-Math.PI/2,sw:TAU});
+const sfx=s=>s||'';
+function perpBis(A,B,na,nb,nx,txt,hm,hf){nx=nx||['',''];
+ const d=dist(A,B),h=hf||Math.min(hm||100,Math.max(45,d*0.5)),r=Math.sqrt(h*h+d*d/4),M=mid(A,B),n=unit([-(B[1]-A[1]),B[0]-A[0]]);
+ const X=add(M,mul(n,h)),Y=add(M,mul(n,-h));
+ const steps=[
+  {text:`${na}を中心に、${na}${nb}の半分より大きい半径で、上と下に弧をかきます。`,ops:[arcAt(A,r,ang(A,X)),arcAt(A,r,ang(A,Y))]},
+  {text:`コンパスの幅はそのまま。${nb}を中心に、同じ半径で弧をかきます。2つの弧が交わる点ができます。`,ops:[arcAt(B,r,ang(B,X)),arcAt(B,r,ang(B,Y)),P_(X,nx[0]),P_(Y,nx[1])]},
+  {text:txt||`交わった2点を定規で結びます。これが${na}${nb}の垂直二等分線です（${na}${nb}と垂直に交わり、真ん中を通ります）。`,ops:[L_(X,Y,'line')]}];
+ return {steps,X,Y,M,line:[X,Y]}}
+function reflectSt(P,A,B,np,nq,s){s=sfx(s);const F=foot(P,A,B),d=dist(P,F),r=d+28;
+ const t=Math.sqrt(r*r-d*d),u=unit(sub(B,A)),X=add(F,mul(u,t)),Y=add(F,mul(u,-t)),Q=[2*F[0]-P[0],2*F[1]-P[1]],r2=dist(X,P);
+ return {Q,X,Y,F,steps:[
+  {text:`${np}を中心に、直線と2か所で交わる弧をかきます。交点をX${s}・Y${s}とします。`,ops:[arcAt(P,r,ang(P,X)),arcAt(P,r,ang(P,Y)),P_(X,'X'+s),P_(Y,'Y'+s)]},
+  {text:`X${s}・Y${s}をそれぞれ中心に、半径X${s}${np}（＝Y${s}${np}）の弧を、直線の反対側にかきます。交わった点が${nq}です。`,ops:[arcAt(X,r2,ang(X,Q)),arcAt(Y,r2,ang(Y,Q)),P_(Q,nq)]}]}}
+function bisectSt(O,X,Y,nO,nu,s,eq){s=sfx(s);const dx=unit(sub(X,O)),dy=unit(sub(Y,O)),r=eq?85:70;
+ const S=add(O,mul(dx,r)),T=add(O,mul(dy,r)),dd=dist(S,T),r2=eq?r:Math.max(dd*0.7,dd/2+20),dir=add(dx,dy);
+ const cand=ccInt(S,r2,T,r2);let U=cand[0];if(cand.length>1&&((cand[1][0]-O[0])*dir[0]+(cand[1][1]-O[1])*dir[1])>((U[0]-O[0])*dir[0]+(U[1]-O[1])*dir[1]))U=cand[1];
+ return {U,S,T,line:[O,U],steps:[
+  {text:`${nO}を中心に弧をかき、角の2つの辺との交点をS${s}・T${s}とします。`,ops:[arcBt(O,r,ang(O,S),ang(O,T)),P_(S,'S'+s),P_(T,'T'+s)]},
+  {text:`S${s}・T${s}をそれぞれ中心に、同じ半径の弧をかいて、角の内側で交わらせます。交点が${nu}です。`,ops:[arcAt(S,r2,ang(S,U)),arcAt(T,r2,ang(T,U)),P_(U,nu)]},
+  {text:`${nO}と${nu}を定規で結びます。これが角の二等分線です。`,ops:[L_(O,U,'ray')]}]}}
+function equilat(A,B,nP){const d=dist(A,B),c=ccInt(A,d,B,d);let P=c[0];if(c[1][1]<P[1])P=c[1];
+ return {P,steps:[
+  {text:`Aを中心に半径AB、Bを中心に半径ABの弧をかきます。交わった点をPとします（PA＝PB＝AB）。`,ops:[arcAt(A,d,ang(A,P)),arcAt(B,d,ang(B,P)),P_(P,nP||'P')]},
+  {text:`A,P,Bを結ぶと正三角形ができます。正三角形の1つの内角は60°です。∠PAB＝60°。`,ops:[L_(A,P,'seg'),L_(B,P,'seg')]}]}}
+function circle3(A,B,C,nA,nB,nC){const p1=perpBis(A,B,nA,nB,['U','V']),p2=perpBis(B,C,nB,nC,['U′','V′']);
+ const O=llInt(p1.X,p1.Y,p2.X,p2.Y).pt,r=dist(O,A);
+ return {O,r,steps:[...p1.steps,...p2.steps,{text:`2本の垂直二等分線の交点が中心Oです。OA（＝OB＝OC）を半径にして円をかきます。`,ops:[P_(O,'O'),C_(O,r)]}]}}
+/* goals */
+const gLine=(thru,perp,msg,seg)=>({t:'line',thru,perp,msg,seg});
+const gCircle=(c,r,msg)=>({t:'circle',c,r,msg});
+const gAcute=(A,B,deg,msg)=>({t:'acute',A,B,deg,msg});
+const gArcs=(P,n,msg)=>({t:'arcs',P,n,msg});
+const gAns=(val,msg)=>({t:'ans',val,msg});
+const SECS=[{id:'angle',name:'① 角の作図'},{id:'circle',name:'② 円の作図'},{id:'fold',name:'③ 折り目の作図'},{id:'short',name:'④ 最短距離'},{id:'sym',name:'⑤ 対称移動・回転移動'}];
+const PROBS=[];
+function def(o){PROBS.push(o)}
+function perpThru(P,A,B,np,s,rad,hf,nm){s=s||'';const F=foot(P,A,B),d=dist(P,F),r=d+(rad||30);const t=Math.sqrt(r*r-d*d),u=unit(sub(B,A));
+ const X=add(F,mul(u,t)),Y=add(F,mul(u,-t));
+ const st1={text:`${np}を中心に、直線と2か所で交わる弧をかき、交点をX${s}・Y${s}とします。`,ops:[arcAt(P,r,ang(P,X)),arcAt(P,r,ang(P,Y)),P_(X,'X'+s),P_(Y,'Y'+s)]};
+ const pb=perpBis(X,Y,'X'+s,'Y'+s,nm||['',''],null,55,hf);
+ pb.steps[2]={...pb.steps[2],text:`交わった2点を結びます。これが${np}を通る垂線です。`};
+ return {steps:[st1,...pb.steps],X:pb.X,Y:pb.Y,X0:X,Y0:Y,line:pb.line,F}}
+/* ===== ① 角の作図 ===== */
+function angProb(id,kind,title,deg,A,B){
+ def({id,sec:'angle',kind,title,text:`線分ABを使って${deg}°の角を作図しなさい。`,pts:{A,B},objs:[{t:'seg',p:A,q:B}],
+  build(){let steps,goals=[gAcute(A,B,deg,`${deg}°の角（ABと${deg}°で交わる直線）`)];
+   if(deg===90){const pb=perpBis(A,B,'A','B',['X','Y']);steps=pb.steps;steps[2].text='交わった2点を結びます。ABと垂直に交わる直線ができ、90°の角ができます。（ほかにも、点Pをとって垂線をひく方法もあります）'}
+   else if(deg===45){const pb=perpBis(A,B,'A','B',['X','Y']);const Xu=pb.X[1]<pb.Y[1]?pb.X:pb.Y;
+    pb.steps[2].text='2点を結びます。ABとの交点をPとします。∠CPB＝90°。';pb.steps[2].ops.push(P_(pb.M,'P'));
+    const bs=bisectSt(pb.M,B,Xu,'P','C');steps=[...pb.steps,...bs.steps];bs.steps[2].text='PとCを結びます。90°の二等分線なので、∠CPB＝45°です。'}
+   else if(deg===60){steps=equilat(A,B).steps}
+   else{const eq=equilat(A,B),bs=bisectSt(A,B,eq.P,'A','Q');bs.steps[2].text='AとQを結びます。60°の二等分線なので、∠QAB＝30°です。';steps=[...eq.steps,...bs.steps]}
+   return {steps,goals}}})}
+angProb('a-e1','ex','例題1　90°の角',90,[120,230],[520,230]);
+angProb('a-e2','ex','例題2　45°の角',45,[120,230],[520,230]);
+angProb('a-e3','ex','例題3　60°の角',60,[190,320],[440,320]);
+angProb('a-e4','ex','例題4　30°の角',30,[190,320],[440,320]);
+angProb('a-p1','pr','練習(1)　90°の角',90,[110,260],[520,200]);
+angProb('a-p2','pr','練習(2)　45°の角',45,[110,260],[520,200]);
+angProb('a-p3','pr','練習(3)　60°の角',60,[170,340],[430,300]);
+angProb('a-p4','pr','練習(4)　30°の角',30,[170,340],[430,300]);
+(function(){const O=[320,310],A=[80,310],B=[560,310],C=[430,100];
+ def({id:'a-p5',sec:'angle',kind:'pr',title:'練習(5)　角の二等分線と∠POQ',text:'∠AOCの二等分線OP、および∠BOCの二等分線OQをそれぞれかきなさい。また、∠POQの大きさは何度ですか。',
+  pts:{A,B,C,O},objs:[{t:'seg',p:A,q:B},{t:'ray',p:O,q:C}],ans:{label:'∠POQ＝',unit:'°'},
+  build(){const b1=bisectSt(O,A,C,'O','P'),b2=bisectSt(O,C,B,'O','Q','₂');
+   const fin={text:'∠AOP＝∠POC、∠COQ＝∠QOB で、4つの角を合わせると180°。だから ∠POC＋∠COQ＝90°。答えは 90°。',ops:[]};
+   return {steps:[...b1.steps,...b2.steps,fin],goals:[gLine([O,b1.U],null,'∠AOCの二等分線OP'),gLine([O,b2.U],null,'∠BOCの二等分線OQ'),gAns('90','∠POQの大きさ')]}}})})();
+/* ===== ② 円の作図 ===== */
+def({id:'c-e1',sec:'circle',kind:'ex',title:'例題(1)　3点を通る円',text:'3点A，B，Cを通る円Oを作図しなさい。（ヒント：半径OA＝OB＝OC。Oは垂直二等分線の交点）',
+ pts:{A:[150,110],B:[130,290],C:[430,260]},objs:[],
+ build(){const A=[150,110],B=[130,290],C=[430,260],c=circle3(A,B,C,'A','B','C');
+  return {steps:c.steps,goals:[gLine([mid(A,B)],[A,B],'ABの垂直二等分線'),gLine([mid(B,C)],[B,C],'BCの垂直二等分線'),gCircle(c.O,c.r,'3点を通る円')]}}});
+(function(){const R=[90,330],D=[590,330],C=[130,330],P=[330,330],B=[420,60],A=add(R,mul(sub(B,R),0.25));
+ def({id:'c-e2',sec:'circle',kind:'ex',title:'例題(2)　直線に接する円',text:'線分ABに接し、線分CD上の点Pを接点とする円を作図しなさい。（OP⊥CDとなる。ABとCDを延長して∠BRDの二等分線をかく）',
+  pts:{A,B,C,D,P,R},objs:[{t:'seg',p:R,q:B},{t:'seg',p:R,q:D}],
+  build(){const pp=perpThru(P,C,D,'P'),bs=bisectSt(R,D,B,'R','O');const O=llInt(pp.X,pp.Y,R,bs.U).pt,r=dist(O,pp.F);
+   return {steps:[...pp.steps,...bs.steps,{text:'①の垂線と②の二等分線の交点が円の中心Oです。OPを半径にして円をかきます。',ops:[P_(O,'O'),C_(O,r)]}],
+    goals:[gLine([P],[C,D],'点Pを通るCDの垂線'),gLine([R,O],null,'∠BRDの二等分線'),gCircle(O,r,'接する円')]}}})})();
+def({id:'c-p1',sec:'circle',kind:'pr',title:'練習(1)　3点を通る円',text:'3点A，B，Cを通る円を作図しなさい。',pts:{A:[250,90],B:[140,230],C:[440,280]},objs:[],
+ build(){const A=[250,90],B=[140,230],C=[440,280],c=circle3(A,B,C,'A','B','C');
+  return {steps:c.steps,goals:[gLine([mid(A,B)],[A,B],'ABの垂直二等分線'),gLine([mid(B,C)],[B,C],'BCの垂直二等分線'),gCircle(c.O,c.r,'3点を通る円')]}}});
+(function(){const O=[320,200],R=150,pp=a=>pol(O,R,a*D2R);const A=pp(250),B=pp(170),C=pp(75),D=pp(10);
+ def({id:'c-p2',sec:'circle',kind:'pr',title:'練習(2)　4点を通る円',text:'4点A，B，C，Dを通る円を作図しなさい。（2本の弦の垂直二等分線の交点が中心）',pts:{A,B,C,D},objs:[],
+  build(){const p1=perpBis(A,B,'A','B',['U','V']),p2=perpBis(C,D,'C','D',['U′','V′']);
+   return {steps:[...p1.steps,...p2.steps,{text:'2本の垂直二等分線の交点が中心Oです。OAを半径にして円をかくと、B，C，Dも通ります。',ops:[P_(O,'O'),C_(O,R)]}],
+    goals:[gLine([mid(A,B)],[A,B],'ABの垂直二等分線'),gLine([mid(C,D)],[C,D],'CDの垂直二等分線'),gCircle(O,R,'4点を通る円')]}}})})();
+(function(){const l1=[40,200],l2=[600,200],A=[200,90],B=[380,170];
+ def({id:'c-p3',sec:'circle',kind:'pr',title:'練習(3)　中心が直線上の円',text:'中心Oが直線l上にあり、2点A，Bを通る円Oを作図しなさい。',pts:{A,B},objs:[{t:'line',p:l1,q:l2,name:'l'}],
+  build(){const pb=perpBis(A,B,'A','B',['X','Y']),O=llInt(pb.X,pb.Y,l1,l2).pt,r=dist(O,A);
+   return {steps:[...pb.steps,{text:'垂直二等分線と直線lの交点がOです（OA＝OBで、Oはl上）。OAを半径にして円をかきます。',ops:[P_(O,'O'),C_(O,r)]}],
+    goals:[gLine([mid(A,B)],[A,B],'ABの垂直二等分線'),gCircle(O,r,'A，Bを通る円')]}}})})();
+function tanAt(id,title,Oc,R,deg){const O=Oc,P=pol(O,R,deg*D2R);
+ def({id,sec:'circle',kind:'pr',title,text:'円Oの周上の点Pを通る、円Oの接線を作図しなさい。（接線は半径OPに垂直）',pts:{O,P},objs:[{t:'circ',c:O,r:R}],
+  build(){const pp=perpThru(P,P,O,'P');pp.steps[3].text='2点を結びます。点Pを通り、直線POに垂直な直線＝接線です。';
+   return {steps:pp.steps,goals:[gLine([P],[P,O],'点Pを通りOPに垂直な直線（接線）')]}}})}
+tanAt('c-p4','練習(4)　円の接線',[320,200],130,-30);
+(function(){const O=[300,215],R=105,l1=[40,320],l2=[600,320],A=[300,320],B=pol(O,R,-20*D2R);
+ def({id:'c-p5',sec:'circle',kind:'pr',title:'練習(5)　点Aで直線lに接する円',text:'点Aで直線lに接し、点Bを通る円Oを作図しなさい。',pts:{A,B},objs:[{t:'line',p:l1,q:l2,name:'l'}],
+  build(){const pp=perpThru(A,l1,l2,'A'),pb=perpBis(A,B,'A','B',['U','V']);
+   return {steps:[...pp.steps,...pb.steps,{text:'点Aを通る垂線と、ABの垂直二等分線の交点がOです。OAを半径にして円をかきます。',ops:[P_(O,'O'),C_(O,R)]}],
+    goals:[gLine([A],[l1,l2],'点Aを通るlの垂線'),gLine([mid(A,B)],[A,B],'ABの垂直二等分線'),gCircle(O,R,'A，Bを通りAでlに接する円')]}}})})();
+(function(){const O=[80,330],u=[Math.cos(50*D2R),-Math.sin(50*D2R)],X=[600,330],Y=add(O,mul(u,330)),A=[480,330],B=add(O,mul(u,250));
+ def({id:'c-p6',sec:'circle',kind:'pr',title:'練習(6)　2本の半直線に接する円',text:'中心が線分AB上にあり、半直線OX，OYに接する円を作図しなさい。（∠XOYの二等分線とABの交点が中心）',pts:{O,X,Y,A,B},
+  objs:[{t:'ray',p:O,q:X},{t:'ray',p:O,q:Y},{t:'seg',p:A,q:B}],
+  build(){const bs=bisectSt(O,X,Y,'O','U'),P=llInt(O,bs.U,A,B).pt,pp=perpThru(P,O,X,'P','₂'),r=dist(P,pp.F);
+   return {steps:[...bs.steps,{text:'二等分線とABの交点をPとします。Pが円の中心です。',ops:[P_(P,'P')]},...pp.steps,{text:'PからOXへの垂線の足Qまでの長さPQを半径にして円をかきます。',ops:[P_(pp.F,'Q'),C_(P,r)]}],
+    goals:[gLine([O,bs.U],null,'∠XOYの二等分線'),gCircle(P,r,'OX，OYに接する円')]}}})})();
+tanAt('c-p7','練習(7)　接点が周上の接線',[300,210],140,200);
+(function(){const O=[90,350],X=[600,350],Y=[400,40],P=[250,190];
+ def({id:'c-p8',sec:'circle',kind:'pr',title:'練習(8)　2辺に接する円',text:'∠XOYと辺OY上の点Pがあります。点Pで辺OYに接する円のうち、辺OXにも接する円を作図しなさい。',pts:{O,X,Y,P},objs:[{t:'ray',p:O,q:X},{t:'ray',p:O,q:Y}],
+  build(){const pp=perpThru(P,O,Y,'P'),bs=bisectSt(O,X,Y,'O','U','₂'),C=llInt(pp.X,pp.Y,O,bs.U).pt,r=dist(C,P);
+   return {steps:[...pp.steps,...bs.steps,{text:'Pを通る垂線と、∠XOYの二等分線の交点が中心Cです。CPを半径にして円をかきます。',ops:[P_(C,'C'),C_(C,r)]}],
+    goals:[gLine([P],[O,Y],'点Pを通るOYの垂線'),gLine([O,bs.U],null,'∠XOYの二等分線'),gCircle(C,r,'OY，OXに接する円')]}}})})();
+/* ===== ③ 折り目の作図 ===== */
+function foldRect(id,kind,title,A,Dd,B,C){
+ def({id,sec:'fold',kind,title,text:'長方形ABCDを、頂点Bが頂点Dに重なるように折ります。折り目を作図しなさい。',pts:{A,B,C,D:Dd},objs:[{t:'poly',pts:[A,Dd,C,B]}],
+  build(){const pb=perpBis(B,Dd,'B','D',['X','Y']);
+   return {steps:[{text:'BとDが重なるように折るので、折り目は線分BDの垂直二等分線になります。まずBとDを点線で結んでみます。',ops:[L_(B,Dd,'dash')]},...pb.steps],
+    goals:[gLine([pb.M],[B,Dd],'BDの垂直二等分線（折り目）')]}}})}
+foldRect('f-e1','ex','例題　長方形の折り目',[140,100],[500,100],[140,290],[500,290]);
+foldRect('f-p1','pr','練習(1)　長方形の折り目',[110,90],[540,90],[110,290],[540,290]);
+(function(){const A=[320,50],B=[120,330],C=[520,330];
+ def({id:'f-p2',sec:'fold',kind:'pr',title:'練習(2)　三角形の折り目',text:'△ABCの頂点Bが頂点Aに重なるように折ります。折り目を作図しなさい。',pts:{A,B,C},objs:[{t:'poly',pts:[A,B,C]}],
+  build(){const pb=perpBis(A,B,'A','B',['X','Y']);
+   return {steps:[{text:'AとBが重なるように折るので、折り目は線分ABの垂直二等分線です。',ops:[L_(A,B,'dash')]},...pb.steps],goals:[gLine([pb.M],[A,B],'ABの垂直二等分線（折り目）')]}}})})();
+/* ===== ④ 最短距離 ===== */
+function shortProb(id,kind,title,l1,l2,A,B){
+ def({id,sec:'short',kind,title,text:'直線l上に、AP＋PBが最短となる点Pを作図しなさい。（lについてAと対称な点A′をとる）',pts:{A,B},objs:[{t:'line',p:l1,q:l2,name:'l'}],segOnly:true,
+  build(){const rf=reflectSt(A,l1,l2,'A','A′'),P=llInt(rf.Q,B,l1,l2).pt;
+   return {steps:[{text:'点Pの位置で AP＋PB の長さは変わります。lについて対称な点A′をとると、PA＝PA′ になるので、AP＋PB＝A′P＋PB と考えられます。',ops:[]},...rf.steps,
+    {text:'A′とBを結びます。A′、P、Bが一直線になるとき最短です。lとの交点がPです。',ops:[L_(rf.Q,B,'seg'),P_(P,'P')]}],
+    goals:[gArcs(rf.Q,2,'Aと対称な点A′'),gLine([rf.Q,B],null,'A′とBを結ぶ線分',true)]}}})}
+shortProb('s-e1','ex','例題　AP＋PBが最短',[40,250],[600,250],[170,150],[470,70]);
+(function(){const G=(x,y)=>[218+22*x,206-22*y],A=G(-4,4),B=G(11,6),Ap=G(-4,-4),P=G(2,0);
+ def({id:'s-p1',sec:'short',kind:'pr',title:'練習(1)　座標でPを求める',text:'2点A(−4，4)，B(11，6)と、x軸上を動く点Pがあります。AP＋BPが最も短くなるときの点Pの座標を求めなさい。（方眼の交点に合わせて線をひけます）',
+  pts:{A,B},grid:{G},objs:[{t:'line',p:G(-9,0),q:G(15,0),name:'l'}],segOnly:true,ans:{label:'Pの座標＝ (x，y)＝',unit:'',ph:'例：1,2'},
+  build(){return {steps:[{text:'x軸について、A(−4，4)と対称な点A′をとります。A′の座標は(−4，−4)です。',ops:[L_(A,Ap,'dash'),P_(Ap,'A′(−4,−4)')]},
+   {text:'A′とBを結びます。この線とx軸の交点がPです。',ops:[L_(Ap,B,'seg')]},
+   {text:'A′(−4，−4)からB(11，6)へは、右に15、上に10。x軸（y＝0）に届くには上に4 → 右に6。よってP(2，0)。',ops:[P_(P,'P(2,0)')]}],
+   goals:[gLine([Ap,B],null,'A′(−4，−4)とBを結ぶ',true),gAns('2,0','Pの座標')]}}})})();
+shortProb('s-p2','pr','練習(2)　斜めの直線l',[50,310],[590,210],[170,200],[480,100]);
+/* ===== ⑤ 対称移動・回転移動 ===== */
+const ax=(p,deg,len)=>[p,pol(p,len||100,deg*D2R)];
+function reflProb(id,kind,title,text,l1,l2,P){
+ def({id,sec:'sym',kind,title,text,pts:{P},objs:[{t:'line',p:l1,q:l2,name:'l'}],
+  build(){const rf=reflectSt(P,l1,l2,'P','Q');return {steps:rf.steps,goals:[gArcs(rf.Q,2,'Pと対称な点Q')]}}})}
+reflProb('y-e0','ex','例題　対称な点','点Pと直線lについて対称な点Qを作図しなさい。',[240,30],[320,380],[110,280]);
+reflProb('y-p1','pr','練習(1)　対称な点','点Pと直線lについて対称な点Qを作図しなさい。',[60,330],[580,90],[420,330]);
+(function(){const T=[320,60],U=[450,170],Wt=[400,295],Z=[320,335],l1=[320,10],l2=[320,390];
+ def({id:'y-p2',sec:'sym',kind:'pr',title:'練習(2)　線対称な図形',text:'直線lを対称の軸とする、線対称な図形を完成させなさい。（頂点U，Wと対称な点U′，W′を作図して結ぶ）',pts:{T,U,W:Wt,Z},
+  objs:[{t:'line',p:l1,q:l2,name:'l'},{t:'poly',pts:[T,U,Wt,Z],open:true}],segOnly:true,
+  build(){const ru=reflectSt(U,l1,l2,'U','U′'),rw=reflectSt(Wt,l1,l2,'W','W′','₂');
+   return {steps:[...ru.steps,...rw.steps,{text:'T、U′、W′、Zを順に定規で結びます。',ops:[L_(T,ru.Q),L_(ru.Q,rw.Q),L_(rw.Q,Z)]}],
+    goals:[gArcs(ru.Q,2,'Uと対称な点U′'),gArcs(rw.Q,2,'Wと対称な点W′'),gLine([T,ru.Q],null,'T–U′',true),gLine([ru.Q,rw.Q],null,'U′–W′',true),gLine([rw.Q,Z],null,'W′–Z',true)]}}})})();
+(function(){const A=[320,70],B=[110,200],C=[300,330],Dd=[470,250],E=[510,140];
+ def({id:'y-p3',sec:'sym',kind:'pr',title:'練習(3)　折り返した図形',text:'五角形ABCDEの紙があります。四角形ACDEの部分を、線分ACを折り目として折ったときの状態を作図しなさい。',pts:{A,B,C,D:Dd,E},
+  objs:[{t:'poly',pts:[A,B,C,Dd,E]},{t:'seg',p:A,q:C}],segOnly:true,
+  build(){const re=reflectSt(E,A,C,'E','E′'),rd=reflectSt(Dd,A,C,'D','D′','₂');
+   return {steps:[...re.steps,...rd.steps,{text:'A、E′、D′、Cを順に結びます。',ops:[L_(A,re.Q),L_(re.Q,rd.Q),L_(rd.Q,C)]}],
+    goals:[gArcs(re.Q,2,'Eと対称な点E′'),gArcs(rd.Q,2,'Dと対称な点D′'),gLine([A,re.Q],null,'A–E′',true),gLine([re.Q,rd.Q],null,'E′–D′',true),gLine([rd.Q,C],null,'D′–C',true)]}}})})();
+function axisProb(id,kind,title,text,objsF,ptsF,pairs){
+ def({id,sec:'sym',kind,title,text,pts:ptsF.pts,objs:ptsF.objs,
+  build(){const [A,P]=pairs,pb=perpBis(A,P,'A','P',['X','Y']);
+   pb.steps[2].text='2点を結びます。これが対称の軸です（対応する2点を結ぶ線分の垂直二等分線）。';
+   return {steps:[{text:'対称の軸は、対応する2点を結ぶ線分の垂直二等分線です。対応する点AとPを点線で結びます。',ops:[L_(A,P,'dash')]},...pb.steps],
+    goals:[gLine([pb.M],[A,P],'対称の軸')]}}})}
+(function(){const L=[330,200],q=pol(L,100,100*D2R),A=[130,80],B=[110,300],P=refl(A,L,q),Q=refl(B,L,q);
+ axisProb('y-e1','ex','例題1　対称の軸','線分PQは、線分ABを対称移動したものです。対称の軸を作図しなさい。',0,{pts:{A,B,P,Q},objs:[{t:'seg',p:A,q:B},{t:'seg',p:P,q:Q}]},[A,P])})();
+(function(){const Z=[330,200],A=[200,265],B=[120,170],C=[255,115],rp=p=>[2*Z[0]-p[0],2*Z[1]-p[1]],A2=rp(A),B2=rp(B),C2=rp(C);
+ def({id:'y-e2',sec:'sym',kind:'ex',title:'例題2　180°回転移動',text:'△A′B′C′は、△ABCを180°回転移動した図です。回転の中心を作図しなさい。',pts:{A,B,C,'A′':A2,'B′':B2,'C′':C2},
+  objs:[{t:'poly',pts:[A,B,C]},{t:'poly',pts:[A2,B2,C2]}],segOnly:true,
+  build(){return {steps:[{text:'180°回転では、対応する点どうしを結ぶ線分は、すべて回転の中心を通ります。AとA′を結びます。',ops:[L_(A,A2)]},
+   {text:'CとC′も結びます。2本の線の交点が回転の中心Oです（O は AA′、CC′ それぞれの真ん中）。',ops:[L_(C,C2),P_(Z,'O')]}],
+   goals:[gLine([A,A2],null,'A–A′',true),gLine([C,C2],null,'C–C′',true)]}}})})();
+function rotProb(id,kind,title,text,O,deg,tri,n1,n2){
+ n1=n1||['A','B','C'];n2=n2||['A′','B′','C′'];
+ const T2=tri.map(p=>rotP(p,O,deg*D2R)),pts={};
+ tri.forEach((p,i)=>pts[n1[i]]=p);T2.forEach((p,i)=>pts[n2[i]]=p);
+ const pairs=tri.map((p,i)=>[p,T2[i],n1[i],n2[i]]);
+ const o=tri.length===2?[{t:'seg',p:tri[0],q:tri[1]},{t:'seg',p:T2[0],q:T2[1]}]:[{t:'poly',pts:tri},{t:'poly',pts:T2}];
+ def({id,sec:'sym',kind,title,text,pts,objs:o,
+  build(){const p1=perpBis(pairs[0][0],pairs[0][1],pairs[0][2],pairs[0][3],['',''],null,65),p2=perpBis(pairs[1][0],pairs[1][1],pairs[1][2],pairs[1][3],['',''],null,65);
+   return {steps:[...p1.steps,...p2.steps,{text:'2本の垂直二等分線の交点が回転の中心Oです（OA＝OA′、OB＝OB′ だから）。',ops:[P_(O,'O')]}],
+    goals:[gLine([mid(pairs[0][0],pairs[0][1])],[pairs[0][0],pairs[0][1]],`${pairs[0][2]}${pairs[0][3]}の垂直二等分線`),gLine([mid(pairs[1][0],pairs[1][1])],[pairs[1][0],pairs[1][1]],`${pairs[1][2]}${pairs[1][3]}の垂直二等分線`)]}}})}
+rotProb('y-e3','ex','例題3　回転の中心','△A′B′C′は、△ABCをある角度回転させた図です。回転の中心Oを作図して求めなさい。（対応する2点から等距離）',[330,200],70,[[130,230],[190,310],[260,215]]);
+(function(){const L=[320,200],q=pol(L,100,95*D2R),T=[[90,120],[170,300],[235,160]],T2=T.map(p=>refl(p,L,q));
+ axisProb('y-p1b','pr','練習(1)　対称の軸','右の図形は、左の図形を対称移動したものです。対称の軸を作図しなさい。',0,
+  {pts:{A:T[0],B:T[1],C:T[2],'A′':T2[0],'B′':T2[1],'C′':T2[2]},objs:[{t:'poly',pts:T},{t:'poly',pts:T2}]},[T[0],T2[0]])})();
+(function(){const C1=[160,250],C2=[440,150],r=65;
+ def({id:'y-p2b',sec:'sym',kind:'pr',title:'練習(2)　2つの円と対称の軸',text:'右の円は、左の円を対称移動したものです。対称の軸を作図しなさい。（中心どうしを結ぶ線分の垂直二等分線）',pts:{'_1':C1,'_2':C2},
+  objs:[{t:'circ',c:C1,r},{t:'circ',c:C2,r}],
+  build(){const pb=perpBis(C1,C2,'円の中心O₁','円の中心O₂',['X','Y']);pb.steps[2].text='2点を結びます。これが対称の軸です。';
+   return {steps:[{text:'2つの円の中心を点線で結びます。対称の軸は、この線分の垂直二等分線です。',ops:[L_(C1,C2,'dash')]},...pb.steps],goals:[gLine([pb.M],[C1,C2],'対称の軸')]}}})})();
+rotProb('y-p3b','pr','練習(3)　線分の回転の中心','線分PQは、線分ABを回転移動したものです。回転の中心Oを作図しなさい。（A→P、B→Q）',[330,215],100,[[140,150],[230,280]],['A','B'],['P','Q']);
+rotProb('y-p4b','pr','練習(4)　三角形の回転の中心','△PQRは、△ABCを回転移動したものです。回転の中心Oを作図しなさい。',[330,200],120,[[120,190],[170,300],[270,210]],['A','B','C'],['P','Q','R']);
+/* ===== ⓪ 基本の4パターン（なぜそうなる？＝ひし形） ===== */
+const _base=PROBS.length;
+const eqT=(p,q,n)=>({k:'eq',p,q,n}),rtM=(at,d1,d2)=>({k:'rt',at,d1:unit(d1),d2:unit(d2)});
+const WHYTXT='ひし形の対角線は、垂直に交わり、互いの中点で交わります。';
+function mkBis(O,A,B){const bs=bisectSt(O,A,B,'O','U','',true),S=bs.S,T=bs.T,U=bs.U,N=mid(S,T);
+ return {steps:bs.steps,goals:[gLine([O,U],null,'∠AOBの二等分線（OとUを通る直線）')],
+  why:[{text:'【なぜ？①】O・S・U・T を結んでみます。OS・OT・SU・TU はぜんぶコンパスの幅（同じ長さ）なので、4つの辺が等しい「ひし形」になります。',ops:[{k:'poly',pts:[O,S,U,T]},eqT(O,S,1),eqT(O,T,1),eqT(S,U,1),eqT(T,U,1)]},
+   {text:`【なぜ？②】${WHYTXT}だから ST と OU は垂直で、Nは両方の中点。△OST は OS＝OT の二等辺三角形で、頂点Oから底辺の中点Nへひいた OU は、∠SOT を2つに等しく分けます。`,ops:[L_(S,T,'dash'),rtM(N,sub(U,O),sub(S,N)),eqT(S,N,2),eqT(N,T,2),eqT(O,N,3),eqT(N,U,3)]}]}}
+function mkPB(A,B){const pb=perpBis(A,B,'A','B',['X','Y']),X=pb.X,Y=pb.Y,M=pb.M;
+ return {steps:pb.steps,goals:[gLine([M],[A,B],'ABの垂直二等分線（ABと垂直に、真ん中を通る直線）')],
+  why:[{text:'【なぜ？①】A・X・B・Y を結んでみます。AX・XB・BY・YA はぜんぶコンパスの幅（同じ長さ）なので、4つの辺が等しい「ひし形」になります。',ops:[{k:'poly',pts:[A,X,B,Y]},eqT(A,X,1),eqT(X,B,1),eqT(B,Y,1),eqT(Y,A,1)]},
+   {text:`【なぜ？②】${WHYTXT}だから XY は AB と垂直で、AB の中点M（AM＝MB）を通ります。つまり XY は AB の垂直二等分線です。`,ops:[rtM(M,sub(B,A),sub(X,M)),eqT(A,M,2),eqT(M,B,2),eqT(X,M,3),eqT(M,Y,3)]}]}}
+function mkPerpP(P,l1,l2){const rf=reflectSt(P,l1,l2,'P','Q'),X=rf.X,Y=rf.Y,Q=rf.Q,F=rf.F;
+ const st=[...rf.steps,{text:'P と Q を定規で結びます。これが、点Pから直線ℓにおろした垂線です。',ops:[L_(P,Q,'line')]}];
+ return {steps:st,goals:[gLine([P],[l1,l2],'点Pを通ってℓに垂直な直線（垂線）')],
+  why:[{text:'【なぜ？①】P・X・Q・Y を結んでみます。PX・XQ・QY・YP はぜんぶ同じ長さ（コンパスの幅）なので、「ひし形」になります。',ops:[{k:'poly',pts:[P,X,Q,Y]},eqT(P,X,1),eqT(X,Q,1),eqT(Q,Y,1),eqT(Y,P,1)]},
+   {text:`【なぜ？②】${WHYTXT}だから PQ は XY（＝直線ℓ）と垂直です。足の点Hは、PQ・XY どちらの中点でもあります。`,ops:[rtM(F,sub(Q,P),sub(Y,X)),eqT(P,F,2),eqT(F,Q,2),eqT(X,F,3),eqT(F,Y,3)]}]}}
+function mkPerpOn(P,l1,l2){const pp=perpThru(P,l1,l2,'P','',60,95,['U','V']),X=pp.X0,Y=pp.Y0,U=pp.X,V=pp.Y;
+ return {steps:pp.steps,goals:[gLine([P],[l1,l2],'点Pを通ってℓに垂直な直線')],
+  why:[{text:'【なぜ？①】X・U・Y・V を結んでみます。XU・UY・YV・VX はぜんぶ同じ長さ（コンパスの幅）なので、「ひし形」になります。',ops:[{k:'poly',pts:[X,U,Y,V]},eqT(X,U,1),eqT(U,Y,1),eqT(Y,V,1),eqT(V,X,1)]},
+   {text:`【なぜ？②】${WHYTXT}Pは XY の中点（PX＝PY）なので、UV は P を通り、XY（＝直線ℓ）と垂直になります。`,ops:[rtM(P,sub(U,P),sub(Y,P)),eqT(X,P,2),eqT(P,Y,2),eqT(U,P,3),eqT(P,V,3)]}]}}
+function bdef(id,kind,title,text,pts,objs,mk,extra){def({id,sec:'basic',kind,title,text,pts,objs,...(extra||{}),build(){const r=mk();return {steps:kind==='ex'?[...r.steps,...r.why]:r.steps,goals:r.goals}}})}
+const lineObj=(a,b)=>({t:'line',p:a,q:b,name:'ℓ'});
+/* パターン1 角の二等分線 */
+(function(){const O=[130,150],A=[560,110],B=[250,370];
+ bdef('b-1','ex','基本① 角の二等分線','∠AOBの二等分線を作図しなさい。（コンパスの動きと「なぜそうなるか」を見ましょう）',{O,A,B},[{t:'ray',p:O,q:A},{t:'ray',p:O,q:B}],()=>mkBis(O,A,B))})();
+(function(){const O=[110,200],A=[430,50],B=[520,300];
+ bdef('b-1a','pr','練習① (1)','∠AOBの二等分線を、定規とコンパスで作図しなさい。',{O,A,B},[{t:'ray',p:O,q:A},{t:'ray',p:O,q:B}],()=>mkBis(O,A,B))})();
+(function(){const O=[310,330],A=[150,90],B=[560,325];
+ bdef('b-1b','pr','練習① (2)','∠AOBの二等分線を、定規とコンパスで作図しなさい。（角が大きいときも同じ方法です）',{O,A,B},[{t:'ray',p:O,q:A},{t:'ray',p:O,q:B}],()=>mkBis(O,A,B))})();
+/* パターン2 垂直二等分線 */
+(function(){const A=[170,200],B=[470,200];
+ bdef('b-2','ex','基本② 垂直二等分線','線分ABの垂直二等分線を作図しなさい。（横の線分の場合）',{A,B},[{t:'seg',p:A,q:B}],()=>mkPB(A,B))})();
+(function(){const A=[190,320],B=[470,90];
+ bdef('b-2a','pr','練習② (1)','線分ABの垂直二等分線を、定規とコンパスで作図しなさい。',{A,B},[{t:'seg',p:A,q:B}],()=>mkPB(A,B))})();
+(function(){const A=[120,150],B=[530,260];
+ bdef('b-2b','pr','練習② (2)','線分ABの垂直二等分線を、定規とコンパスで作図しなさい。',{A,B},[{t:'seg',p:A,q:B}],()=>mkPB(A,B))})();
+/* パターン3 点Pから垂線 */
+(function(){const l1=[40,230],l2=[600,230],P=[280,100];
+ bdef('b-3','ex','基本③ 点Pから垂線','点Pから直線ℓに垂線をおろしなさい。',{P},[lineObj(l1,l2)],()=>mkPerpP(P,l1,l2),{segOnly:false})})();
+(function(){const l1=[40,250],l2=[600,170],P=[480,60];
+ bdef('b-3a','pr','練習③ (1)','点Pから直線ℓに垂線をおろしなさい。',{P},[lineObj(l1,l2)],()=>mkPerpP(P,l1,l2))})();
+(function(){const l1=[40,260],l2=[600,230],P=[350,110];
+ bdef('b-3b','pr','練習③ (2)','点Pから直線ℓに垂線をおろしなさい。',{P},[lineObj(l1,l2)],()=>mkPerpP(P,l1,l2))})();
+/* パターン4 直線上の点Pを通る垂線 */
+(function(){const l1=[40,250],l2=[600,250],P=[320,250];
+ bdef('b-4','ex','基本④ 直線上の点Pを通る垂線','直線ℓ上の点Pを通り、直線ℓに垂直な直線を作図しなさい。',{P},[lineObj(l1,l2)],()=>mkPerpOn(P,l1,l2))})();
+(function(){const l1=[40,240],l2=[600,240],P=[130,240];
+ bdef('b-4a','pr','練習④ (1)','直線ℓ上の点Pを通り、直線ℓに垂直な直線を作図しなさい。',{P},[lineObj(l1,l2)],()=>mkPerpOn(P,l1,l2))})();
+(function(){const l1=[60,330],l2=[580,170],t=0.2,P=[l1[0]+(l2[0]-l1[0])*t,l1[1]+(l2[1]-l1[1])*t];
+ bdef('b-4b','pr','練習④ (2)','直線ℓ上の点Pを通り、直線ℓに垂直な直線を作図しなさい。',{P},[lineObj(l1,l2)],()=>mkPerpOn(P,l1,l2))})();
+def({id:'b-sum',sec:'basic',kind:'sum',title:'まとめ　重要ポイント',text:'4つの作図は、ぜんぶ同じ考え方です。4つが同時に動くので、くらべながら覚えましょう。',pts:{},objs:[]});
+const _added=PROBS.splice(_base);PROBS.unshift(..._added);
+SECS.unshift({id:'basic',name:'⓪ 基本の4パターン'});
+/* ===== engine part 1: rendering & animation ===== */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+function el(tag,at,parent){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+const COLS=['#e8590c','#1971c2','#2f9e44','#9c36b5','#c2255c','#0b7285'];
+const STU='#0b7285';
+function gridG(p){return p.grid.G}
+function drawGivenInto(p,gGrid,gGiven){
+ gGrid.innerHTML='';gGiven.innerHTML='';
+ if(p.grid){const G=gridG(p);
+  for(let x=-9;x<=15;x++){const a=G(x,-7),b=G(x,8);el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:x===0?'#555':'#dfe3e8','stroke-width':x===0?1.4:1},gGrid)}
+  for(let y=-7;y<=8;y++){const a=G(-9,y),b=G(15,y);el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:y===0?'#555':'#dfe3e8','stroke-width':y===0?1.4:1},gGrid)}
+  [[-5,0],[5,0],[10,0],[0,5],[0,-5]].forEach(([x,y])=>{const c=G(x,y);el('text',{x:c[0]+(y===0?-4:-14),y:c[1]+(y===0?16:4),'font-size':11,fill:'#666'},gGrid).textContent=(y===0?x:y)});
+  const o=G(0,0);el('text',{x:o[0]-14,y:o[1]+14,'font-size':11,fill:'#666'},gGrid).textContent='O';
+  const xe=G(14.6,0),ye=G(0,7.7);el('text',{x:xe[0],y:xe[1]-5,'font-size':12,fill:'#666'},gGrid).textContent='x';el('text',{x:ye[0]+5,y:ye[1],'font-size':12,fill:'#666'},gGrid).textContent='y'}
+ (p.objs||[]).forEach(o=>{const st={stroke:'#2b2f36','stroke-width':1.8,fill:'none','stroke-linecap':'round'};
+  if(o.t==='seg')el('line',{...st,x1:o.p[0],y1:o.p[1],x2:o.q[0],y2:o.q[1]},gGiven);
+  else if(o.t==='line'||o.t==='ray'){let c=clipLine(o.p,o.q),a=c[0],b=c[1];if(o.t==='ray'){const d=sub(o.q,o.p);const f=(sub(c[1],o.p)[0]*d[0]+sub(c[1],o.p)[1]*d[1])>0?c[1]:c[0];a=o.p;b=f}
+   el('line',{...st,x1:a[0],y1:a[1],x2:b[0],y2:b[1]},gGiven);if(o.name){const q=o.t==='line'?clipLine(o.p,o.q)[1]:b;const tt=el('text',{x:Math.min(q[0],W-18)-12,y:Math.min(Math.max(q[1],16),H-8)-8,'font-size':15,'font-style':'italic','font-weight':700,fill:'#111'},gGiven);tt.textContent=o.name}}
+  else if(o.t==='circ')el('circle',{...st,cx:o.c[0],cy:o.c[1],r:o.r},gGiven);
+  else if(o.t==='poly'){el('polyline',{...st,points:(o.open?o.pts:[...o.pts,o.pts[0]]).map(q=>q.join(',')).join(' '),'stroke-linejoin':'round'},gGiven)}});
+ const keys=Object.keys(p.pts),cen=keys.reduce((a,k)=>add(a,p.pts[k]),[0,0]).map(v=>v/keys.length);
+ keys.forEach(k=>{const q=p.pts[k];el('circle',{cx:q[0],cy:q[1],r:3.4,fill:'#111'},gGiven);if(k[0]==='_')return;
+  let v=unit(sub(q,cen));if(len(sub(q,cen))<1)v=[0,-1];const t=el('text',{x:q[0]+v[0]*14-5,y:q[1]+v[1]*14+5,'font-size':15,'font-weight':700,fill:'#111'},gGiven);t.textContent=k})}
+function opNew(op,col,g){
+ if(op.k==='arc')return el('path',{fill:'none',stroke:col,'stroke-width':2.6,'stroke-linecap':'round'},g);
+ if(op.k==='ln'){const e=el('line',{stroke:col,'stroke-width':2.6,'stroke-linecap':'round'},g);if(op.mode==='dash')e.setAttribute('stroke-dasharray','7 6');return e}
+ if(op.k==='poly')return el('path',{d:'M'+op.pts.map(q=>q.join(' ')).join('L')+'Z',fill:col,'fill-opacity':0,stroke:col,'stroke-width':2.6,'stroke-opacity':0,'stroke-linejoin':'round'},g);
+ if(op.k==='rt'){const s=14,a=op.at,p1=add(a,mul(op.d1,s)),p2=add(p1,mul(op.d2,s)),p3=add(a,mul(op.d2,s));return el('path',{d:`M${p1[0]} ${p1[1]}L${p2[0]} ${p2[1]}L${p3[0]} ${p3[1]}`,fill:'none',stroke:col,'stroke-width':2.6,opacity:0},g)}
+ if(op.k==='eq'){const gg=el('g',{opacity:0},g),m=mid(op.p,op.q),u=unit(sub(op.q,op.p)),nn=[-u[1],u[0]];for(let i=0;i<op.n;i++){const c=add(m,mul(u,(i-(op.n-1)/2)*7)),a=add(c,mul(nn,7)),b=add(c,mul(nn,-7));el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:col,'stroke-width':2.6,'stroke-linecap':'round'},gg)}return gg}
+ const gg=el('g',{opacity:0},g);el('circle',{cx:op.p[0],cy:op.p[1],r:4.6,fill:col,stroke:'#fff','stroke-width':1.2},gg);
+ if(op.n){const t=el('text',{x:op.p[0]+8,y:op.p[1]-8,'font-size':14,'font-weight':700,fill:col,stroke:'#fffdf8','stroke-width':3,'paint-order':'stroke'},gg);t.textContent=op.n}
+ return gg}
+function arcD(c,r,a0,sw){const n=Math.max(2,Math.ceil(Math.abs(sw)*r/5));let d='';for(let i=0;i<=n;i++){const q=pol(c,r,a0+sw*i/n);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}return d}
+function opSet(e,op,t){
+ if(op.k==='poly'){e.setAttribute('fill-opacity',0.2*t);e.setAttribute('stroke-opacity',t);return}
+ if(op.k==='arc'){e.setAttribute('d',arcD(op.c,op.r,op.a0,op.sw*t));return}
+ if(op.k==='ln'){let a=op.p,b=op.q;
+  if(op.mode==='line'){[a,b]=clipLine(op.p,op.q);if(dist(a,op.p)>dist(b,op.p)&&false)[a,b]=[b,a]}
+  else if(op.mode==='ray'){const c=clipLine(op.p,op.q),d=sub(op.q,op.p);a=op.p;b=(sub(c[1],op.p)[0]*d[0]+sub(c[1],op.p)[1]*d[1])>0?c[1]:c[0]}
+  e.setAttribute('x1',a[0]);e.setAttribute('y1',a[1]);e.setAttribute('x2',a[0]+(b[0]-a[0])*t);e.setAttribute('y2',a[1]+(b[1]-a[1])*t);return}
+ e.setAttribute('opacity',t)}
+function drawCompassIn(c,pen,col,grp){grp.innerHTML='';const r=dist(c,pen);if(r<2)return;const mx=mid(c,pen);let n=unit([-(pen[1]-c[1]),pen[0]-c[0]]);if(n[1]>0)n=[-n[0],-n[1]];
+ const Lg=Math.max(r*1.08,100),hh=Math.sqrt(Math.max(Lg*Lg-r*r/4,100)),Hh=add(mx,mul(n,hh));
+ el('line',{x1:c[0],y1:c[1],x2:Hh[0],y2:Hh[1],stroke:'#495057','stroke-width':3.2,'stroke-linecap':'round'},grp);
+ el('line',{x1:pen[0],y1:pen[1],x2:Hh[0],y2:Hh[1],stroke:col,'stroke-width':3.2,'stroke-linecap':'round'},grp);
+ const hd=add(Hh,mul(unit(sub(Hh,mx)),9));el('line',{x1:Hh[0],y1:Hh[1],x2:hd[0],y2:hd[1],stroke:'#343a40','stroke-width':5,'stroke-linecap':'round'},grp);
+ el('circle',{cx:Hh[0],cy:Hh[1],r:5.5,fill:'#adb5bd',stroke:'#343a40'},grp);
+ el('circle',{cx:c[0],cy:c[1],r:4.5,fill:'#343a40',stroke:'#fff'},grp);el('circle',{cx:pen[0],cy:pen[1],r:3.6,fill:col,stroke:'#fff'},grp)}
+/* ===== summary view: 4 patterns animate at the same time ===== */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let SUMON=false,SUMBUILT=false;const SUMCELLS=[];
+const SUMDEF=[
+ {id:'b-1',t:'① 角の二等分線',c:'#e8590c',r:'Oから弧 → S・T　／　S・Tから同じ幅の弧 → U　／　O–U'},
+ {id:'b-2',t:'② 垂直二等分線',c:'#1971c2',r:'A・Bから同じ幅の弧 → X・Y　／　X–Y'},
+ {id:'b-3',t:'③ 点Pから垂線',c:'#2f9e44',r:'Pから弧 → ℓ上にX・Y　／　X・Yから同じ幅の弧 → Q　／　P–Q'},
+ {id:'b-4',t:'④ ℓ上の点Pを通る垂線',c:'#9c36b5',r:'Pから弧 → X・Y　／　X・Yから同じ幅の弧 → U・V　／　U–V'}];
+function tween2(dur,fn,alive){return new Promise(res=>{const t0=performance.now();(function f(now){if(!alive()){res();return}const t=Math.min(1,(now-t0)/dur);fn(t<1?t*(2-t):1);if(t<1)requestAnimationFrame(f);else res()})(t0)})}
+async function playOps2(ops,g,col,cg,alive){
+ for(const op of ops){if(!alive())return;const e=opNew(op,col,g);
+  const dur=op.k==='arc'?Math.min(1600,500+Math.abs(op.sw)*op.r*5):op.k==='ln'?600:op.k==='poly'?800:240;
+  await tween2(dur,t=>{opSet(e,op,t);if(op.k==='arc')drawCompassIn(op.c,pol(op.c,op.r,op.a0+op.sw*t),col,cg)},alive);
+  if(op.k==='arc'){await tween2(100,()=>{},alive);cg.innerHTML=''}}
+ cg.innerHTML=''}
+function buildSumView(host){const v=host;
+ v.innerHTML=`<div class="sumtop"><h3>🔑 4つの作図は、ぜんぶ同じ考え方！</h3>
+ <div class="flow"><span>① コンパスの幅をそろえて弧をかく</span><i>→</i><span>② ひし形ができる</span><i>→</i><span>③ ひし形の対角線は<br>垂直 ＆ 互いの中点で交わる</span><i>→</i><span>④ その対角線を定規で結ぶ</span></div></div>
+ <div class="bar"><button id="sumre" class="hot">↺ 4つ同時にはじめから</button><button id="sumst">⏸ 止める</button></div>
+ <div class="sumgrid" id="sumgrid"></div>
+ <div class="sumbot"><b>✏️ 覚えるコツ</b><ul><li>コンパスの幅は、途中で変えない（同じ幅だから、ひし形になる）</li><li>つくった「ひし形」の対角線を、定規で結ぶ</li><li>ひし形の対角線は <b>垂直</b>。しかも <b>互いの中点</b> で交わる → 垂線・垂直二等分線・角の二等分線になる</li><li>どのパターンも、まず弧で「X・Y」の2点をつくることから始まる</li></ul>
+ <div class="tip">どれかの図をタッチすると、その図だけもう一度見られます。練習は上の「練習①〜④」でできます。</div></div>`;
+ const grid=v.querySelector('#sumgrid');SUMCELLS.length=0;
+ SUMDEF.forEach(d=>{const p=PROBS.find(x=>x.id===d.id),steps=p.build().steps;
+  const cell=document.createElement('div');cell.className='sumcell';cell.style.setProperty('--c',d.c);
+  cell.innerHTML=`<h4>${d.t}</h4><svg viewBox="0 0 640 400"></svg><div class="rule">${d.r}</div><div class="sc"></div>`;grid.appendChild(cell);
+  const sv=cell.querySelector('svg'),gG=el('g',{},sv),gV=el('g',{},sv),gS=el('g',{},sv),gC=el('g',{'pointer-events':'none'},sv);
+  drawGivenInto(p,gG,gV);const c={steps,gS,gC,cap:cell.querySelector('.sc'),run:0};SUMCELLS.push(c);cell.onclick=()=>{SUMON=true;runCell(c)}});
+ v.querySelector('#sumre').onclick=()=>{SUMON=true;SUMCELLS.forEach(c=>runCell(c))};
+ v.querySelector('#sumst').onclick=()=>{const bt=v.querySelector('#sumst');if(SUMON){stopSum();bt.textContent='▶ 再開'}else{SUMON=true;bt.textContent='⏸ 止める';SUMCELLS.forEach(c=>runCell(c))}};
+ SUMBUILT=true}
+async function runCell(c){const id=++c.run,alive=()=>SUMON&&c.run===id;
+ while(alive()){c.gS.innerHTML='';
+  for(let i=0;i<c.steps.length&&alive();i++){const st=c.steps[i],col=COLS[i%COLS.length];
+   c.cap.innerHTML=`<b style="color:${col}">${i+1}／${c.steps.length}</b>　${st.text}`;
+   await playOps2(st.ops,c.gS,col,c.gC,alive);if(!alive())return;await sleep(350)}
+  await sleep(2600)}}
+function startSum(){SUMON=true;SUMCELLS.forEach(c=>runCell(c))}
+function stopSum(){SUMON=false;SUMCELLS.forEach(c=>c.run++)}
+/* ===== per-card engine (many cards on one page) ===== */
+const CARDHTML=kind=>`<div class="card">
+<h2 data-id="ptitle"></h2><p class="ptext" data-id="ptext"></p>
+<div class="bar" data-id="modes">${kind==='ex'?'<button data-m="full">📖 完成図と手順（全部）</button><button data-m="watch">▶ 動かして見る</button><button data-m="try">✏️ 自分でかく</button>':'<button data-m="try">✏️ 自分でかく</button><button data-m="full">👀 答えを見る</button>'}</div>
+<div class="bar" data-id="wbar"><button data-id="wfirst">⏮ 最初から</button><button data-id="wprev">◀ 前へ</button><button data-id="wnext" class="hot">▶ 次へ</button><button data-id="wauto">⏵ 自動で見る</button></div>
+<div class="bar" data-id="tbar"><button data-id="tcomp" class="on">🧭 コンパス</button><button data-id="trule">📏 定規</button><button data-id="tcreset">🔧 幅を変える</button><button data-id="tundo">↩ ひとつ戻す</button><button data-id="tclear">🗑 全部消す</button><span class="sp"></span><button data-id="thint" class="hot">💡 ヒント</button><button data-id="thide">🙈 ヒントを消す</button><button data-id="tchk" class="go">✅ 答え合わせ</button></div>
+<div class="stage"><svg data-id="cv" viewBox="0 0 640 400"></svg></div>
+<div class="tip" data-id="tip"></div>
+<div class="ans" data-id="ansrow" style="display:none"><span data-id="anslab"></span><input data-id="ansin" inputmode="decimal" autocomplete="off"><span data-id="ansun"></span></div>
+<div class="msg" data-id="msg"></div><ol class="steps" data-id="steps"></ol></div>`;
+function makeCard(host,p,opts){opts=opts||{};
+host.innerHTML=CARDHTML(p.kind);
+const $=id=>host.querySelector('[data-id="'+id+'"]');
+const svg=$('cv');
+const gGrid=el('g',{},svg),gGiven=el('g',{},svg),gSteps=el('g',{},svg),gStu=el('g',{},svg),gTmp=el('g',{},svg),gSnap=el('g',{},svg),gCmp=el('g',{'pointer-events':'none'},svg);
+const S={p,b:p.build(),mode:'',n:0,hints:0,stu:[],tool:'comp',cs:null,pend:null,pendDrag:false,draft:null,dec:null,runId:0,playing:false,autoId:0,snaps:[],hover:null,mouse:null};
+const drawCompass=(c,pen,col)=>drawCompassIn(c,pen,col,gCmp);
+function drawGiven(){drawGivenInto(S.p,gGrid,gGiven)}
+const hideCompass=()=>{gCmp.innerHTML=''};
+function tween(dur,fn,id){return new Promise(res=>{const t0=performance.now();(function f(now){if(S.runId!==id){res();return}const t=Math.min(1,(now-t0)/dur);fn(t<1?t*(2-t):1);if(t<1)requestAnimationFrame(f);else res()})(t0)})}
+async function playOps(ops,g,col,id,instant){
+ for(const op of ops){if(S.runId!==id)return;const e=opNew(op,col,g);
+  if(instant){opSet(e,op,1);continue}
+  const dur=op.k==='arc'?Math.min(2000,600+Math.abs(op.sw)*op.r*6):op.k==='ln'?700:op.k==='poly'?800:260;
+  await tween(dur,t=>{opSet(e,op,t);if(op.k==='arc')drawCompass(op.c,pol(op.c,op.r,op.a0+op.sw*t),col)},id);
+  if(op.k==='arc'){await tween(120,()=>{},id);hideCompass()}}
+ hideCompass()}
+/* draw first n steps (last one animated if animate) */
+async function showSteps(n,animate){
+ const id=++S.runId;gSteps.innerHTML='';hideCompass();const st=S.b.steps;
+ for(let i=0;i<n;i++){const last=i===n-1;await playOps(st[i].ops,gSteps,COLS[i%COLS.length],id,!(animate&&last));if(S.runId!==id)return false}
+ return true}
+function stepList(n,mode){const ol=$('steps');ol.innerHTML='';const st=S.b.steps;
+ for(let i=0;i<n;i++){const li=document.createElement('li');li.style.setProperty('--c',COLS[i%COLS.length]);if(mode==='watch'&&i===n-1)li.className='cur';
+  li.innerHTML=`<b>${mode==='hint'?'ヒント':'手順'}${i+1}</b>${st[i].text}`;ol.appendChild(li)}
+ if(mode==='watch'&&ol.lastChild)ol.lastChild.scrollIntoView({block:'nearest',behavior:'smooth'})}
+
+/* ===== engine part 2: student tools, check, UI ===== */
+function stuPrims(){return S.stu.map(o=>o.t==='line'?{k:'L',p:o.p,q:o.q,t0:o.seg?0:-1e9,t1:o.seg?1:1e9}:{k:'C',c:o.c,r:o.r,a0:o.a0,sw:o.sw})}
+function snapList(){const L=[];const p=S.p;Object.entries(p.pts).forEach(([k,v])=>L.push({p:v,name:k}));
+ if(p.grid){const G=gridG(p);for(let x=-9;x<=15;x++)for(let y=-7;y<=8;y++)L.push({p:G(x,y),grid:true})}
+ allInts(toPrims(p.objs).concat(stuPrims())).forEach(q=>{if(!L.some(s=>dist(s.p,q)<3))L.push({p:q,ix:true})});return L}
+function snapAt(pt,rad){const k=W/(svg.getBoundingClientRect().width||W);let best=null,bd=Math.max(rad||14,26*k);
+ for(const s of S.snaps){const d=dist(s.p,pt);if(d<bd-(s.grid?-1.5:0)){bd=d;best=s}}return best}
+function renderStu(){gStu.innerHTML='';
+ S.stu.forEach(o=>{if(o.t==='line'){let a=o.p,b=o.q;if(!o.seg)[a,b]=clipLine(o.p,o.q);el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:STU,'stroke-width':2.2,'stroke-linecap':'round'},gStu)}
+  else el('path',{d:arcD(o.c,o.r,o.a0,o.sw),fill:'none',stroke:STU,'stroke-width':2.2,'stroke-linecap':'round'},gStu)});
+ S.snaps=snapList();renderTmp()}
+function renderTmp(){gTmp.innerHTML='';gSnap.innerHTML='';hideCompass();if(S.mode!=='try')return;
+ const cs=S.cs;
+ if(S.tool==='comp'&&cs){
+  if(cs.r>2)el('circle',{cx:cs.c[0],cy:cs.c[1],r:cs.r,fill:'none',stroke:'#adb5bd','stroke-width':1.2,'stroke-dasharray':'3 5'},gTmp);
+  if(S.draft){const d=S.draft;el('path',{d:arcD(d.c,d.r,d.a0,d.sw),fill:'none',stroke:STU,'stroke-width':2.6,'stroke-linecap':'round'},gTmp)}
+  const pen=cs.phase===1?cs.pen:pol(cs.c,cs.r,S.draft?S.draft.last:cs.penAng);drawCompass(cs.c,pen,STU)}
+ if(S.tool==='rule'&&S.pend){const q=S.hover?S.hover.p:S.mouse;el('circle',{cx:S.pend[0],cy:S.pend[1],r:8,fill:'none',stroke:'#f08c00','stroke-width':2.4},gTmp);
+  if(q){const a=S.p.segOnly?S.pend:clipLine(S.pend,q)[0],b=S.p.segOnly?q:clipLine(S.pend,q)[1];el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:STU,'stroke-width':1.6,'stroke-dasharray':'5 4',opacity:.8},gTmp)}}
+ if(S.hover)el('circle',{cx:S.hover.p[0],cy:S.hover.p[1],r:7.5,fill:'rgba(240,140,0,.18)',stroke:'#f08c00','stroke-width':2},gSnap)}
+const svgPt=e=>{const r=svg.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+const normA=d=>{while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;return d};
+function startArc(pt){const cs=S.cs;const a=ang(cs.c,pt);S.draft={c:cs.c,r:cs.r,a0:a,last:a,sw:0};S.dec=null}
+function onDown(e){if(S.mode!=='try')return;e.preventDefault();svg.setPointerCapture&&svg.setPointerCapture(e.pointerId);
+ const pt=svgPt(e);S.mouse=pt;const sn=snapAt(pt,16);
+ if(S.tool==='comp'){const cs=S.cs;
+  if(cs&&cs.phase===2){
+   if(sn&&dist(sn.p,cs.c)<3){S.cs={phase:1,c:cs.c,r:0,pen:cs.c,drag:true};setTip('針は同じ点のまま、ペンを置く点までドラッグして、新しい幅にします。')}
+   else if(Math.abs(dist(cs.c,pt)-cs.r)<18){if(sn&&dist(sn.p,pt)<11)S.dec={pt,sn};else startArc(pt)}
+   else if(sn){cs.c=sn.p;setTip('針を移しました。コンパスの幅はそのままです。うすい円の線をなぞって弧をかきます。')}
+   else setTip('針を立てる点（●や交点）をタッチすると、幅はそのままで針だけ移せます。')}
+  else if(sn){S.cs={phase:1,c:sn.p,r:0,pen:sn.p,drag:true};S.dec=null;setTip()}
+  else setTip('コンパスの針は、点（●や交点）にあわせます。点の近くをタッチしてください。')}
+ else{if(!sn){setTip('定規は、線を通したい点（●や交点）をタッチして使います。');return}
+  if(!S.pend){S.pend=sn.p;S.pendDrag=true;setTip('1点目を決めました（オレンジの輪）。つぎに、線を通したいもう1点をタッチします。同じ点をもう一度タッチすると取り消せます。')}
+  else{if(dist(sn.p,S.pend)>3)addLine(S.pend,sn.p);S.pend=null;S.pendDrag=false;S.hover=null;setTip()}}
+ renderTmp()}
+function onMove(e){if(S.mode!=='try')return;const pt=svgPt(e);S.mouse=pt;const cs=S.cs;
+ if(S.tool==='comp'){
+  if(S.dec&&dist(pt,S.dec.pt)>8){const rad=unit(sub(S.dec.pt,cs.c)),mv=unit(sub(pt,S.dec.pt));
+   if(Math.abs(rad[0]*mv[0]+rad[1]*mv[1])<0.7)startArc(S.dec.pt);else{S.cs.c=S.dec.sn.p;S.dec=null}}
+  const c2=S.cs;
+  if(c2&&c2.phase===1&&c2.drag){const sn=snapAt(pt,14);const q=sn?sn.p:pt;c2.r=dist(c2.c,q);c2.pen=q;S.hover=sn&&sn.p!==c2.c?sn:null}
+  else if(S.draft){const d=S.draft,a=ang(d.c,pt);d.sw+=normA(a-d.last);d.last=a;if(Math.abs(d.sw)>TAU)d.sw=Math.sign(d.sw)*TAU;S.hover=null}
+  else S.hover=snapAt(pt,14)}
+ else S.hover=snapAt(pt,14);
+ renderTmp()}
+function onUp(e){if(S.mode!=='try')return;const pt=svgPt(e);const cs=S.cs;
+ if(S.tool==='comp'){
+  if(S.dec){S.cs.c=S.dec.sn.p;S.dec=null;setTip('針を移しました。コンパスの幅はそのままです。')}
+  if(cs&&cs.phase===1&&cs.drag){cs.drag=false;if(cs.r<12){S.cs=null}else{cs.phase=2;cs.penAng=ang(cs.c,cs.pen);setTip('つぎは、うすい円の線の上をなぞって弧をかきます。')}}
+  else if(S.draft){const d=S.draft;if(Math.abs(d.sw)>0.06){S.stu.push({t:'arc',c:d.c,r:d.r,a0:d.a0,sw:d.sw});S.cs.penAng=d.last}S.draft=null;renderStu();return}}
+ else if(S.pend&&S.pendDrag){const sn=snapAt(pt,16);if(sn&&dist(sn.p,S.pend)>10){addLine(S.pend,sn.p);S.pend=null;S.hover=null}S.pendDrag=false}
+ renderTmp()}
+function addLine(p,q){S.stu.push({t:'line',p,q,seg:!!S.p.segOnly});renderStu()}
+svg.addEventListener('pointerdown',onDown);svg.addEventListener('pointermove',onMove);svg.addEventListener('pointerup',onUp);svg.addEventListener('pointercancel',onUp);
+svg.addEventListener('pointerleave',()=>{if(!S.draft&&!(S.cs&&S.cs.drag)){S.hover=null;renderTmp()}});
+function setTip(t){$('tip').textContent=t||(S.mode==='full'?'完成した図と手順を、一度に見られます。「▶ 動かして見る」で、コンパスの動きも見られます。':S.mode==='watch'?'「次へ」で1手順ずつ進みます。コンパスの動きをよく見ましょう。':S.tool==='comp'?'🧭 ①針を立てる点をタッチ → ②ペンを置きたい点までドラッグして離す（点に自動で吸いつきます）→ ③うすい円の線の上をなぞって弧をかく。つづけて同じ幅でかくときは、次の針の点をタッチするだけ（幅はそのまま）。幅を変えたいときは「🔧 幅を変える」。':'📏 線を通したい2点を、順にタッチします（点に吸いつきます）。')}
+function setTool(t){S.tool=t;S.cs=null;S.pend=null;S.draft=null;S.dec=null;S.hover=null;$('tcomp').classList.toggle('on',t==='comp');$('trule').classList.toggle('on',t==='rule');setTip();renderTmp()}
+/* ---- check ---- */
+const dLine=(P,l)=>{const d=unit(sub(l.q,l.p)),v=sub(P,l.p);const perp=Math.abs(v[0]*d[1]-v[1]*d[0]);
+ if(l.seg){const t=v[0]*d[0]+v[1]*d[1],L=dist(l.p,l.q);if(t<-8||t>L+8)return 999}return perp};
+function evalGoal(g){const lines=S.stu.filter(o=>o.t==='line'),arcs=S.stu.filter(o=>o.t==='arc');
+ if(g.t==='line')return lines.some(l=>g.thru.every(P=>dLine(P,l)<8)&&(!g.perp||Math.abs(dot(unit(sub(l.q,l.p)),unit(sub(g.perp[1],g.perp[0]))))<0.06));
+ if(g.t==='acute')return lines.some(l=>{const c=Math.abs(dot(unit(sub(l.q,l.p)),unit(sub(g.B,g.A))));return Math.abs(Math.acos(Math.min(1,c))/D2R-g.deg)<3});
+ if(g.t==='circle'){const sum=arcs.filter(a=>dist(a.c,g.c)<8&&Math.abs(a.r-g.r)<8).reduce((s,a)=>s+Math.abs(a.sw),0);return sum>=TAU*0.85}
+ if(g.t==='arcs'){const cs=[];arcs.forEach(a=>{if(Math.abs(dist(a.c,g.P)-a.r)<8&&angIn(a.a0,a.sw,ang(a.c,g.P))&&!cs.some(c=>dist(c,a.c)<5))cs.push(a.c)});return cs.length>=g.n}
+ if(g.t==='ans'){const want=(g.val.match(/-?\d+(\.\d+)?/g)||[]).map(Number),got=(($('ansin').value||'').replace(/[０-９．，−－]/g,c=>({'．':'.','，':',','−':'-','－':'-'}[c]||String.fromCharCode(c.charCodeAt(0)-65248))).match(/-?\d+(\.\d+)?/g)||[]).map(Number);
+  return want.length>0&&want.length===got.length&&want.every((v,i)=>Math.abs(v-got[i])<1e-6)}
+ return false}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+function check(){const goals=S.b.goals,res=goals.map(g=>({g,ok:evalGoal(g)})),all=res.every(r=>r.ok);
+ const m=$('msg');
+ if(all){m.innerHTML='<span class="ok">🎉 正解です！　'+(S.p.ans?'':'コンパスと定規でうまくかけました。')+'</span>';opts.onDone&&opts.onDone()}
+ else m.innerHTML='<ul>'+res.map(r=>`<li>${r.ok?'<span class="ok">○</span>':'<span class="ng">まだ</span>'}　${r.g.msg}</li>`).join('')+'</ul><div class="tip">線がずれているときは「↩ ひとつ戻す」でやり直せます。迷ったら💡ヒントを使いましょう。</div>'}
+/* ---- mode & problem ---- */
+function stopAuto(){S.autoId=(S.autoId||0)+1;S.playing=false;if(S.b)updWatch()}
+function setMode(m){stopAuto();S.mode=m;S.runId++;S.n=0;S.hints=0;S.stu=[];S.cs=null;S.pend=null;S.draft=null;S.hover=null;
+ gSteps.innerHTML='';gStu.innerHTML='';hideCompass();$('steps').innerHTML='';$('msg').innerHTML='';
+ [...$('modes').children].forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ $('wbar').style.display=m==='watch'?'flex':'none';$('tbar').style.display=m==='try'?'flex':'none';
+ $('ansrow').style.display=(m==='try'&&S.p.ans)?'flex':'none';
+ if(m==='try')setTool('comp');else setTip();
+ S.snaps=snapList();renderTmp();updWatch();updHint();
+ if(m==='full'){stepList(S.b.steps.length,'full');showSteps(S.b.steps.length,false)}}
+function updWatch(){const N=S.b.steps.length;$('wprev').disabled=S.n<=0;$('wfirst').disabled=S.n<=0;$('wnext').disabled=S.n>=N;
+ $('wnext').textContent=S.n===0?'▶ はじめる':S.n>=N?'おわり':'▶ 次へ';$('wauto').textContent=S.playing?'⏸ 止める':'⏵ 自動で見る'}
+function updHint(){const N=S.b.steps.length;$('thint').textContent=`💡 ヒント (${S.hints}/${N})`;$('thint').disabled=S.hints>=N;$('thide').disabled=S.hints===0}
+async function wGo(n,anim){S.n=n;updWatch();stepList(n,'watch');await showSteps(n,anim)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function wAuto(){if(S.playing){stopAuto();return}
+ const my=++S.autoId;S.playing=true;const N=S.b.steps.length;updWatch();
+ if(S.n>=N)await wGo(0,false);
+ while(S.autoId===my&&S.n<N){await wGo(S.n+1,true);if(S.autoId!==my)return;await sleep(900)}
+ if(S.autoId===my){S.playing=false;updWatch()}}
+$('wnext').onclick=()=>{stopAuto();if(S.n<S.b.steps.length)wGo(S.n+1,true)};
+$('wprev').onclick=()=>{stopAuto();if(S.n>0)wGo(S.n-1,false)};
+$('wfirst').onclick=()=>{stopAuto();wGo(0,false)};$('wauto').onclick=wAuto;
+$('modes').onclick=e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.m);if(b.dataset.m==='watch')wAuto()}};
+$('tcomp').onclick=()=>setTool('comp');$('trule').onclick=()=>setTool('rule');
+$('tcreset').onclick=()=>{S.tool==='comp'&&(S.cs=null,S.draft=null,S.dec=null,S.hover=null,renderTmp(),setTip('コンパスを開き直します。針を立てる点をタッチして、ペンを置く点までドラッグします。'))};
+$('tundo').onclick=()=>{if(S.cs&&S.cs.phase===2&&!S.stu.length){S.cs=null}else S.stu.pop();S.pend=null;renderStu();$('msg').innerHTML=''};
+$('tclear').onclick=()=>{S.stu=[];S.cs=null;S.pend=null;renderStu();$('msg').innerHTML=''};
+$('thint').onclick=()=>{if(S.hints<S.b.steps.length){S.hints++;stepList(S.hints,'hint');updHint();showSteps(S.hints,true)}};
+$('thide').onclick=()=>{S.hints=0;S.runId++;gSteps.innerHTML='';hideCompass();$('steps').innerHTML='';updHint()};
+$('tchk').onclick=check;
+
+$('ptitle').textContent=p.title;$('ptext').textContent=p.text;
+if(p.ans){$('anslab').textContent=p.ans.label;$('ansun').textContent=p.ans.unit;$('ansin').placeholder=p.ans.ph||''}
+drawGiven();setMode(opts.mode||(p.kind==='ex'?'full':'try'));
+return {stop(){stopAuto();S.runId++},S,check,evalGoal,$};
+}
+/* ===== page: sections, all examples at once, practice on button ===== */
+const DONE={};let SECID='basic',CARDS=[],SUMOBS=null;
+function stopAll(){CARDS.forEach(c=>c.stop());CARDS=[];stopSum();if(SUMOBS){SUMOBS.disconnect();SUMOBS=null}}
+function buildNav(){const s=document.getElementById('secs');s.innerHTML='';
+ SECS.forEach(x=>{const b=document.createElement('button');b.textContent=x.name;b.className=x.id===SECID?'on':'';b.onclick=()=>{renderSection(x.id);window.scrollTo({top:0})};s.appendChild(b)})}
+function mkCard(parent,p){const h=document.createElement('div');parent.appendChild(h);
+ const c=makeCard(h,p,{mode:p.kind==='ex'?'full':'try',onDone:()=>{hanafubuki();DONE[p.id]=1;const t=h.querySelector('[data-id="ptitle"]');t.textContent=p.title+'　✓ できた！'}});
+ if(DONE[p.id])h.querySelector('[data-id="ptitle"]').textContent=p.title+'　✓ できた！';CARDS.push(c);return h}
+function renderSection(id){stopAll();SECID=id;buildNav();const root=document.getElementById('content');root.innerHTML='';
+ const blocks=[];let cur=null;
+ PROBS.filter(p=>p.sec===id).forEach(p=>{
+  if(p.kind==='sum'){blocks.push({sum:p});cur=null}
+  else if(p.kind==='ex'){if(!cur||cur.prs.length){cur={exs:[],prs:[]};blocks.push(cur)}cur.exs.push(p)}
+  else{if(!cur){cur={exs:[],prs:[]};blocks.push(cur)}cur.prs.push(p)}});
+ blocks.forEach(b=>{const blk=document.createElement('div');blk.className='block';root.appendChild(blk);
+  if(b.sum){const d=document.createElement('div');d.className='card';d.innerHTML=`<h2>${b.sum.title}</h2><p class="ptext">${b.sum.text}</p><div class="sumhost"></div>`;blk.appendChild(d);
+   const host=d.querySelector('.sumhost');buildSumView(host);SUMON=false;
+   SUMOBS=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){SUMON=true;SUMCELLS.forEach(c=>runCell(c))}else stopSum()})},{threshold:0.15});SUMOBS.observe(host);return}
+  b.exs.forEach(p=>mkCard(blk,p));
+  if(b.prs.length){const btn=document.createElement('button');btn.className='prbtn';const n=b.prs.length;btn.textContent=`✏️ 練習問題を出す（${n}問）`;blk.appendChild(btn);
+   const box=document.createElement('div');box.className='prbox';box.style.display='none';blk.appendChild(box);let built=false;
+   btn.onclick=()=>{const open=box.style.display==='none';if(open&&!built){built=true;const lab=document.createElement('div');lab.className='prlab';lab.textContent='練習問題　（コンパスと定規で、自分でかいてみましょう。わからないときは💡ヒント）';box.appendChild(lab);b.prs.forEach(p=>mkCard(box,p))}
+    box.style.display=open?'block':'none';btn.textContent=open?`▲ 練習問題をとじる`:`✏️ 練習問題を出す（${n}問）`;if(open)box.scrollIntoView({block:'nearest',behavior:'smooth'})}}});
+}
+renderSection('basic');
+
+/* ===== 花吹雪 ===== */
+let HANA=null;
+function hanafubuki(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(HANA){HANA.t0=performance.now();return}
+ const cv=document.createElement('canvas');cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9999';
+ const dpr=window.devicePixelRatio||1,w=innerWidth,h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;document.body.appendChild(cv);
+ const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+ const cols=['#ffc9d9','#ffb3c8','#ff9fb8','#ffe0ea','#fff3f7'];
+ const N=Math.round(Math.min(160,w/6));
+ const ps=Array.from({length:N},()=>({x:Math.random()*w*1.2-w*0.1,y:-20-Math.random()*h*0.7,s:7+Math.random()*10,vy:1.6+Math.random()*2.6,vx:0.8+Math.random()*1.8,ph:Math.random()*6.28,sw:0.6+Math.random()*1.6,r:Math.random()*6.28,vr:(Math.random()-0.5)*0.12,c:cols[Math.floor(Math.random()*cols.length)],fl:Math.random()*6.28}));
+ const st={t0:performance.now()};HANA=st;const DUR=5200;
+ function petal(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.scale(1,0.55+0.45*Math.abs(Math.cos(p.fl)));ctx.fillStyle=p.c;ctx.beginPath();
+  const s=p.s;ctx.moveTo(0,-s);ctx.bezierCurveTo(s*0.9,-s*0.9,s*0.9,s*0.5,0.12*s,s);ctx.lineTo(0,s*0.72);ctx.lineTo(-0.12*s,s);ctx.bezierCurveTo(-s*0.9,s*0.5,-s*0.9,-s*0.9,0,-s);ctx.fill();ctx.restore()}
+ (function f(now){const el=now-st.t0;ctx.clearRect(0,0,w,h);
+  ctx.globalAlpha=el>DUR-1200?Math.max(0,(DUR-el)/1200):1;
+  ps.forEach(p=>{p.ph+=0.04;p.x+=p.vx+Math.sin(p.ph)*p.sw;p.y+=p.vy;p.r+=p.vr;p.fl+=0.07;
+   if(p.y>h+20&&el<DUR-1800){p.y=-20;p.x=Math.random()*w*1.1-w*0.1}petal(p)});
+  if(el<DUR)requestAnimationFrame(f);else{cv.remove();HANA=null}})(performance.now());
+}
+</script><script src="https://realizefield.github.io/gamba_chugaku_seito/chugaku_tangen/bar.js" data-page="sakuzu" defer></script>
+</body></html>

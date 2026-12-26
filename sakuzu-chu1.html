@@ -171,7 +171,7 @@ function angProb(id,kind,title,deg,A,B){
   build(){let steps,goals=[gAcute(A,B,deg,`${deg}°の角（ABと${deg}°で交わる直線）`)];
    if(deg===90){const pb=perpBis(A,B,'A','B',['X','Y']);steps=pb.steps;steps[2].text='交わった2点を結びます。ABと垂直に交わる直線ができ、90°の角ができます。（ほかにも、点Pをとって垂線をひく方法もあります）'}
    else if(deg===45){const pb=perpBis(A,B,'A','B',['X','Y']);const Xu=pb.X[1]<pb.Y[1]?pb.X:pb.Y;
-    pb.steps[2].text='2点を結びます。ABとの交点をPとします。∠CPB＝90°。';pb.steps[2].ops.push(P_(pb.M,'P'));
+    pb.steps[2].text='2点を結びます。ABとの交点をPとします。ABと垂直に交わるので、Pのところに90°の角ができます。';pb.steps[2].ops.push(P_(pb.M,'P'));
     const bs=bisectSt(pb.M,B,Xu,'P','C');steps=[...pb.steps,...bs.steps];bs.steps[2].text='PとCを結びます。90°の二等分線なので、∠CPB＝45°です。'}
    else if(deg===60){steps=equilat(A,B).steps}
    else{const eq=equilat(A,B),bs=bisectSt(A,B,eq.P,'A','Q');bs.steps[2].text='AとQを結びます。60°の二等分線なので、∠QAB＝30°です。';steps=[...eq.steps,...bs.steps]}
@@ -198,8 +198,8 @@ def({id:'c-e1',sec:'circle',kind:'ex',title:'例題(1)　3点を通る円',text:
 (function(){const R=[90,330],D=[590,330],C=[130,330],P=[330,330],B=[420,60],A=add(R,mul(sub(B,R),0.25));
  def({id:'c-e2',sec:'circle',kind:'ex',title:'例題(2)　直線に接する円',text:'線分ABに接し、線分CD上の点Pを接点とする円を作図しなさい。（OP⊥CDとなる。ABとCDを延長して∠BRDの二等分線をかく）',
   pts:{A,B,C,D,P,R},objs:[{t:'seg',p:R,q:B},{t:'seg',p:R,q:D}],
-  build(){const pp=perpThru(P,C,D,'P'),bs=bisectSt(R,D,B,'R','O');const O=llInt(pp.X,pp.Y,R,bs.U).pt,r=dist(O,pp.F);
-   return {steps:[...pp.steps,...bs.steps,{text:'①の垂線と②の二等分線の交点が円の中心Oです。OPを半径にして円をかきます。',ops:[P_(O,'O'),C_(O,r)]}],
+  build(){const pp=perpThru(P,C,D,'P'),bs=bisectSt(R,D,B,'R','U');const O=llInt(pp.X,pp.Y,R,bs.U).pt,r=dist(O,pp.F);
+   return {steps:[...pp.steps,...bs.steps,{text:'点Pを通る垂線と、∠BRDの二等分線の交点が円の中心Oです。OPを半径にして円をかきます。',ops:[P_(O,'O'),C_(O,r)]}],
     goals:[gLine([P],[C,D],'点Pを通るCDの垂線'),gLine([R,O],null,'∠BRDの二等分線'),gCircle(O,r,'接する円')]}}})})();
 def({id:'c-p1',sec:'circle',kind:'pr',title:'練習(1)　3点を通る円',text:'3点A，B，Cを通る円を作図しなさい。',pts:{A:[250,90],B:[140,230],C:[440,280]},objs:[],
  build(){const A=[250,90],B=[140,230],C=[440,280],c=circle3(A,B,C,'A','B','C');
@@ -656,4 +656,8 @@ function hanafubuki(){
   if(el<DUR)requestAnimationFrame(f);else{cv.remove();HANA=null}})(performance.now());
 }
 </script><script src="https://realizefield.github.io/gamba_chugaku_seito/chugaku_tangen/bar.js" data-page="sakuzu" defer></script>
+<!-- vx-pop -->
+<script src="sakuzu-voice/vx_data.js?v=1"></script>
+<script src="sakuzu-voice/vx-fig.js?v=1"></script>
+<script src="sakuzu-voice/vx-zu.js?v=1"></script>
 </body></html>
